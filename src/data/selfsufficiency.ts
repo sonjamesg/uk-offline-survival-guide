@@ -193,7 +193,7 @@ export const selfSufficiencyGuides: Article[] = [
     severity: "routine",
     tags: ["tools", "knife", "container", "improvised"],
     minutes: 6,
-    related: ["cordage", "fire-fundamentals"],
+    related: ["field-tools-blades", "cordage", "fire-fundamentals"],
     sections: [
       {
         heading: "Priority tools",
@@ -211,6 +211,182 @@ export const selfSufficiencyGuides: Article[] = [
           "A tin can becomes a cup, a stove, or a scraper. Fold sharp rims.",
           "Bone and hardwood make awls, needles, and gorges.",
           "Do not use unknown metal containers for cooking if they held chemicals.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "field-tools-blades",
+    kind: "guide",
+    domain: "selfsufficiency",
+    title: "DIY Field Tools, Blades & Sharpening",
+    summary:
+      "Make cutting edges from flint, scrap metal, glass, and bone, haft a simple axe, and sharpen a blade without a shop stone.",
+    severity: "high",
+    tags: ["flint", "knapping", "knife", "axe", "hafting", "sharpening", "mug hone"],
+    minutes: 20,
+    related: ["improvised-tools", "cordage", "clay-pit-bbq", "fire-fundamentals"],
+    sections: [
+      {
+        heading: "A cutting edge is a tool and a hazard",
+        body: [
+          "A sharp flake or scrap blade earns its keep only if it is sheathed, pointed away from people, and used with the cut travelling away from the body. Most improvised edges fail by snapping, not by being too blunt.",
+        ],
+        bullets: [
+          "Wrap or sheath every edge before it goes in a pocket or pack.",
+          "Cut away from yourself and from anyone nearby. Kneel or sit so a slip does not land in a thigh.",
+          "Do not baton, pry, or throw an improvised blade. Those jobs break stone, glass, and brittle steel.",
+          "Wash grit off food tools. A dirty cut is a medical problem.",
+        ],
+        callouts: [
+          {
+            kind: "warning",
+            title: "WARNING",
+            text: "Knapping, grinding, and snapping steel throw chips. Wear eye protection if you have it, and keep other people out of the chip line.",
+          },
+        ],
+      },
+      {
+        heading: "Flint and chert: finding stone that flakes",
+        body: [
+          "Flint and chert break with a glassy, shell-like fracture and leave a very sharp edge. In Britain they turn up on chalk downs, in gravel beds, in river gravels, and on many beaches as nodules or broken pebbles. Irish flint and chert occur in gravels and some coastal deposits too. A dull, sugary stone will not make a blade.",
+        ],
+        steps: [
+          "Look for a stone with a smooth, slightly waxy or glassy face where it is already broken. Chalk-coated flint is fine if the inside is dark and glassy.",
+          "Tap two stones lightly. Flint gives a sharp click. Soft sandstone gives a dull thud.",
+          "Choose a piece you can hold, with a ridge or platform you can strike. Avoid stones that are already a nest of cracks.",
+          "Test one firm strike. If it powders or crumbles, put it back and look for glassier stone.",
+        ],
+      },
+      {
+        heading: "Percussion flaking and instant flake blades",
+        body: [
+          "A hammerstone is a tough, rounded pebble, often quartzite or a dense flint. You strike a glancing blow near the edge of the core so a flake peels off. The flake, not the core, is the first knife.",
+        ],
+        steps: [
+          "Sit down. Pad the hand that holds the core with leather, cloth, or a folded leaf wad.",
+          "Hold the core so the striking edge faces away from your legs.",
+          "Strike a glancing blow just in from the edge, not straight down onto the middle. A good flake leaves with a sharp rim and a bulb on the inner face.",
+          "Use the fresh flake at once for skinning, scraping, or cutting cordage. The edge is sharper than most steel and just as ready to cut fingers.",
+          "Keep the best flakes. Blunt ones become scrapers. Do not knap over food, bedding, or bare feet.",
+        ],
+        diagram: "flint-flake",
+        callouts: [
+          {
+            kind: "critical",
+            title: "CRITICAL WARNING",
+            text: "Flint and glass chips can blind. Turn your face aside, keep onlookers back, and do not knap in wind that blows chips toward anyone. Stop if you have no way to protect your eyes and the work is throwing sharp waste.",
+          },
+        ],
+      },
+      {
+        heading: "Scrap-metal blades from hacksaw, mower, file, or spring",
+        body: [
+          "Hard scrap steel can take a better working edge than a thin flint flake, if you shape it slowly. Concrete, a kerbstone, and sandstone are the usual grinders when no file is left.",
+        ],
+        steps: [
+          "Hacksaw blade: score a line with another hard edge or the corner of a file, clamp or hold the blade flat, and snap the short piece away from your face. Wrap one end as a handle. Grind the broken end on concrete to a single bevel.",
+          "Lawnmower blade: only if it is sound steel, not cracked. Grind a short working edge on one end. Do not try to snap a mower blade.",
+          "File: a worn file is already hard and brittle. Grind a chisel or scraper edge. Do not use a file as a pry bar; it can shatter.",
+          "Car leaf spring: heavy, high-carbon steel. Grind patiently on coarse stone or concrete. Heat-treating spring steel is a workshop job; a field edge can still be ground without it, then honed.",
+          "Make a handle from a split stick, or wrap the tang with cordage, cloth, and resin or tape. Leave no bare sharp corner where the hand grips.",
+          "Test on wood or cord, not on your hand. If the edge chips, grind a slightly steeper bevel.",
+        ],
+        callouts: [
+          {
+            kind: "warning",
+            title: "WARNING",
+            text: "Snapping hardened steel throws splinters. Point the break away from your eyes and hands. Do not grind painted or plated mystery metal into a food blade if you cannot identify the steel.",
+          },
+        ],
+      },
+      {
+        heading: "Bottle glass, bone, and hardwood tools",
+        bullets: [
+          "Thick bottle glass can be flaked like poor flint. Score, pad the hand, and take small flakes. A glass edge cuts well and breaks into dangerous crumbs. Wrap a handle and retire any piece that starts to crumble.",
+          "A bone splinter, ground on sandstone, makes an awl for leather, cordage, and bark. A thinner bone needle needs a drilled or ground eye and patient smoothing.",
+          "A hardwood digging stick, fire-hardened at the tip, turns soil and lifts roots. Ash, hazel, and oak are good. Do not use yew.",
+          "A wooden mallet is a short hardwood head on a handle, or a stout branch with the stub left as the head. Use it to drive wedges and to knap only if you accept that wood is gentler than stone.",
+          "Fire-harden by drying the tip, then rotating it near embers until the surface browns and hardens. Do not let it catch flame and burn away.",
+        ],
+        callouts: [
+          {
+            kind: "warning",
+            title: "WARNING",
+            text: "Never leave glass flakes loose in a camp. One bare foot will find them. Collect the waste and bury or tin it.",
+          },
+        ],
+      },
+      {
+        heading: "Haft a stone or scrap-metal axe or adze",
+        body: [
+          "A hafted head multiplies a small edge. The joint must be tight before you swing it. A loose head flies off.",
+        ],
+        steps: [
+          "Choose a straight hardwood haft: ash, hazel, or oak, about forearm length for a hand axe, longer for a two-hand haft. No deep cracks.",
+          "For a socketed or split haft, split the head end for a short distance, or cut a slot that matches the head. An adze head sits across the haft; an axe head sits in line with it.",
+          "Shape a stone wedge head, or a scrap-metal head, so it seats fully. The back of the head should bear on the wood, not rock in the slot.",
+          "Bind with wet rawhide if you have it. Rawhide shrinks as it dries and pulls the joint tight. Paracord, or twisted nettle or bramble cordage, also works if the turns are tight and locked.",
+          "Drive a wooden wedge into the split above or beside the head so the slot cannot close and spit the head out.",
+          "Let rawhide dry fully before hard use. Then swing gently at first, into a log, and check the lashing. Re-bind anything that shifts.",
+        ],
+        diagram: "axe-haft",
+        callouts: [
+          {
+            kind: "critical",
+            title: "CRITICAL WARNING",
+            text: "Do not swing a newly hafted axe near anyone. If the head moves, stop and re-haft it. An improvised axe is for wood, not for people, and not for striking stone unless the head was made for that.",
+          },
+        ],
+      },
+      {
+        heading: "Bevel angles: knives and axes are not the same",
+        body: [
+          "A thin edge cuts easily and chips easily. A thicker edge lasts longer on wood and bone. Match the angle to the job, and keep that angle the same on every stroke.",
+        ],
+        bullets: [
+          "Kitchen and general knives: about 15–20 degrees on each side. This is a low, keen edge for food, cord, and light carving.",
+          "Axes, adzes, and hard bushcraft blades: about 25–30 degrees. The edge is stronger for chopping and batoning wood.",
+          "If a fine edge chips, raise the angle a little rather than grinding the whole blade away.",
+          "Count the bevel by the spine height: for a 20 degree edge, the spine sits lower than for a 30 degree edge. A matchstick or a folded card can be a rough gauge until your eye learns the angle.",
+        ],
+        diagram: "bevel-angle",
+      },
+      {
+        heading: "Sharpen without a sharpening stone",
+        body: [
+          "Several household and field surfaces are hard enough to hone steel. The best improvised fine hone is often the unglazed ring on the bottom of a ceramic mug or plate.",
+        ],
+        steps: [
+          "Mug or plate: turn a ceramic mug or plate over. The rough, unglazed ring on the base is a ceramic hone. Hold the blade at the chosen angle and draw the edge across the ring, heel to tip, as if slicing a thin layer from the ceramic. Do both sides evenly, lighter on the last strokes.",
+          "Car window: the smooth top edge of a car side window can hone a dull blade. Keep fingers below the edge, use light strokes, and stop if the glass chips. Do not smash glass to make a hone.",
+          "River stone, fine slate, or sandstone: choose a flat stone with a fine, even grit. Wet it with water or spit. Rub the blade at a steady angle. If the stone sheds grit or feels coarse, keep looking. A coarse stone shapes; a fine stone finishes.",
+          "Raise a burr: hone one side until you can feel a tiny wire edge on the other side, then hone the second side until that burr moves back. Then strop.",
+        ],
+        diagram: "mug-hone",
+        callouts: [
+          {
+            kind: "tip",
+            title: "FIELD TIP",
+            text: "Mark the bevel with a marker pen. After a few strokes, look at where the mark has worn. If it wears only at the shoulder, the angle is too low. If it wears only at the very edge, the angle is too high.",
+          },
+        ],
+      },
+      {
+        heading: "Strop, then test the edge safely",
+        steps: [
+          "Strop on a leather belt, a piece of cardboard, or denim. A smear of fine wood ash or a thin clay paste gives the strop a little bite.",
+          "Draw the blade spine-first, edge trailing, so you do not cut the strop. Alternate sides. Ten to twenty light passes often remove the burr.",
+          "Paper test: hold a scrap of paper and slice downward. A sharp edge bites and cuts cleanly. A dull edge tears or skates.",
+          "Thumbnail test: rest the edge very lightly across the nail, almost flat, and feel whether it bites or slides. Do not press hard.",
+          "Never draw a thumb or finger along the edge to see if it is sharp.",
+        ],
+        callouts: [
+          {
+            kind: "critical",
+            title: "CRITICAL WARNING",
+            text: "Never test sharpness by running a thumb across the edge. Use paper, or a gentle thumbnail check with the edge laid across the nail, not dragged along the skin.",
+          },
         ],
       },
     ],

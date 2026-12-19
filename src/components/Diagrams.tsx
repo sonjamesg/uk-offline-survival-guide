@@ -25,6 +25,13 @@ const titles: Record<string, string> = {
   "sea-salt-pan": "Solar pan for harvesting sea salt",
   "radio-los": "Radio line of sight and a hilltop relay",
   "mesh-hop": "Meshtastic mesh hopping across high ground",
+  "clay-oven": "Cob dome oven cross-section with door height",
+  "pit-oven": "Earth pit oven with hot stones and a wrapped food parcel",
+  "keyhole-grill": "Keyhole fire pit feeding coals into a cooking slot",
+  "flint-flake": "Hammerstone striking a flint flake from a core",
+  "axe-haft": "Hafted axe head with lashing and a locking wedge",
+  "bevel-angle": "Knife bevel at 15–20 degrees and axe bevel at 25–30 degrees",
+  "mug-hone": "Honing a blade on the unglazed ring of a mug",
 };
 
 function Frame({ id, children }: { id: string; children: ReactNode }) {
@@ -489,6 +496,147 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={80} y={270}>Sun or low heat</Label>
         <Label x={80} y={300}>Harvest crystals, dry them, store sealed</Label>
         <Label x={80} y={340}>Collect clean coastal water, not harbour or post-rain runoff.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "clay-oven") {
+    return (
+      <Frame id={id}>
+        <path d="M48 252 H430" className="diagram-muted" />
+        <path d="M118 252 A128 128 0 0 1 374 252" className="diagram-stroke" />
+        <path d="M150 252 A96 96 0 0 1 342 252" className="diagram-accent" />
+        <path d="M150 252 V192 H186 V252" className="diagram-fill" />
+        <path d="M64 192 V252" className="diagram-accent" />
+        <path d="M56 192 H72" className="diagram-accent" />
+        <path d="M56 252 H72" className="diagram-accent" />
+        <rect x="108" y="252" width="276" height="26" className="diagram-fill" />
+        <path d="M286 128 H430" className="diagram-muted" />
+        <path d="M332 176 H430" className="diagram-muted" />
+        <Label x={438} y={132}>Insulation</Label>
+        <Label x={438} y={180}>Cob mass</Label>
+        <Label x={268} y={214} anchor="middle">Inner dome</Label>
+        <Label x={8} y={156}>Door</Label>
+        <Label x={8} y={176}>≈ 63%</Label>
+        <Label x={108} y={308}>Thermal-mass floor on a rubble plinth</Label>
+        <Label x={108} y={336}>Sand form is dug out through the door</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "pit-oven") {
+    return (
+      <Frame id={id}>
+        <path d="M70 108 H500" className="diagram-muted" />
+        <path d="M140 108 L175 268 H395 L430 108" className="diagram-stroke" />
+        <path d="M168 138 H402" className="diagram-accent" />
+        <path d="M178 162 H392" className="diagram-muted" />
+        <rect x="214" y="176" width="142" height="42" rx="8" className="diagram-fill" />
+        <ellipse cx="220" cy="242" rx="26" ry="14" className="diagram-fill" />
+        <ellipse cx="285" cy="248" rx="30" ry="14" className="diagram-fill" />
+        <ellipse cx="348" cy="240" rx="24" ry="13" className="diagram-fill" />
+        <Label x={448} y={142}>Turf seal</Label>
+        <Label x={448} y={168}>Embers</Label>
+        <Label x={448} y={202}>Leaf parcel</Label>
+        <Label x={448} y={248}>Hot stones</Label>
+        <path d="M402 138 H440" className="diagram-muted" />
+        <path d="M392 162 H440" className="diagram-muted" />
+        <path d="M356 196 H440" className="diagram-muted" />
+        <path d="M372 242 H440" className="diagram-muted" />
+        <Label x={70} y={70}>Steam stays under the sealed turf</Label>
+        <Label x={70} y={320}>Dry, solid stones only.</Label>
+        <Label x={70} y={344}>Wet or porous rock can explode.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "keyhole-grill") {
+    return (
+      <Frame id={id}>
+        <circle cx="200" cy="168" r="88" className="diagram-stroke" />
+        <rect x="278" y="136" width="190" height="64" className="diagram-fill" />
+        <circle cx="200" cy="168" r="30" className="diagram-accent" />
+        <path d="M300 152 H448" className="diagram-accent" />
+        <path d="M300 168 H448" className="diagram-accent" />
+        <path d="M300 184 H448" className="diagram-accent" />
+        <Label x={200} y={78} anchor="middle">Fire bowl</Label>
+        <Label x={320} y={122}>Cooking slot</Label>
+        <Label x={70} y={292}>Burn small fuel in the bowl.</Label>
+        <Label x={70} y={320}>Rake glowing coals into the keyhole and cook there.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "flint-flake") {
+    return (
+      <Frame id={id}>
+        <path d="M150 78 L270 64 L318 188 L230 268 L118 206 Z" className="diagram-fill" />
+        <path d="M292 108 L430 150 L392 214 L286 176 Z" className="diagram-accent-fill" />
+        <circle cx="500" cy="78" r="26" className="diagram-stroke" />
+        <path d="M478 98 L400 138" className="diagram-accent" />
+        <Label x={168} y={168}>Core</Label>
+        <path d="M400 200 L430 228" className="diagram-muted" />
+        <Label x={436} y={236}>Sharp flake</Label>
+        <Label x={468} y={42}>Hammerstone</Label>
+        <Label x={70} y={308}>Strike a glancing blow just in from the edge.</Label>
+        <Label x={70} y={336}>Pad the hand. Keep chips away from eyes and feet.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "axe-haft") {
+    return (
+      <Frame id={id}>
+        <rect x="56" y="156" width="300" height="26" rx="8" className="diagram-fill" />
+        <path d="M348 118 L392 128 L404 214 L352 206 Z" className="diagram-fill" />
+        <path d="M392 128 L500 150 L488 196 L404 214 Z" className="diagram-accent-fill" />
+        <path d="M318 140 V200" className="diagram-stroke" />
+        <path d="M330 138 V202" className="diagram-stroke" />
+        <path d="M342 140 V200" className="diagram-stroke" />
+        <path d="M360 118 L372 86 L384 118" className="diagram-stroke" />
+        <Label x={70} y={140}>Hardwood haft</Label>
+        <Label x={448} y={118}>Axe head</Label>
+        <Label x={300} y={230}>Lashing</Label>
+        <Label x={318} y={74}>Wedge</Label>
+        <Label x={56} y={292}>Wet rawhide shrinks tight as it dries.</Label>
+        <Label x={56} y={320}>Paracord or nettle cord also works if the turns lock.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "bevel-angle") {
+    return (
+      <Frame id={id}>
+        <path d="M70 210 H250 V150 L70 210" className="diagram-fill" />
+        <path d="M70 210 L250 150" className="diagram-accent" />
+        <path d="M118 210 A48 48 0 0 0 104 176" className="diagram-muted" />
+        <path d="M340 228 H560 V112 L340 228" className="diagram-fill" />
+        <path d="M340 228 L560 112" className="diagram-accent" />
+        <path d="M404 228 A64 64 0 0 0 372 176" className="diagram-muted" />
+        <Label x={70} y={120}>Knife 15–20°</Label>
+        <Label x={70} y={248}>Thin, keen edge</Label>
+        <Label x={340} y={88}>Axe 25–30°</Label>
+        <Label x={340} y={258}>Stronger chopping edge</Label>
+        <Label x={70} y={308}>Hold the same angle on every stroke.</Label>
+        <Label x={70} y={336}>A chipped fine edge needs a slightly steeper bevel.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "mug-hone") {
+    return (
+      <Frame id={id}>
+        <path d="M148 168 V96 A102 28 0 0 1 352 96 V168" className="diagram-stroke" />
+        <path d="M148 112 C108 112 108 156 148 156" className="diagram-stroke" />
+        <ellipse cx="250" cy="168" rx="102" ry="28" className="diagram-stroke" />
+        <ellipse cx="250" cy="168" rx="62" ry="16" className="diagram-accent" />
+        <rect x="176" y="156" width="132" height="16" rx="3" className="diagram-fill" />
+        <path d="M360 164 H430" className="diagram-accent" />
+        <path d="M418 156 L438 164 L418 172" className="diagram-accent" />
+        <Label x={156} y={58}>Base ring, mug upside down</Label>
+        <Label x={448} y={170}>Stroke</Label>
+        <Label x={70} y={292}>Blade lies on the unglazed ring. Draw heel to tip.</Label>
+        <Label x={70} y={320}>Hone both sides, then strop off the burr.</Label>
       </Frame>
     );
   }

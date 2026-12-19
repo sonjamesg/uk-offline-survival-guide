@@ -76,8 +76,12 @@ export function CookingHub() {
       <p className="kicker">Zero-power cooking</p>
       <h1>Cooking & Fuel Progression</h1>
       <p className="lede">
-        Stockpile fuel while you can, then cook with Cornwall’s real low-wood fuels, hayboxes, and cold food when fire is impossible.
+        Stockpile fuel while you can, then cook with low-wood fuels, clay and pit ovens, hayboxes, and cold food when fire is impossible.
       </p>
+      <div className="toolbar">
+        <a className="solid-btn" href="#/guide/clay-pit-bbq">Clay ovens, pit ovens & BBQs</a>
+        <a className="ghost-btn" href="#/guide/field-tools-blades">Field tools, blades & sharpening</a>
+      </div>
       <div className="card-grid">
         {cookingGuides.map((article) => (
           <a key={article.id} className="card" href={`#/guide/${article.id}`}>
@@ -86,11 +90,17 @@ export function CookingHub() {
             <p>{article.summary}</p>
           </a>
         ))}
+        <a className="card" href="#/guide/field-tools-blades">
+          <div className="meta"><span className="badge high">high</span></div>
+          <h3>DIY Field Tools, Blades & Sharpening</h3>
+          <p>Flint flakes, scrap-metal blades, a hafted axe, and sharpening without a shop stone.</p>
+        </a>
       </div>
       <div className="diagram-grid">
         <FieldDiagram id="rocket-stove" />
         <FieldDiagram id="haybox" />
         <FieldDiagram id="solar-oven" />
+        <FieldDiagram id="clay-oven" />
       </div>
     </div>
   );

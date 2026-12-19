@@ -428,7 +428,7 @@ export default function App() {
           </a>
           <a className="card" href="#/cooking">
             <h3>Zero-Power Cooking</h3>
-            <p>Gas, rocket stoves, gorse, haybox, and cold-food stages.</p>
+            <p>Gas, clay and pit ovens, rocket stoves, haybox, and cold-food stages.</p>
           </a>
           <a className="card" href="#/growing">
             <h3>Survival Crops</h3>
@@ -500,6 +500,19 @@ export default function App() {
             <a key={item.id} className="ghost-btn" href={`#/encyclopedia/${item.id}`}>{item.title}</a>
           ))}
         </div>
+        {domain === "selfsufficiency" && (
+          <div className="toolbar">
+            <a className="solid-btn" href="#/guide/field-tools-blades">Field tools, blades & sharpening</a>
+            <a className="ghost-btn" href="#/guide/clay-pit-bbq">Clay ovens, pit ovens & BBQs</a>
+            <a className="ghost-btn" href="#/guide/cordage">Cordage</a>
+          </div>
+        )}
+        {domain === "cooking" && (
+          <div className="toolbar">
+            <a className="solid-btn" href="#/cooking">Open cooking hub</a>
+            <a className="ghost-btn" href="#/guide/clay-pit-bbq">Clay ovens, pit ovens & BBQs</a>
+          </div>
+        )}
         {domain === "medicine" && (
           <div className="toolbar">
             <a className="solid-btn" href="#/medical">Open medical library</a>
@@ -641,6 +654,7 @@ export default function App() {
           <a className="card" href="#/tools/water"><h3>Water calculator</h3><p>Bleach, boiling, hydration.</p></a>
           <a className="card" href="#/tools/morse"><h3>Morse signaler</h3><p>Translate, tone, and flash.</p></a>
           <a className="card" href="#/tools/knots"><h3>Knots & lashings</h3><p>Step diagrams for essential knots.</p></a>
+          <a className="card" href="#/guide/field-tools-blades"><h3>Field tools & sharpening</h3><p>Flint, scrap blades, hafting, and honing without a stone.</p></a>
           <a className="card" href="#/tools/wizard"><h3>Decision wizard</h3><p>What is your situation right now?</p></a>
           <a className="card" href="#/checklists"><h3>Checklists</h3><p>Bags, stockpile, first aid.</p></a>
           <a className="card" href="#/vault"><h3>Field vault</h3><p>Notes, radio, backup.</p></a>
