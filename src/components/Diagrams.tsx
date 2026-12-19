@@ -32,6 +32,7 @@ const titles: Record<string, string> = {
   "axe-haft": "Hafted axe head with lashing and a locking wedge",
   "bevel-angle": "Knife bevel at 15–20 degrees and axe bevel at 25–30 degrees",
   "mug-hone": "Honing a blade on the unglazed ring of a mug",
+  "solar-chain": "Solar panel charging a power bank before the phone or laptop",
 };
 
 function Frame({ id, children }: { id: string; children: ReactNode }) {
@@ -637,6 +638,27 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={448} y={170}>Stroke</Label>
         <Label x={70} y={292}>Blade lies on the unglazed ring. Draw heel to tip.</Label>
         <Label x={70} y={320}>Hone both sides, then strop off the burr.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "solar-chain") {
+    return (
+      <Frame id={id}>
+        <rect x="28" y="108" width="156" height="92" className="diagram-accent-fill" />
+        <path d="M48 128 H164 M48 148 H164 M48 168 H164" className="diagram-stroke" />
+        <rect x="246" y="96" width="168" height="116" className="diagram-fill" />
+        <rect x="470" y="112" width="132" height="84" rx="10" className="diagram-stroke" />
+        <path d="M184 154 H246" className="diagram-accent" />
+        <path d="M414 154 H470" className="diagram-accent" />
+        <path d="M232 146 L246 154 L232 162" className="diagram-accent" />
+        <path d="M456 146 L470 154 L456 162" className="diagram-accent" />
+        <Label x={48} y={96}>Solar panel</Label>
+        <Label x={262} y={84}>Power bank</Label>
+        <Label x={262} y={232}>or LiFePO4 station</Label>
+        <Label x={486} y={96}>Phone / laptop</Label>
+        <Label x={40} y={292}>Panel to battery, then battery to the device.</Label>
+        <Label x={40} y={322}>A cloud drops panel voltage and resets a direct USB-C charge.</Label>
       </Frame>
     );
   }

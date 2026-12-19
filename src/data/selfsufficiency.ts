@@ -118,7 +118,7 @@ export const selfSufficiencyGuides: Article[] = [
     severity: "routine",
     tags: ["solar", "12v", "battery", "power"],
     minutes: 7,
-    related: ["grid-down", "emergency-radio"],
+    related: ["offgrid-power-devices", "grid-down", "emergency-radio"],
     sections: [
       {
         heading: "Keep the load small",
@@ -138,6 +138,125 @@ export const selfSufficiencyGuides: Article[] = [
             kind: "warning",
             title: "WARNING",
             text: "Shorted batteries can cause fire and burns. Remove rings and watches before working on battery terminals.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "offgrid-power-devices",
+    kind: "guide",
+    domain: "selfsufficiency",
+    title: "Off-Grid Power, Portable Solar & Long-Battery Devices",
+    summary:
+      "Keep a phone or tablet alive for weeks with small solar, a power bank or LiFePO4 station, and devices that sip power. A laptop costs far more energy.",
+    severity: "high",
+    tags: ["solar", "power bank", "lifepo4", "usb-c", "phone battery", "macbook", "ipad", "kindle"],
+    minutes: 16,
+    related: ["offgrid-power", "offgrid-comms", "emergency-radio", "grid-down"],
+    sections: [
+      {
+        heading: "Phone versus laptop energy",
+        body: [
+          "A phone is the practical offline computer when the grid is down. Survival-DB is built to live on a phone, and a phone battery is small enough to refill from a compact panel and a power bank. A laptop is useful, but it spends several times more energy for the same reading.",
+        ],
+        table: {
+          headers: ["Device", "Typical battery", "What that means off-grid"],
+          rows: [
+            ["Smartphone", "About 15–20 Wh", "A 20,000 mAh bank can refill it several times"],
+            ["iPad", "About 20–30 Wh", "Still a small refill from compact solar"],
+            ["Laptop", "About 50–70 Wh", "Needs a larger bank or a power station, and more sun"],
+          ],
+        },
+        bullets: [
+          "Watt-hours, not marketing watts, tell you how long a device lasts. A 20 Wh phone battery is roughly a third of a 60 Wh laptop battery.",
+          "Keep one charged phone as the guide, map, and torch. Use a second device only if you can charge it.",
+          "A laptop earns its keep for long writing or a large imported manual. For daily Survival-DB use, the phone or tablet is easier to keep alive.",
+        ],
+      },
+      {
+        heading: "Portable solar in UK weather",
+        body: [
+          "Panel ratings are measured in bright laboratory sun. A British winter day is often grey, low, and short. A 100 W panel often yields only about 15–35 W on a grey UK day, and about 60–80 W in summer sun if it is aimed well and not shaded. Plan on the grey-day figure.",
+        ],
+        bullets: [
+          "A 28–40 W foldable monocrystalline panel is the right size for phones and a 20,000 mAh power bank.",
+          "A 100–200 W foldable panel with USB-C PD, MC4, or XT60 is the size that can feed a MacBook Air and a portable power station.",
+          "Apple Silicon MacBook Air models, M1 to M4, can trickle-charge from about 20–30 W USB-C PD. 45–65 W is the more comfortable range.",
+          "Angle the panel toward the bright part of the sky, keep it out of shade, and wipe off rain film and dirt. A panel flat on wet grass wastes most of a weak day.",
+          "Do not leave a panel where wind can flip it into a road, a greenhouse, or a person.",
+        ],
+        callouts: [
+          {
+            kind: "note",
+            title: "NOTE",
+            text: "These watt figures are planning ranges for UK weather, not a promise. Cloud, season, panel angle, cable loss, and heat all change the result. Watch the bank’s input reading rather than the number printed on the panel.",
+          },
+        ],
+      },
+      {
+        heading: "Charge the bank first, then the device",
+        body: [
+          "The reliable chain is solar panel, then power bank or LiFePO4 power station, then phone or laptop. A battery holds a steady voltage. A panel does not.",
+        ],
+        steps: [
+          "Plug the panel into the power bank or power station, not straight into the phone or MacBook.",
+          "Let the bank take whatever the cloud allows. A few watts still add up across a long grey day.",
+          "Charge the phone or laptop from the bank, where the USB-C supply stays steady.",
+          "If you must use a panel’s own USB port, expect the phone to start and stop charging whenever a cloud passes.",
+        ],
+        diagram: "solar-chain",
+        callouts: [
+          {
+            kind: "warning",
+            title: "WARNING",
+            text: "Plugging a phone or MacBook straight into a solar panel often fails when a UK cloud passes. The voltage drops, the USB-C handshake resets, and charging stops. The battery in the middle is what keeps the device charging.",
+          },
+        ],
+      },
+      {
+        heading: "Power stations and power banks worth carrying",
+        bullets: [
+          "A LiFePO4 portable power station, roughly 256–1024 Wh, is the household store. Units in the EcoFlow River and Delta, Anker SOLIX, and Jackery LiFePO4 ranges are examples of this class: about 3,000 or more charge cycles, a long service life, a built-in MPPT solar input, and 60–100 W USB-C PD ports.",
+          "A high-capacity USB-C PD power bank, about 20,000–27,000 mAh with 65–100 W output, is the pocket store for a phone, tablet, or MacBook Air. Pass-through charging lets the bank charge from solar while it feeds a device, if the maker allows it.",
+          "Check that the bank’s USB-C port can both take a charge and deliver the wattage your laptop needs. A phone-only bank will not run a laptop.",
+          "A hand-crank or dynamo radio is useful for radio and an LED torch. It is not a practical charger for a modern smartphone. The crank makes tiny amounts of power, and the phone wastes much of that negotiating a charge.",
+          "Keep lithium banks dry, out of a hot car, and away from a crushing pack. Stop using a swollen, hissing, or very hot battery.",
+        ],
+        callouts: [
+          {
+            kind: "warning",
+            title: "WARNING",
+            text: "Do not open, crush, or improvise a charger for a lithium power bank or power station. A damaged lithium battery can burn fiercely. Use the maker’s ports and cables.",
+          },
+        ],
+      },
+      {
+        heading: "Long-battery devices for carrying Survival-DB",
+        bullets: [
+          "Apple Silicon MacBook Air, M1 to M4: often about 15–18 hours of real battery, fanless, and able to charge over USB-C PD, including from a 30 W bank or station, though 45–65 W is more comfortable.",
+          "iPad, iPad Air, or iPad mini: often about 10–12 hours, with a small battery of about 20–30 Wh that a compact solar kit can refill.",
+          "A rugged Android phone or tablet with a 10,000–20,000 mAh battery, or any modern OLED phone, can be stretched to 5–7 days or more if Survival-DB stays in Tactical Dark or Red-Light mode and the radios stay off.",
+          "An e-ink reader such as a Kindle, Kobo, or Boox can last weeks per charge. Use it for exported text or PDF manuals. It is a poor substitute for the interactive map and search, but it saves the phone.",
+        ],
+      },
+      {
+        heading: "Phone battery-stretching checklist",
+        checklist: [
+          "Turn on Airplane Mode. This is the biggest saving when masts are down, because the phone stops hunting for a tower.",
+          "Turn on Low Power Mode or the Android battery saver.",
+          "Use Tactical Dark or Red-Light Night. An OLED screen uses less power on a dark page.",
+          "Set brightness to about 10%, and raise it only while you are reading a map or a label.",
+          "Turn off Wi-Fi, Bluetooth, GPS, and background refresh unless you are using that radio.",
+          "Keep the phone warm inside a coat in cold UK weather. Lithium capacity falls sharply near 0°C, and a cold phone can shut down while it still shows charge.",
+          "Charge in short sessions from the bank. Do not leave the phone on a panel in full sun, where heat ages the battery.",
+          "Download nothing you already have. Survival-DB is meant to run from the copy already on the phone.",
+        ],
+        callouts: [
+          {
+            kind: "tip",
+            title: "FIELD TIP",
+            text: "If a mast is still up and someone needs 999, turn Airplane Mode off for that call, then turn it back on. A dead phone cannot call, and a phone hunting for a dead network will be dead sooner.",
           },
         ],
       },

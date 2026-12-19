@@ -55,7 +55,7 @@ export const domains = [
   { id: "shelter", title: "Shelter", blurb: "Stay warm and dry in UK wind, rain, and snow." },
   { id: "food", title: "Food & Foraging", blurb: "UK wild plants, fungi, coast, and deadly lookalikes." },
   { id: "navigation", title: "Navigation & Signalling", blurb: "OS and Irish grids, rescue, off-grid radio, and being found." },
-  { id: "selfsufficiency", title: "Self-Sufficiency", blurb: "Garden, power, cordage, field tools, community." },
+  { id: "selfsufficiency", title: "Self-Sufficiency", blurb: "Garden, portable solar, cordage, field tools, community." },
   { id: "cornwall", title: "Coastal & Regional", blurb: "UK and Ireland coasts, tides, baits, and regional hazards." },
   { id: "cooking", title: "Zero-Power Cooking", blurb: "Fuel, clay and pit ovens, rocket stoves, haybox, and cold food." },
   { id: "growing", title: "Survival Crops", blurb: "Fast calories, with notes for each UK and Irish region." },

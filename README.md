@@ -28,12 +28,14 @@ npm run dev
 - A region switcher for All UK & Ireland, England, Scotland, Wales, and Ireland, with local emergency contacts and hazards
 - An offline tactical map of Britain and Ireland with pins, grid references, distance, and optional cached local tiles
 - An off-grid comms guide for PMR446, Meshtastic, CB, amateur radio, marine VHF, broadcast radio, and rally points
+- An off-grid power guide for UK solar, power banks, LiFePO4 stations, and long-battery devices
+- A Save to Phone install card for iPhone and Android, with persistent offline storage
 - A coastal and regional hub with photographed fish and shellfish, fishing rigs, baits, tides, and preservation, including Newquay detail
 - A UK mushroom library with deadly lookalikes and side-by-side comparisons
 - Zero-power cooking, clay and pit ovens, improvised grills, treeless Cornwall fuels, and fast Cornish survival crops
 - DIY field tools, flint and scrap blades, hafted axes, and sharpening without a shop stone
 - Long-term food storage, Mylar packing, home canning, UK bulk buying, seawater distillation, and Cornish sea salt
-- Theme-aware SVG field diagrams for ovens, tools, stoves, rigs, filters, shelters, first aid, house water, and 12V solar
+- Theme-aware SVG field diagrams for ovens, tools, solar charging, stoves, rigs, filters, shelters, first aid, house water, and 12V solar
 - Interactive tools: water calculator, Morse signaler, knot guide, checklists, decision wizard, field vault
 - A local reference library ingested at build time from Project Gutenberg, Internet Archive public-domain scans, Wikipedia, and Wikibooks
 - An offline importer for your own PDF, TXT, and Markdown manuals

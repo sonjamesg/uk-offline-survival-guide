@@ -83,8 +83,11 @@ export function TacticalMap({ region }: { region: RegionId }) {
   const [tileMessage, setTileMessage] = useState("");
   const [stats, setStats] = useState({ count: 0, bytes: 0 });
   const [online, setOnline] = useState(navigator.onLine);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const view = useRef({ x: mercatorX(-4.2), y: mercatorY(54.6), scale: 22000 });
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ distance: number; scale: number } | null>(null);
   const tileImages = useRef(new Map<string, HTMLImageElement>());
 
   useEffect(() => {
@@ -143,8 +146,8 @@ export function TacticalMap({ region }: { region: RegionId }) {
     if (!canvas || !wrap || !bundle) return;
     const width = wrap.clientWidth;
     const height = window.innerWidth < 700
-      ? Math.max(280, Math.min(420, window.innerHeight - 430))
-      : Math.max(340, Math.min(560, window.innerHeight - 360));
+      ? Math.max(200, Math.min(244, window.innerHeight - 620))
+      : Math.max(280, Math.min(460, window.innerHeight - 470));
     const ratio = window.devicePixelRatio || 1;
     canvas.width = width * ratio;
     canvas.height = height * ratio;
@@ -333,8 +336,42 @@ export function TacticalMap({ region }: { region: RegionId }) {
   }, [bundle, visiblePins, selectedId, measure, source]);
 
   useEffect(() => {
-    if (draft) editorRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (!draft) return;
+    setSheetOpen(true);
   }, [draft]);
+
+  useEffect(() => {
+    if (!draft || !sheetOpen) return;
+    const frame = window.requestAnimationFrame(() => {
+      const sheet = editorRef.current?.closest(".map-side");
+      const actions = editorRef.current?.querySelector(".toolbar");
+      if (sheet instanceof HTMLElement && actions instanceof HTMLElement && window.innerWidth < 960) {
+        const sheetBox = sheet.getBoundingClientRect();
+        const actionBox = actions.getBoundingClientRect();
+        if (actionBox.bottom > sheetBox.bottom - 12) {
+          sheet.scrollTop += actionBox.bottom - sheetBox.bottom + 20;
+        }
+        return;
+      }
+      editorRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [draft, sheetOpen]);
+
+  function clampScale(scale: number) {
+    return Math.max(8000, Math.min(180000, scale));
+  }
+
+  function zoomBy(factor: number) {
+    view.current.scale = clampScale(view.current.scale * factor);
+    draw();
+  }
+
+  function pointerDistance() {
+    const points = [...pointers.current.values()];
+    if (points.length < 2) return 0;
+    return Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+  }
 
   function pointerPos(event: PointerEvent<HTMLCanvasElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -407,9 +444,12 @@ export function TacticalMap({ region }: { region: RegionId }) {
           </datalist>
         </label>
         <button className="ghost-btn" onClick={() => jumpTo(jump || "All UK & Ireland")}>Go</button>
-        <button className={mode === "pan" ? "solid-btn" : "ghost-btn"} onClick={() => setMode("pan")}>Pan</button>
-        <button className={mode === "pin" ? "solid-btn" : "ghost-btn"} onClick={() => setMode("pin")}>Drop pin</button>
-        <button className={mode === "measure" ? "solid-btn" : "ghost-btn"} onClick={() => { setMode("measure"); setMeasure([]); }}>Measure</button>
+        <div className="map-modes">
+          <button className={mode === "pan" ? "solid-btn" : "ghost-btn"} onClick={() => setMode("pan")}>Pan</button>
+          <button className={mode === "pin" ? "solid-btn" : "ghost-btn"} onClick={() => setMode("pin")}>Drop pin</button>
+          <button className={mode === "measure" ? "solid-btn" : "ghost-btn"} onClick={() => { setMode("measure"); setMeasure([]); }}>Measure</button>
+        </div>
+        <span className="map-hint">Drag to pan. Pinch or use + and − to zoom. Drop pin, then tap the map.</span>
       </div>
       <div className="map-layout">
         <div className="map-stage" ref={wrapRef}>
@@ -418,21 +458,47 @@ export function TacticalMap({ region }: { region: RegionId }) {
             <br />
             {measureText}
           </div>
+          <div className="map-zoom">
+            <button className="solid-btn" type="button" aria-label="Zoom in" onClick={() => zoomBy(1.25)}>+</button>
+            <button className="ghost-btn" type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.25)}>−</button>
+          </div>
           <canvas
             ref={canvasRef}
             onPointerDown={(event) => {
-              event.currentTarget.setPointerCapture(event.pointerId);
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch {
+                // A pointer can end before capture is available. Pan and pin still use the event stream.
+              }
+              pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+              if (pointers.current.size === 2) {
+                pinch.current = { distance: pointerDistance(), scale: view.current.scale };
+                if (drag.current) drag.current.moved = true;
+                return;
+              }
               drag.current = { x: event.clientX, y: event.clientY, moved: false };
             }}
             onPointerMove={(event) => {
               const pos = pointerPos(event);
               const point = unproject(pos.px, pos.py, pos.width, pos.height);
               setCursor(point);
+              if (pointers.current.has(event.pointerId)) {
+                pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+              }
+              if (pointers.current.size >= 2 && pinch.current) {
+                const distance = pointerDistance();
+                if (pinch.current.distance > 0 && distance > 0) {
+                  view.current.scale = clampScale(pinch.current.scale * (distance / pinch.current.distance));
+                  draw();
+                }
+                if (drag.current) drag.current.moved = true;
+                return;
+              }
               if (!drag.current) return;
               const dx = event.clientX - drag.current.x;
               const dy = event.clientY - drag.current.y;
-              if (Math.hypot(dx, dy) > 4) drag.current.moved = true;
-              if (mode === "pan" && drag.current.moved) {
+              if (Math.hypot(dx, dy) > 8) drag.current.moved = true;
+              if (drag.current.moved) {
                 view.current.x -= dx / view.current.scale;
                 view.current.y -= dy / view.current.scale;
                 drag.current.x = event.clientX;
@@ -441,11 +507,13 @@ export function TacticalMap({ region }: { region: RegionId }) {
               }
             }}
             onPointerUp={(event) => {
+              pointers.current.delete(event.pointerId);
+              if (pointers.current.size < 2) pinch.current = null;
               const pos = pointerPos(event);
               const point = unproject(pos.px, pos.py, pos.width, pos.height);
               const moved = drag.current?.moved;
               drag.current = null;
-              if (moved) return;
+              if (moved || pointers.current.size > 0) return;
               const existing = hitPin(point.lat, point.lon);
               if (existing) {
                 setSelectedId(existing.id);
@@ -455,9 +523,21 @@ export function TacticalMap({ region }: { region: RegionId }) {
               if (mode === "pin") openDraft(point.lat, point.lon);
               if (mode === "measure") setMeasure((current) => (current.length >= 2 ? [point] : [...current, point]));
             }}
+            onPointerCancel={(event) => {
+              pointers.current.delete(event.pointerId);
+              if (pointers.current.size < 2) pinch.current = null;
+              drag.current = null;
+            }}
           />
         </div>
-        <aside className="map-side panel">
+        <button className="ghost-btn map-sheet-toggle" type="button" onClick={() => setSheetOpen((open) => !open)}>
+          {sheetOpen ? "Hide pins and filters" : "Pins, filters, and pin list"}
+        </button>
+        <aside className={`map-side panel ${sheetOpen ? "open" : ""}`}>
+          <div className="map-sheet-head">
+            <strong>Pins and filters</strong>
+            <button className="ghost-btn" type="button" onClick={() => setSheetOpen(false)}>Close</button>
+          </div>
           {draft && (
             <section className="pin-editor" ref={editorRef}>
               <h2>{pins.some((pin) => pin.id === draft.id) ? "Edit pin" : "New pin"}</h2>

@@ -25,6 +25,7 @@ import { MedicineDetail, MedicinesLibrary } from "./components/Medicines";
 import { CookingHub, CornwallHub, GrowingHub } from "./components/Cornwall";
 import { FoodStoreList, StorageHub } from "./components/FoodStore";
 import { FieldDiagram } from "./components/Diagrams";
+import { SaveToPhoneCard, SaveToPhoneModal } from "./components/InstallApp";
 import { ImporterPanel } from "./components/Importer";
 import { listImportedDocs, type ImportedDoc } from "./lib/imports";
 import type { SearchDoc } from "./data/types";
@@ -98,16 +99,29 @@ function ArticleView({ article }: { article: Article }) {
             </ul>
           )}
           {section.table && (
-            <table>
-              <thead>
-                <tr>{section.table.headers.map((header) => <th key={header}>{header}</th>)}</tr>
-              </thead>
-              <tbody>
+            <>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>{section.table.headers.map((header) => <th key={header}>{header}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row) => (
+                      <tr key={row.join("|")}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="table-cards">
                 {section.table.rows.map((row) => (
-                  <tr key={row.join("|")}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>
+                  <article className="table-card" key={row.join("|")}>
+                    {section.table?.headers.map((header, index) => (
+                      <p key={header}><strong>{header}:</strong> {row[index]}</p>
+                    ))}
+                  </article>
                 ))}
-              </tbody>
-            </table>
+              </div>
+            </>
           )}
           {section.diagram && <FieldDiagram id={section.diagram} />}
         </section>
@@ -137,7 +151,7 @@ function ArticleView({ article }: { article: Article }) {
   );
 }
 
-function OfflineBadge() {
+function OfflineBadge({ onSaveToPhone }: { onSaveToPhone: () => void }) {
   const [online, setOnline] = useState(navigator.onLine);
   const [storage, setStorage] = useState("estimating cache size");
   const [verify, setVerify] = useState("");
@@ -197,7 +211,10 @@ function OfflineBadge() {
         {corpusStats.guides} guides · {corpusStats.medical} medical entries · {corpusStats.medicines} medicine groups · {corpusStats.plants} plants · {corpusStats.fungi} fungi · {corpusStats.coast} coastal species · {corpusStats.manuals} manuals
       </p>
       <p className="mono">{storage}</p>
-      <button className="ghost-btn" onClick={verifyCache}>Verify offline cache</button>
+      <div className="toolbar">
+        <button className="ghost-btn" onClick={verifyCache}>Verify offline cache</button>
+        <button className="solid-btn" onClick={onSaveToPhone}>Save to Phone (Offline)</button>
+      </div>
       {verify && <p>{verify}</p>}
     </div>
   );
@@ -297,6 +314,7 @@ export default function App() {
   const [region, setRegion] = useState<RegionId>(() => loadRegion());
   const profile = regionProfile(region);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [installOpen, setInstallOpen] = useState(false);
   const [imports, setImports] = useState<ImportedDoc[]>([]);
   const docs = useMemo(() => {
     const base = buildSearchDocs();
@@ -323,6 +341,8 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     saveTheme(theme);
+    const themeColor = theme === "daylight" ? "#f4efe4" : theme === "night" ? "#000000" : "#10140f";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColor);
   }, [theme]);
 
   useEffect(() => {
@@ -351,6 +371,7 @@ export default function App() {
     ["#/medicines", "Medicines"],
     ["#/coastal", "Coast"],
     ["#/guide/offgrid-comms", "Comms"],
+    ["#/guide/offgrid-power-devices", "Power"],
     ["#/cooking", "Cooking"],
     ["#/growing", "Growing"],
     ["#/storage", "Storage"],
@@ -380,6 +401,8 @@ export default function App() {
             <div className="toolbar">
               <a className="solid-btn" href="#/map">Tactical map</a>
               <a className="ghost-btn" href="#/guide/offgrid-comms">Off-grid comms</a>
+              <a className="ghost-btn" href="#/guide/offgrid-power-devices">Off-grid power</a>
+              <button className="ghost-btn" onClick={() => setInstallOpen(true)}>Save to Phone</button>
               <a className="ghost-btn" href="#/medical">Medical library</a>
               <a className="ghost-btn" href="#/medicines">Medicines & insulin</a>
               <a className="ghost-btn" href="#/coastal">Coast & region</a>
@@ -387,7 +410,7 @@ export default function App() {
             </div>
             </div>
           </div>
-          <OfflineBadge />
+          <OfflineBadge onSaveToPhone={() => setInstallOpen(true)} />
         </section>
         <div className="uk-help">
           <a href="#/guide/uk-emergency-help"><strong>{profile.emergency}</strong>Life-threatening emergency</a>
@@ -403,6 +426,7 @@ export default function App() {
           <p><strong>Weather:</strong> {profile.weather}</p>
           <p>{profile.growing}</p>
         </section>
+        <SaveToPhoneCard />
         <div className="card-grid">
           {domains.map((domain) => (
             <a key={domain.id} className="card" href={domain.id === "playbooks" ? "#/playbooks" : `#/encyclopedia/${domain.id}`}>
@@ -421,6 +445,10 @@ export default function App() {
           <a className="card" href="#/guide/offgrid-comms">
             <h3>Off-Grid Comms</h3>
             <p>Contact people with no internet: PMR446, Meshtastic, VHF, and rally points.</p>
+          </a>
+          <a className="card" href="#/guide/offgrid-power-devices">
+            <h3>Off-Grid Power</h3>
+            <p>Portable solar, power banks, and long-battery devices for keeping a phone alive.</p>
           </a>
           <a className="card" href="#/coastal">
             <h3>Coastal & Regional Survival</h3>
@@ -505,6 +533,7 @@ export default function App() {
             <a className="solid-btn" href="#/guide/field-tools-blades">Field tools, blades & sharpening</a>
             <a className="ghost-btn" href="#/guide/clay-pit-bbq">Clay ovens, pit ovens & BBQs</a>
             <a className="ghost-btn" href="#/guide/cordage">Cordage</a>
+            <a className="ghost-btn" href="#/guide/offgrid-power-devices">Off-grid power</a>
           </div>
         )}
         {domain === "cooking" && (
@@ -724,6 +753,7 @@ export default function App() {
         <a href="#/tools">Tools</a>
       </nav>
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} docs={docs} />
+      <SaveToPhoneModal open={installOpen} onClose={() => setInstallOpen(false)} />
     </div>
   );
 }
