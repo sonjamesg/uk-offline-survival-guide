@@ -23,6 +23,8 @@ const titles: Record<string, string> = {
   "coil-still": "Kettle and coil condenser still",
   "solar-seawater-still": "Coastal solar seawater still",
   "sea-salt-pan": "Solar pan for harvesting sea salt",
+  "radio-los": "Radio line of sight and a hilltop relay",
+  "mesh-hop": "Meshtastic mesh hopping across high ground",
 };
 
 function Frame({ id, children }: { id: string; children: ReactNode }) {
@@ -434,6 +436,45 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={300} y={120}>Clear cover</Label>
         <Label x={80} y={290}>Seawater or wet brine</Label>
         <Label x={80} y={330}>Yield is often under 1 litre a day from a small still. Taste for salt.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "radio-los") {
+    return (
+      <Frame id={id}>
+        <path d="M40 280 H600" className="diagram-muted" />
+        <path d="M70 280 L150 170 L230 280" className="diagram-stroke" />
+        <path d="M390 280 L490 90 L590 280" className="diagram-stroke" />
+        <path d="M150 150 V110" className="diagram-accent" />
+        <path d="M490 70 V30" className="diagram-accent" />
+        <path d="M160 120 L480 55" className="diagram-accent" />
+        <path d="M150 190 Q300 250 470 200" className="diagram-danger" />
+        <Label x={120} y={300}>Valley radio</Label>
+        <Label x={455} y={300}>Hilltop relay</Label>
+        <Label x={250} y={48}>Clear line of sight</Label>
+        <Label x={250} y={250}>Blocked path</Label>
+        <Label x={40} y={340}>Height and a clear path beat shouting into a radio in a dip.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "mesh-hop") {
+    return (
+      <Frame id={id}>
+        <rect x="40" y="200" width="90" height="50" className="diagram-fill" />
+        <rect x="200" y="80" width="90" height="50" className="diagram-accent-fill" />
+        <rect x="360" y="70" width="90" height="50" className="diagram-accent-fill" />
+        <rect x="510" y="200" width="90" height="50" className="diagram-fill" />
+        <path d="M130 220 L200 120" className="diagram-accent" />
+        <path d="M290 105 H360" className="diagram-accent" />
+        <path d="M450 110 L510 220" className="diagram-accent" />
+        <Label x={48} y={230}>Phone A</Label>
+        <Label x={208} y={110}>Hill node</Label>
+        <Label x={368} y={100}>Hill node</Label>
+        <Label x={522} y={230}>Phone B</Label>
+        <Label x={40} y={300}>868 MHz LoRa in the UK and Ireland. No mast and no internet.</Label>
+        <Label x={40} y={330}>A message hops node to node while each relay still has power.</Label>
       </Frame>
     );
   }

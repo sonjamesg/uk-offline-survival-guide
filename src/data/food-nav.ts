@@ -479,7 +479,7 @@ export const foodNavGuides: Article[] = [
     severity: "high",
     tags: ["radio", "pmr446", "channel 16", "bbc radio 4", "198 khz", "coastguard"],
     minutes: 8,
-    related: ["signaling", "morse-code", "grid-down"],
+    related: ["offgrid-comms", "signaling", "morse-code", "grid-down"],
     sections: [
       {
         heading: "What each service is for",

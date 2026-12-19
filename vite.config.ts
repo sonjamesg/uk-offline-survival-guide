@@ -7,12 +7,20 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.svg", "icons/icon-192.png", "icons/icon-512.png"],
+      includeAssets: [
+        "favicon-16x16.png",
+        "favicon-32x32.png",
+        "apple-touch-icon.png",
+        "icons/icon-192.png",
+        "icons/icon-512.png",
+        "images/logo.webp",
+        "images/logo.jpg",
+      ],
       manifest: {
-        name: "Survival-DB · UK",
-        short_name: "Survival-DB UK",
+        name: "UK Offline Survival Guide (Survival-DB)",
+        short_name: "UK Survival",
         description:
-          "Offline UK survival encyclopedia with medical, medicines, coastal, plant, and fungi libraries, and a field toolkit.",
+          "Offline UK and Ireland survival encyclopedia with a tactical map, off-grid comms, medical, medicines, coastal, plant, and fungi libraries.",
         theme_color: "#10140f",
         background_color: "#10140f",
         display: "standalone",

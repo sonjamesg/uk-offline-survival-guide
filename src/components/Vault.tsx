@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { allArticles, corpusStats, library } from "../data";
 import { loadJson, saveJson } from "../lib/storage";
+import { loadPins } from "../lib/pins";
 import { ImporterPanel } from "./Importer";
 
 export interface VaultData {
@@ -35,13 +36,14 @@ export function VaultPage() {
     URL.revokeObjectURL(url);
   }
 
-  function exportBackup() {
+  async function exportBackup() {
+    const pins = await loadPins();
     download(
       "survival-db-vault.json",
-      JSON.stringify({ exportedAt: new Date().toISOString(), vault, checklists: collectChecklists() }, null, 2),
+      JSON.stringify({ exportedAt: new Date().toISOString(), vault, checklists: collectChecklists(), pins }, null, 2),
       "application/json",
     );
-    setMessage("Vault backup downloaded.");
+    setMessage("Vault backup downloaded, including tactical map pins.");
   }
 
   function exportArchive() {

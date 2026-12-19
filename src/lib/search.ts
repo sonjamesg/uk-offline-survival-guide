@@ -112,6 +112,8 @@ export function searchCorpus(
       if (body.includes(token)) score += 1.5;
     }
 
+    if (score <= 0) continue;
+
     if (doc.severity === "critical") score += 1.5;
     const titleHasAllTokens = qTokens.length > 0 && qTokens.every((token) => title.includes(token));
     if (titleHasAllTokens) score += 28;
@@ -142,7 +144,7 @@ export function highlight(text: string, query: string): Array<string | { mark: s
     .filter((p) => p.length > 1)
     .map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   if (!parts.length) return [text];
-  const re = new RegExp(`(${parts.join("|")})`, "ig");
+  const re = new RegExp(`\\b(${parts.join("|")})\\b`, "ig");
   const out: Array<string | { mark: string }> = [];
   let last = 0;
   for (const match of text.matchAll(re)) {

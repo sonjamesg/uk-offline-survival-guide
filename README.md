@@ -1,6 +1,6 @@
-# Survival-DB · UK
+# UK Offline Survival Guide (Survival-DB)
 
-Offline-first survival encyclopedia, scenario playbook, UK wild-plant library, and field toolkit for Britain. After the first load, the app is designed to remain usable with no network.
+Offline-first survival encyclopedia, scenario playbook, wild-plant library, and field toolkit for Britain and Ireland. After the first load, the app is designed to remain usable with no network.
 
 ## Run
 
@@ -25,7 +25,10 @@ npm run dev
 - A photographed medical library for injury and illness, with what you can do and when to call 999 or NHS 111
 - A no-supply medicines library covering insulin, steroids, inhalers, and other pharmaceuticals that cannot be replaced with herbs or homemade substitutes
 - An illustrated UK wild plant, berry, seaweed, and deadly-lookalike library with locally stored photographs
-- A Cornwall and Newquay coastal hub with photographed fish and shellfish, fishing rigs, baits, tides, and preservation
+- A region switcher for All UK & Ireland, England, Scotland, Wales, and Ireland, with local emergency contacts and hazards
+- An offline tactical map of Britain and Ireland with pins, grid references, distance, and optional cached local tiles
+- An off-grid comms guide for PMR446, Meshtastic, CB, amateur radio, marine VHF, broadcast radio, and rally points
+- A coastal and regional hub with photographed fish and shellfish, fishing rigs, baits, tides, and preservation, including Newquay detail
 - A UK mushroom library with deadly lookalikes and side-by-side comparisons
 - Zero-power cooking, treeless Cornwall fuels, and fast Cornish survival crops
 - Long-term food storage, Mylar packing, home canning, UK bulk buying, seawater distillation, and Cornish sea salt

@@ -11,7 +11,7 @@ export const ukGuides: Article[] = [
     severity: "critical",
     tags: ["999", "112", "mountain rescue", "coastguard", "rnli", "nhs 111", "met office", "floodline"],
     minutes: 8,
-    related: ["emergency-radio", "signaling", "flood"],
+    related: ["offgrid-comms", "emergency-radio", "signaling", "flood"],
     sections: [
       {
         heading: "Call for help",
@@ -45,7 +45,8 @@ export const ukGuides: Article[] = [
         bullets: [
           "Met Office weather warnings: yellow, amber, and red. Red means danger to life and take action now.",
           "Environment Agency, Natural Resources Wales, and SEPA flood alerts and warnings. In England call Floodline on 0345 988 1188 when the phones work.",
-          "BBC Radio 4 carries emergency broadcasts: 198 kHz long wave and local FM. Keep a battery or wind-up radio.",
+          "BBC Radio 4 carries emergency broadcasts: 198 kHz long wave and local FM. In the Republic of Ireland, listen to RTÉ. Keep a battery or wind-up radio.",
+          "In Scotland, urgent medical advice is NHS 24 on 111. In the Republic of Ireland, use HSE services. Northern Ireland uses 999 and local GP out-of-hours services.",
           "Local authority rest centres open in major floods and evacuations. Follow official evacuation advice.",
         ],
       },

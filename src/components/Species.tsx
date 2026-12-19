@@ -199,10 +199,11 @@ export function CoastLibrary() {
 
   return (
     <div>
-      <p className="kicker">North Cornwall coast</p>
-      <h1>Cornish Fish & Shellfish</h1>
+      <p className="kicker">UK and Ireland shores</p>
+      <h1>Coastal Fish & Shellfish</h1>
       <p className="lede">
-        Fifteen shore and inshore species for Newquay and the north coast, with habitat, marks, bait, season, and safety notes.
+        Fifteen shore and inshore species photographed for this library, with habitat, marks, bait, season, and safety notes.
+        The detailed seasons and marks are written for Newquay and north Cornwall; check local rules and seasons on other coasts.
         Photographs are bundled for offline use.
       </p>
       <div className="plant-filters panel">

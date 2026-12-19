@@ -13,6 +13,8 @@ import {
 import type { Article, CalloutKind, Severity } from "./data/types";
 import { highlight, searchCorpus } from "./lib/search";
 import { loadTheme, saveTheme, type ThemeMode } from "./lib/storage";
+import { loadRegion, regionProfile, saveRegion, REGIONS, type RegionId } from "./lib/region";
+import { TacticalMap } from "./components/TacticalMap";
 import { ChecklistTool, MorseTool, WaterTool, WizardTool } from "./components/Tools";
 import { KnotGuide } from "./components/Knots";
 import { toggleBookmark, VaultPage } from "./components/Vault";
@@ -292,6 +294,8 @@ function SearchModal({
 export default function App() {
   const { path, parts } = useHashRoute();
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
+  const [region, setRegion] = useState<RegionId>(() => loadRegion());
+  const profile = regionProfile(region);
   const [searchOpen, setSearchOpen] = useState(false);
   const [imports, setImports] = useState<ImportedDoc[]>([]);
   const docs = useMemo(() => {
@@ -322,6 +326,10 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    saveRegion(region);
+  }, [region]);
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -338,9 +346,11 @@ export default function App() {
 
   const nav = [
     ["#/", "Home"],
+    ["#/map", "Map"],
     ["#/medical", "Medical"],
     ["#/medicines", "Medicines"],
-    ["#/cornwall", "Cornwall"],
+    ["#/coastal", "Coast"],
+    ["#/guide/offgrid-comms", "Comms"],
     ["#/cooking", "Cooking"],
     ["#/growing", "Growing"],
     ["#/storage", "Storage"],
@@ -359,28 +369,40 @@ export default function App() {
     page = (
       <>
         <section className="hero">
-          <div className="panel">
-            <p className="kicker">Offline UK field manual</p>
-            <h1>Survival-DB · UK</h1>
+          <div className="panel hero-brand">
+            <img className="hero-logo" src="/images/logo.webp" alt="UK Offline Survival Guide" width="160" height="160" />
+            <div>
+            <p className="kicker">Offline UK and Ireland field manual</p>
+            <h1>UK Offline Survival Guide</h1>
             <p className="lede">
-              A self-contained guide to surviving in Britain, with a photographed medical library, a no-supply medicines guide, a Cornwall and Newquay coastal hub, and plants, fungi, and shore species. Once loaded, it works with the internet gone.
+              A self-contained guide to surviving in Britain and Ireland, with a tactical map, off-grid comms, a medical library, medicines guidance, and coastal, plant, and fungi libraries. Once loaded, it works with the internet gone.
             </p>
             <div className="toolbar">
-              <a className="solid-btn" href="#/medical">Medical library</a>
+              <a className="solid-btn" href="#/map">Tactical map</a>
+              <a className="ghost-btn" href="#/guide/offgrid-comms">Off-grid comms</a>
+              <a className="ghost-btn" href="#/medical">Medical library</a>
               <a className="ghost-btn" href="#/medicines">Medicines & insulin</a>
-              <a className="ghost-btn" href="#/cornwall">Cornwall & coast</a>
+              <a className="ghost-btn" href="#/coastal">Coast & region</a>
               <a className="ghost-btn" href="#/tools/wizard">What is your situation?</a>
-              <a className="ghost-btn" href="#/act">Act Now protocols</a>
+            </div>
             </div>
           </div>
           <OfflineBadge />
         </section>
         <div className="uk-help">
-          <a href="#/guide/uk-emergency-help"><strong>999 / 112</strong>Life-threatening emergency</a>
-          <a href="#/guide/uk-emergency-help"><strong>NHS 111</strong>Urgent medical advice</a>
-          <a href="#/guide/emergency-radio"><strong>BBC Radio 4</strong>198 kHz LW and FM</a>
-          <a href="#/playbook/flood"><strong>Floodline</strong>0345 988 1188</a>
+          <a href="#/guide/uk-emergency-help"><strong>{profile.emergency}</strong>Life-threatening emergency</a>
+          <a href="#/guide/uk-emergency-help"><strong>Urgent care</strong>{profile.urgent}</a>
+          <a href="#/guide/uk-emergency-help"><strong>Rescue</strong>{profile.rescue}</a>
+          <a href="#/playbook/flood"><strong>Floods</strong>{profile.flood}</a>
         </div>
+        <section className="panel region-panel">
+          <h2>{profile.label}</h2>
+          <p>{profile.climate}</p>
+          <ul className="bullets">{profile.hazards.map((item) => <li key={item}>{item}</li>)}</ul>
+          <p><strong>Rescue:</strong> {profile.rescue}</p>
+          <p><strong>Weather:</strong> {profile.weather}</p>
+          <p>{profile.growing}</p>
+        </section>
         <div className="card-grid">
           {domains.map((domain) => (
             <a key={domain.id} className="card" href={domain.id === "playbooks" ? "#/playbooks" : `#/encyclopedia/${domain.id}`}>
@@ -392,17 +414,25 @@ export default function App() {
             <h3>Reference Library</h3>
             <p>Public-domain manuals and open-license field references.</p>
           </a>
-          <a className="card" href="#/cornwall">
-            <h3>Cornwall & Coastal Survival</h3>
-            <p>Newquay fishing, tides, baits, and photographed shore species.</p>
+          <a className="card" href="#/map">
+            <h3>Tactical Map</h3>
+            <p>Offline UK and Ireland map with pins, grid references, and distance.</p>
+          </a>
+          <a className="card" href="#/guide/offgrid-comms">
+            <h3>Off-Grid Comms</h3>
+            <p>Contact people with no internet: PMR446, Meshtastic, VHF, and rally points.</p>
+          </a>
+          <a className="card" href="#/coastal">
+            <h3>Coastal & Regional Survival</h3>
+            <p>Fishing, tides, baits, and hazards for the selected region.</p>
           </a>
           <a className="card" href="#/cooking">
             <h3>Zero-Power Cooking</h3>
             <p>Gas, rocket stoves, gorse, haybox, and cold-food stages.</p>
           </a>
           <a className="card" href="#/growing">
-            <h3>Cornish Survival Crops</h3>
-            <p>Fast leaves, potatoes, winter greens, and wind tactics.</p>
+            <h3>Survival Crops</h3>
+            <p>Fast leaves, potatoes, winter greens, and regional growing notes.</p>
           </a>
           <a className="card" href="#/storage">
             <h3>Food Storage & Canning</h3>
@@ -410,7 +440,7 @@ export default function App() {
           </a>
           <a className="card" href="#/guide/seawater-still-salt">
             <h3>Seawater Stills & Sea Salt</h3>
-            <p>Distil Cornish seawater and harvest salt. Never drink the sea.</p>
+            <p>Distil seawater and harvest salt. Never drink the sea.</p>
           </a>
           <a className="card" href="#/medical">
             <h3>Medical Library</h3>
@@ -429,7 +459,7 @@ export default function App() {
             <p>Edible fungi and deadly lookalikes, with side-by-side photos.</p>
           </a>
           <a className="card" href="#/coast">
-            <h3>Cornish Fish & Shellfish</h3>
+            <h3>Coastal Fish & Shellfish</h3>
             <p>Fifteen photographed species with marks, bait, and season.</p>
           </a>
           <a className="card" href="#/checklists">
@@ -587,12 +617,14 @@ export default function App() {
     page = <MedicineDetail id={parts[1]} />;
   } else if (parts[0] === "medicines") {
     page = <MedicinesLibrary />;
-  } else if (parts[0] === "cornwall") {
-    page = <CornwallHub />;
+  } else if (parts[0] === "map") {
+    page = <TacticalMap region={region} />;
+  } else if (parts[0] === "coastal" || parts[0] === "cornwall") {
+    page = <CornwallHub region={region} />;
   } else if (parts[0] === "cooking") {
     page = <CookingHub />;
   } else if (parts[0] === "growing") {
-    page = <GrowingHub />;
+    page = <GrowingHub region={region} />;
   } else if (parts[0] === "storage" && parts[1] === "foods") {
     page = <FoodStoreList />;
   } else if (parts[0] === "storage") {
@@ -623,10 +655,10 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="#/">
-          <div className="brand-mark">SD</div>
+          <img className="brand-mark" src="/images/logo.webp" alt="" width="42" height="42" />
           <div>
-            <strong>SURVIVAL-DB · UK</strong>
-            <span>OFFLINE UK & CORNWALL MANUAL</span>
+            <strong>UK OFFLINE SURVIVAL GUIDE</strong>
+            <span>SURVIVAL-DB · BRITAIN & IRELAND</span>
           </div>
         </a>
         <button className="search-launch" onClick={() => setSearchOpen(true)}>
@@ -634,6 +666,12 @@ export default function App() {
           <kbd>Ctrl K</kbd>
         </button>
         <div className="top-actions">
+          <label className="region-select">
+            <span>Region</span>
+            <select value={region} onChange={(event) => setRegion(event.target.value as RegionId)} aria-label="Region">
+              {REGIONS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>
           <button className="mode-btn" onClick={() => setTheme(theme === "tactical" ? "daylight" : theme === "daylight" ? "night" : "tactical")} aria-label="Cycle display mode">
             {theme === "tactical" ? "Tactical" : theme === "daylight" ? "Daylight" : "Night"}
           </button>
@@ -660,13 +698,14 @@ export default function App() {
         <main className="main">{page}</main>
       </div>
       <footer className="footer">
-        Survival-DB · UK · bundled public-domain and open-license references · medical, medicine, plant, fungi, and coastal photographs stored locally · no runtime network required after first load.
+        UK Offline Survival Guide (Survival-DB) · bundled public-domain and open-license references · offline map and photographs stored locally · no runtime network required after first load.
         {" "}Corpus: {allArticles.length} articles, {library.length} library volumes.
       </footer>
       <nav className="bottom-nav">
         <a href="#/" className={parts.length === 0 ? "active" : ""}>Home</a>
+        <a href="#/map" className={parts[0] === "map" ? "active" : ""}>Map</a>
         <a href="#/medical" className={parts[0] === "medical" || parts[0] === "medicines" ? "active" : ""}>Medical</a>
-        <a href="#/cornwall" className={parts[0] === "cornwall" || parts[0] === "coast" ? "active" : ""}>Coast</a>
+        <a href="#/coastal" className={parts[0] === "coastal" || parts[0] === "cornwall" || parts[0] === "coast" ? "active" : ""}>Coast</a>
         <a href="#/act">Act</a>
         <a href="#/tools">Tools</a>
       </nav>

@@ -8,6 +8,7 @@
     "ingest": "node scripts/scrape-sources.mjs",
     "fetch-plants": "node scripts/fetch-plant-images.mjs",
     "fetch-species": "node scripts/fetch-species-images.mjs",
+    "build-map": "node scripts/build-offline-map.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview --host 127.0.0.1 --port 4173"

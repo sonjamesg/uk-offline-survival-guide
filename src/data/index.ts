@@ -20,6 +20,7 @@ import { growingGuides } from "./growing";
 import { storageGuides } from "./storage";
 import { storageFoods } from "./storage-foods";
 import { seawaterGuides } from "./seawater";
+import { commsGuides } from "./comms";
 import { medicalLibrary } from "./medical";
 import medicalImages from "./medical-images.json";
 import { medicineLibrary } from "./medicines";
@@ -42,6 +43,7 @@ export const guides: Article[] = [
   ...growingGuides,
   ...storageGuides,
   ...seawaterGuides,
+  ...commsGuides,
 ];
 
 export const allArticles: Article[] = [...protocols, ...guides, ...playbooks];
@@ -52,11 +54,11 @@ export const domains = [
   { id: "fire", title: "Fire", blurb: "Wet British wood, ignition, and carbon monoxide safety." },
   { id: "shelter", title: "Shelter", blurb: "Stay warm and dry in UK wind, rain, and snow." },
   { id: "food", title: "Food & Foraging", blurb: "UK wild plants, fungi, coast, and deadly lookalikes." },
-  { id: "navigation", title: "Navigation & Signalling", blurb: "OS grids, rescue, radio, and being found in Britain." },
+  { id: "navigation", title: "Navigation & Signalling", blurb: "OS and Irish grids, rescue, off-grid radio, and being found." },
   { id: "selfsufficiency", title: "Self-Sufficiency", blurb: "Garden, power, cordage, community." },
-  { id: "cornwall", title: "Cornwall & Coast", blurb: "Newquay fishing, tides, baits, and fish preservation." },
+  { id: "cornwall", title: "Coastal & Regional", blurb: "UK and Ireland coasts, tides, baits, and regional hazards." },
   { id: "cooking", title: "Zero-Power Cooking", blurb: "Fuel stockpile, rocket stoves, haybox, and cold food." },
-  { id: "growing", title: "Cornish Crops", blurb: "Fast calories for a mild, windy, maritime garden." },
+  { id: "growing", title: "Survival Crops", blurb: "Fast calories, with notes for each UK and Irish region." },
   { id: "storage", title: "Food Storage", blurb: "Long-life staples, Mylar, canning, and UK bulk buying." },
   { id: "playbooks", title: "Scenario Playbooks", blurb: "What to do in a named crisis." },
 ] as const;
@@ -264,6 +266,7 @@ export function buildSearchDocs(): SearchDoc[] {
     ["knots-tool", "Knot & Lashing Guide", "#/tools/knots", "bowline clove hitch lashing"],
     ["wizard-tool", "Scenario Decision Wizard", "#/tools/wizard", "what is your situation triage"],
     ["vault-tool", "Field Notes & Offline Vault", "#/vault", "notes rally radio backup"],
+    ["map-tool", "UK & Ireland Tactical Map", "#/map", "offline map pins grid reference distance bearing"],
   ] as const;
 
   for (const [id, title, href, text] of tools) {

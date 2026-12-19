@@ -1,17 +1,26 @@
 import { coastSpecies, cookingGuides, cornwallGuides, fungi, growingGuides } from "../data";
 import { coastImagePath } from "../data/coast";
 import { fungusImagePath } from "../data/fungi";
+import { regionProfile, type RegionId } from "../lib/region";
 import { FieldDiagram } from "./Diagrams";
 
-export function CornwallHub() {
+export function CornwallHub({ region }: { region: RegionId }) {
+  const profile = regionProfile(region);
   return (
     <div>
-      <p className="kicker">Newquay and the north coast</p>
-      <h1>Cornwall & Coastal Survival</h1>
+      <p className="kicker">Coasts, tides, and regional ground</p>
+      <h1>Coastal & Regional Survival</h1>
       <p className="lede">
-        Practical shorecraft for Newquay: fishing, free baits, Atlantic tide and swell, fish preservation,
-        and the photographed fish and shellfish that actually turn up on this coast.
+        Shorecraft for Britain and Ireland: fishing, baits, Atlantic tide and swell, fish preservation,
+        and photographed species. The detailed mark notes below come from Newquay and north Cornwall, and the same tide rules apply on other exposed coasts.
       </p>
+      <section className="panel region-panel">
+        <h2>{profile.label}</h2>
+        <p>{profile.climate}</p>
+        <ul className="bullets">{profile.hazards.map((item) => <li key={item}>{item}</li>)}</ul>
+        <p><strong>Rescue:</strong> {profile.rescue}</p>
+        <p><strong>Floods:</strong> {profile.flood}</p>
+      </section>
       <div className="callout critical">
         <strong>CRITICAL WARNING</strong>
         Check tide, swell, and an exit before you step onto a ledge or estuary flat. If someone is cut off or in the water, call 999 and ask for the Coastguard.
@@ -87,14 +96,19 @@ export function CookingHub() {
   );
 }
 
-export function GrowingHub() {
+export function GrowingHub({ region }: { region: RegionId }) {
+  const profile = regionProfile(region);
   return (
     <div>
-      <p className="kicker">Mild, windy, maritime Cornwall</p>
+      <p className="kicker">Growing across Britain and Ireland</p>
       <h1>Fast Survival Crops</h1>
       <p className="lede">
         Food that arrives in days, calories that last the winter, and growing tactics for salt wind, small gardens, and no power.
       </p>
+      <section className="panel region-panel">
+        <h2>{profile.label} growing note</h2>
+        <p>{profile.growing}</p>
+      </section>
       <div className="card-grid">
         {growingGuides.filter((article) => article.domain === "growing").map((article) => (
           <a key={article.id} className="card" href={`#/guide/${article.id}`}>
