@@ -1,0 +1,570 @@
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  allArticles,
+  buildSearchDocs,
+  corpusStats,
+  domains,
+  findArticle,
+  guides,
+  library,
+  plants,
+  playbooks,
+  protocols,
+} from "./data";
+import type { Article, CalloutKind, Severity } from "./data/types";
+import { highlight, searchCorpus } from "./lib/search";
+import { loadTheme, saveTheme, type ThemeMode } from "./lib/storage";
+import { ChecklistTool, MorseTool, WaterTool, WizardTool } from "./components/Tools";
+import { KnotGuide } from "./components/Knots";
+import { toggleBookmark, VaultPage } from "./components/Vault";
+
+const ACT_NOW = [
+  ["#/protocol/act-severe-bleeding", "Bleeding"],
+  ["#/protocol/act-cpr-choking", "CPR & Choking"],
+  ["#/protocol/act-cold-heat", "Cold / Heat"],
+  ["#/protocol/act-fallout", "Fallout 7-10"],
+  ["#/protocol/act-water", "Water"],
+  ["#/protocol/act-storm-quake", "Storm / Quake"],
+] as const;
+
+function useHashRoute() {
+  const [hash, setHash] = useState(() => window.location.hash || "#/");
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash || "#/");
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  const path = hash.replace(/^#/, "") || "/";
+  const parts = path.split("/").filter(Boolean);
+  return { path, parts };
+}
+
+function Callout({ kind, title, text }: { kind: CalloutKind; title: string; text: string }) {
+  return (
+    <div className={`callout ${kind}`}>
+      <strong>{title}</strong>
+      {text}
+    </div>
+  );
+}
+
+function ArticleView({ article }: { article: Article }) {
+  const href = window.location.hash;
+  return (
+    <article className="article">
+      <div className="meta">
+        <span className={`badge ${article.severity}`}>{article.severity}</span>
+        <span>{article.domain}</span>
+        <span>{article.minutes} min</span>
+      </div>
+      <h1>{article.title}</h1>
+      <p className="lede">{article.summary}</p>
+      <div className="toolbar">
+        <button className="ghost-btn" onClick={() => toggleBookmark(href)}>Bookmark</button>
+        <button className="ghost-btn" onClick={() => window.print()}>Print</button>
+      </div>
+      {article.sections.map((section) => (
+        <section className="section" key={section.heading}>
+          <h2>{section.heading}</h2>
+          {section.body?.map((para) => <p key={para}>{para}</p>)}
+          {section.callouts?.map((callout) => (
+            <Callout key={callout.title + callout.text} {...callout} />
+          ))}
+          {section.steps && (
+            <ol className="steps">
+              {section.steps.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+          )}
+          {section.bullets && (
+            <ul className="bullets">
+              {section.bullets.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          )}
+          {section.checklist && (
+            <ul className="checklist">
+              {section.checklist.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          )}
+          {section.table && (
+            <table>
+              <thead>
+                <tr>{section.table.headers.map((header) => <th key={header}>{header}</th>)}</tr>
+              </thead>
+              <tbody>
+                {section.table.rows.map((row) => (
+                  <tr key={row.join("|")}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+      ))}
+      {article.related.length > 0 && (
+        <section className="section">
+          <h2>Related</h2>
+          <div className="toolbar">
+            {article.related.map((id) => {
+              const related = findArticle(id);
+              if (!related) return null;
+              const relatedHref =
+                related.kind === "protocol"
+                  ? `#/protocol/${related.id}`
+                  : related.kind === "playbook"
+                    ? `#/playbook/${related.id}`
+                    : `#/guide/${related.id}`;
+              return <a key={id} className="ghost-btn" href={relatedHref}>{related.title}</a>;
+            })}
+          </div>
+        </section>
+      )}
+      <p className="disclaimer">
+        Field reference for preparedness and emergency self-help. It is not a substitute for professional medical care, official evacuation orders, or licensed radio procedure. When help exists, use it.
+      </p>
+    </article>
+  );
+}
+
+function OfflineBadge() {
+  const [online, setOnline] = useState(navigator.onLine);
+  const [storage, setStorage] = useState("estimating cache size");
+  const [verify, setVerify] = useState("");
+
+  useEffect(() => {
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
+    navigator.storage?.estimate?.().then((estimate) => {
+      const used = estimate.usage ? `${(estimate.usage / 1048576).toFixed(1)} MB cached` : "cache size unknown";
+      setStorage(used);
+    }).catch(() => setStorage("storage estimate unavailable"));
+    return () => {
+      window.removeEventListener("online", on);
+      window.removeEventListener("offline", off);
+    };
+  }, []);
+
+  async function verifyCache() {
+    if (!("caches" in window)) {
+      setVerify("Cache API unavailable in this browser.");
+      return;
+    }
+    const keys = await caches.keys();
+    let entries = 0;
+    for (const key of keys) {
+      const cache = await caches.open(key);
+      entries += (await cache.keys()).length;
+    }
+    let shell = false;
+    for (const key of keys) {
+      const cache = await caches.open(key);
+      const requests = await cache.keys();
+      if (requests.some((request) => {
+        const url = new URL(request.url);
+        return url.pathname === "/" || url.pathname.endsWith("/index.html") || url.pathname.endsWith(".js");
+      })) {
+        shell = true;
+      }
+    }
+    setVerify(
+      shell
+        ? `Offline cache ready: ${keys.length} caches, ${entries} entries, app shell found.`
+        : `Caches present (${entries} entries) but app shell not confirmed yet. Reload once while online.`,
+    );
+  }
+
+  return (
+    <div className="panel">
+      <div className="meta">
+        <span className={`status-dot ${online ? "" : "off"}`} />
+        <span>{online ? "Online" : "Offline"}</span>
+        <span className="badge ok">cache</span>
+      </div>
+      <p>
+        {corpusStats.guides} guides · {corpusStats.playbooks} playbooks · {corpusStats.protocols} protocols · {corpusStats.plants} plants · {corpusStats.manuals} manuals · {corpusStats.chapters} chapters
+      </p>
+      <p className="mono">{storage}</p>
+      <button className="ghost-btn" onClick={verifyCache}>Verify offline cache</button>
+      {verify && <p>{verify}</p>}
+    </div>
+  );
+}
+
+function SearchModal({
+  open,
+  onClose,
+  docs,
+}: {
+  open: boolean;
+  onClose: () => void;
+  docs: ReturnType<typeof buildSearchDocs>;
+}) {
+  const [query, setQuery] = useState("");
+  const [kind, setKind] = useState("");
+  const [severity, setSeverity] = useState<Severity | "">("");
+  const hits = useMemo(
+    () => searchCorpus(docs, query, { kind, severity }, 30),
+    [docs, query, kind, severity],
+  );
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal" onClick={(event) => event.stopPropagation()}>
+        <div className="search-box">
+          <input
+            autoFocus
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search guides, protocols, plants, manuals…"
+            style={{ width: "100%" }}
+          />
+          <div className="filters">
+            <select value={kind} onChange={(e) => setKind(e.target.value)}>
+              <option value="">All types</option>
+              <option value="protocol">Protocols</option>
+              <option value="guide">Guides</option>
+              <option value="playbook">Playbooks</option>
+              <option value="plant">Plants</option>
+              <option value="manual">Manuals</option>
+              <option value="encyclopedia">Wikipedia</option>
+              <option value="tool">Tools</option>
+            </select>
+            <select value={severity} onChange={(e) => setSeverity(e.target.value as Severity | "")}>
+              <option value="">Any severity</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="routine">Routine</option>
+            </select>
+          </div>
+        </div>
+        {hits.map((hit) => (
+          <a key={hit.doc.id} className="hit" href={hit.doc.href} onClick={onClose}>
+            <div className="meta">
+              <span>{hit.doc.kind}</span>
+              <span className={`badge ${hit.doc.severity}`}>{hit.doc.severity}</span>
+            </div>
+            <strong>
+              {highlight(hit.doc.title, query).map((part, index) =>
+                typeof part === "string" ? <span key={index}>{part}</span> : <mark key={index}>{part.mark}</mark>,
+              )}
+            </strong>
+            <div>
+              <small>
+                {highlight(hit.snippet, query).map((part, index) =>
+                  typeof part === "string" ? <span key={index}>{part}</span> : <mark key={index}>{part.mark}</mark>,
+                )}
+              </small>
+            </div>
+          </a>
+        ))}
+        {hits.length === 0 && <p style={{ padding: "1rem" }}>No matches in the offline corpus.</p>}
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  const { path, parts } = useHashRoute();
+  const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
+  const [searchOpen, setSearchOpen] = useState(false);
+  const docs = useMemo(() => buildSearchDocs(), []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    saveTheme(theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [path]);
+
+  const nav = [
+    ["#/", "Home"],
+    ["#/encyclopedia", "Encyclopedia"],
+    ["#/playbooks", "Playbooks"],
+    ["#/library", "Library"],
+    ["#/plants", "Plants"],
+    ["#/tools", "Tools"],
+    ["#/checklists", "Checklists"],
+    ["#/vault", "Vault"],
+  ] as const;
+
+  let page: ReactNode = null;
+  if (parts.length === 0) {
+    page = (
+      <>
+        <section className="hero">
+          <div className="panel">
+            <p className="kicker">Offline field manual</p>
+            <h1>Survival-DB</h1>
+            <p className="lede">
+              A self-contained survival encyclopedia, scenario playbook, and field toolkit. Once loaded, it works with the internet gone.
+            </p>
+            <div className="toolbar">
+              <a className="solid-btn" href="#/tools/wizard">What is your situation?</a>
+              <a className="ghost-btn" href="#/act">Act Now protocols</a>
+            </div>
+          </div>
+          <OfflineBadge />
+        </section>
+        <div className="card-grid">
+          {domains.map((domain) => (
+            <a key={domain.id} className="card" href={domain.id === "playbooks" ? "#/playbooks" : `#/encyclopedia/${domain.id}`}>
+              <h3>{domain.title}</h3>
+              <p>{domain.blurb}</p>
+            </a>
+          ))}
+          <a className="card" href="#/library">
+            <h3>Reference Library</h3>
+            <p>Public-domain manuals and open-license field references.</p>
+          </a>
+          <a className="card" href="#/plants">
+            <h3>Plants</h3>
+            <p>Edibles, lookalikes, and deadly species.</p>
+          </a>
+          <a className="card" href="#/checklists">
+            <h3>Checklists</h3>
+            <p>Bug-out, get-home, stockpile, and first aid.</p>
+          </a>
+          <a className="card" href="#/vault">
+            <h3>Field Vault</h3>
+            <p>Notes, rally points, radio frequencies, and backups.</p>
+          </a>
+        </div>
+      </>
+    );
+  } else if (parts[0] === "act") {
+    page = (
+      <div>
+        <h1>Act Now</h1>
+        <div className="card-grid">
+          {protocols.map((article) => (
+            <a key={article.id} className="card" href={`#/protocol/${article.id}`}>
+              <div className="meta"><span className="badge critical">critical</span></div>
+              <h3>{article.title}</h3>
+              <p>{article.summary}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  } else if (parts[0] === "encyclopedia") {
+    const domain = parts[1];
+    const list = domain ? guides.filter((article) => article.domain === domain) : guides;
+    page = (
+      <div>
+        <h1>{domain ? domains.find((item) => item.id === domain)?.title ?? "Encyclopedia" : "Encyclopedia"}</h1>
+        <div className="filters">
+          <a className="ghost-btn" href="#/encyclopedia">All</a>
+          {domains.filter((item) => item.id !== "playbooks").map((item) => (
+            <a key={item.id} className="ghost-btn" href={`#/encyclopedia/${item.id}`}>{item.title}</a>
+          ))}
+        </div>
+        <div className="card-grid">
+          {list.map((article) => (
+            <a key={article.id} className="card" href={`#/guide/${article.id}`}>
+              <div className="meta"><span className={`badge ${article.severity}`}>{article.severity}</span><span>{article.domain}</span></div>
+              <h3>{article.title}</h3>
+              <p>{article.summary}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  } else if (parts[0] === "playbooks") {
+    page = (
+      <div>
+        <h1>Scenario Playbooks</h1>
+        <div className="card-grid">
+          {playbooks.map((article) => (
+            <a key={article.id} className="card" href={`#/playbook/${article.id}`}>
+              <div className="meta"><span className={`badge ${article.severity}`}>{article.severity}</span></div>
+              <h3>{article.title}</h3>
+              <p>{article.summary}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  } else if ((parts[0] === "guide" || parts[0] === "playbook" || parts[0] === "protocol") && parts[1]) {
+    const article = findArticle(parts[1]);
+    page = article ? <ArticleView article={article} /> : <p>Article not found.</p>;
+  } else if (parts[0] === "library" && parts[1] && parts[2]) {
+    const volume = library.find((item) => item.id === parts[1]);
+    const chapter = volume?.chapters.find((item) => item.id === parts[2]);
+    page = volume && chapter ? (
+      <article className="article">
+        <div className="meta"><span>{volume.license}</span></div>
+        <h1>{chapter.title}</h1>
+        <p className="lede">{volume.title} · {volume.author}</p>
+        <p className="disclaimer">{volume.attribution}{volume.note ? ` ${volume.note}` : ""}</p>
+        <div className="library-text">{chapter.text}</div>
+      </article>
+    ) : <p>Chapter not found.</p>;
+  } else if (parts[0] === "library" && parts[1]) {
+    const volume = library.find((item) => item.id === parts[1]);
+    page = volume ? (
+      <div>
+        <h1>{volume.title}</h1>
+        <p className="lede">{volume.author}{volume.year ? ` · ${volume.year}` : ""}</p>
+        <p className="disclaimer">{volume.attribution}</p>
+        <div className="card-grid">
+          {volume.chapters.map((chapter) => (
+            <a key={chapter.id} className="card" href={`#/library/${volume.id}/${chapter.id}`}>
+              <h3>{chapter.title}</h3>
+              <p>{chapter.text.slice(0, 140)}…</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    ) : <p>Volume not found.</p>;
+  } else if (parts[0] === "library") {
+    page = (
+      <div>
+        <h1>Reference Library</h1>
+        <p className="lede">Public-domain and open-license manuals bundled for offline reading. Historical texts are labelled; use modern encyclopedia articles for current medical and water practice.</p>
+        <div className="card-grid">
+          {library.map((volume) => (
+            <a key={volume.id} className="card" href={`#/library/${volume.id}`}>
+              <div className="meta"><span>{volume.kind}</span><span>{volume.chapters.length} {volume.chapters.length === 1 ? "chapter" : "chapters"}</span></div>
+              <h3>{volume.title}</h3>
+              <p>{volume.author}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  } else if ((parts[0] === "plants" || parts[0] === "plant") && parts[1]) {
+    const plant = plants.find((item) => item.id === parts[1]);
+    page = plant ? (
+      <article className="article">
+        <div className="meta"><span className={`badge ${plant.edibility === "deadly" ? "critical" : "routine"}`}>{plant.edibility}</span></div>
+        <h1>{plant.commonName}</h1>
+        <p className="lede"><em>{plant.scientificName}</em> · {plant.regions.join(", ")}</p>
+        <p>{plant.habitat}</p>
+        <h2>Identification</h2>
+        <ul className="bullets">{plant.identification.map((item) => <li key={item}>{item}</li>)}</ul>
+        <h2>Edible parts</h2>
+        <p>{plant.edibleParts}</p>
+        <h2>Preparation</h2>
+        <p>{plant.preparation}</p>
+        <h2>Lookalikes</h2>
+        <ul className="bullets">{plant.lookalikes.map((item) => <li key={item}>{item}</li>)}</ul>
+        <Callout kind={plant.edibility === "deadly" ? "critical" : "warning"} title={plant.edibility === "deadly" ? "CRITICAL WARNING" : "WARNING"} text={plant.warning} />
+      </article>
+    ) : <p>Plant not found.</p>;
+  } else if (parts[0] === "plants") {
+    page = (
+      <div>
+        <h1>Plants</h1>
+        <p className="lede">Temperate Europe, UK, and North America. Identify both the plant and its dangerous lookalike before eating anything.</p>
+        <div className="card-grid">
+          {plants.map((plant) => (
+            <a key={plant.id} className="card" href={`#/plants/${plant.id}`}>
+              <div className="meta"><span className={`badge ${plant.edibility === "deadly" ? "critical" : "routine"}`}>{plant.edibility}</span></div>
+              <h3>{plant.commonName}</h3>
+              <p>{plant.scientificName}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  } else if (parts[0] === "tools" && parts[1] === "water") page = <WaterTool />;
+  else if (parts[0] === "tools" && parts[1] === "morse") page = <MorseTool />;
+  else if (parts[0] === "tools" && parts[1] === "knots") page = <KnotGuide />;
+  else if (parts[0] === "tools" && parts[1] === "wizard") page = <WizardTool />;
+  else if (parts[0] === "tools") {
+    page = (
+      <div>
+        <h1>Field Tools</h1>
+        <div className="card-grid">
+          <a className="card" href="#/tools/water"><h3>Water calculator</h3><p>Bleach, boiling, hydration.</p></a>
+          <a className="card" href="#/tools/morse"><h3>Morse signaler</h3><p>Translate, tone, and flash.</p></a>
+          <a className="card" href="#/tools/knots"><h3>Knots & lashings</h3><p>Step diagrams for essential knots.</p></a>
+          <a className="card" href="#/tools/wizard"><h3>Decision wizard</h3><p>What is your situation right now?</p></a>
+          <a className="card" href="#/checklists"><h3>Checklists</h3><p>Bags, stockpile, first aid.</p></a>
+          <a className="card" href="#/vault"><h3>Field vault</h3><p>Notes, radio, backup.</p></a>
+        </div>
+      </div>
+    );
+  } else if (parts[0] === "checklists") page = <ChecklistTool listId={parts[1]} />;
+  else if (parts[0] === "vault") page = <VaultPage />;
+  else page = <p>Page not found. <a href="#/">Return home</a>.</p>;
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <a className="brand" href="#/">
+          <div className="brand-mark">SD</div>
+          <div>
+            <strong>SURVIVAL-DB</strong>
+            <span>OFFLINE FIELD MANUAL</span>
+          </div>
+        </a>
+        <button className="search-launch" onClick={() => setSearchOpen(true)}>
+          Search the offline corpus
+          <kbd>Ctrl K</kbd>
+        </button>
+        <div className="top-actions">
+          <button className="mode-btn" onClick={() => setTheme(theme === "tactical" ? "daylight" : theme === "daylight" ? "night" : "tactical")} aria-label="Cycle display mode">
+            {theme === "tactical" ? "Tactical" : theme === "daylight" ? "Daylight" : "Night"}
+          </button>
+          <a className="solid-btn" href="#/act">Act Now</a>
+        </div>
+      </header>
+      <div className="act-strip">
+        <span className="act-label">ACT NOW</span>
+        {ACT_NOW.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+      </div>
+      <div className="layout">
+        <nav className="sidenav">
+          <div className="nav-label">MANUAL</div>
+          {nav.map(([href, label]) => (
+            <a key={href} href={href} className={path === href.slice(1) || (href !== "#/" && path.startsWith(href.slice(1))) ? "active" : ""}>
+              {label}
+            </a>
+          ))}
+          <div className="nav-label">DISPLAY</div>
+          <button className="ghost-btn" style={{ width: "100%", marginTop: "0.3rem" }} onClick={() => setTheme("tactical")}>Tactical Dark</button>
+          <button className="ghost-btn" style={{ width: "100%", marginTop: "0.3rem" }} onClick={() => setTheme("daylight")}>Daylight Field</button>
+          <button className="ghost-btn" style={{ width: "100%", marginTop: "0.3rem" }} onClick={() => setTheme("night")}>Red-Light Night</button>
+        </nav>
+        <main className="main">{page}</main>
+      </div>
+      <footer className="footer">
+        Survival-DB · bundled public-domain and open-license references · no runtime network required after first load.
+        {" "}Corpus: {allArticles.length} articles, {library.length} library volumes.
+      </footer>
+      <nav className="bottom-nav">
+        <a href="#/" className={parts.length === 0 ? "active" : ""}>Home</a>
+        <a href="#/encyclopedia">Guides</a>
+        <a href="#/act">Act</a>
+        <a href="#/library">Library</a>
+        <a href="#/tools">Tools</a>
+      </nav>
+      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} docs={docs} />
+    </div>
+  );
+}

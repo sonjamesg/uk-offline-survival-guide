@@ -1,0 +1,16 @@
+{
+  "id": "wiki-edible-plant",
+  "title": "Edible plants",
+  "author": "Wikipedia contributors",
+  "license": "Creative Commons Attribution-ShareAlike 4.0",
+  "attribution": "Edible plants. en.wikipedia.org. Creative Commons Attribution-ShareAlike 4.0. Retrieved for offline bundling.",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Edible_plants",
+  "kind": "encyclopedia",
+  "chapters": [
+    {
+      "id": "wiki-edible-plant-1",
+      "title": "Article",
+      "text": "Edible plants include:\n\nList of culinary fruits\nList of culinary herbs and spices\nList of culinary nuts\nList of edible cacti\nList of edible flowers\nList of edible seeds\nList of forageable plants – Edible wild plantsPages displaying short descriptions of redirect targets\nList of leaf vegetables\nList of root vegetables\nList of vegetables\n\nSee also\nCrop\nEdible mushroom\nEdible seaweed\nList of domesticated plants\nList of plants used in herbalism\nMedicinal plants\nPlantas alimentícias não convencionais"
+    }
+  ]
+}

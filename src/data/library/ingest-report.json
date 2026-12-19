@@ -1,0 +1,401 @@
+{
+  "generatedAt": "2026-12-19T20:27:32.576Z",
+  "sources": [
+    {
+      "id": "nessmuk-woodcraft",
+      "ok": true,
+      "detail": "16 chapters, 206040 chars",
+      "url": "https://www.gutenberg.org/cache/epub/24579/pg24579.txt"
+    },
+    {
+      "id": "nessmuk-woodcraft-and-camping",
+      "ok": true,
+      "detail": "18 chapters, 213609 chars",
+      "url": "https://www.gutenberg.org/cache/epub/34607/pg34607.txt"
+    },
+    {
+      "id": "verrill-knots-splices-rope-work",
+      "ok": true,
+      "detail": "11 chapters, 64836 chars",
+      "url": "https://www.gutenberg.org/cache/epub/13510/pg13510.txt"
+    },
+    {
+      "id": "fm-21-76-survival",
+      "ok": true,
+      "detail": "50 chapters, 545327 chars",
+      "url": "https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt"
+    },
+    {
+      "id": "kephart-camping-and-woodcraft",
+      "ok": true,
+      "detail": "67 chapters, 665973 chars",
+      "url": "https://archive.org/download/bookofcampingwoo01keph/bookofcampingwoo01keph_djvu.txt"
+    },
+    {
+      "id": "wiki-survival-skills",
+      "ok": true,
+      "detail": "15 sections, 13439 chars",
+      "url": "https://en.wikipedia.org/wiki/Survival_skills"
+    },
+    {
+      "id": "wiki-bushcraft",
+      "ok": true,
+      "detail": "5 sections, 5825 chars",
+      "url": "https://en.wikipedia.org/wiki/Bushcraft"
+    },
+    {
+      "id": "wiki-foraging",
+      "ok": true,
+      "detail": "18 sections, 21069 chars",
+      "url": "https://en.wikipedia.org/wiki/Foraging"
+    },
+    {
+      "id": "wiki-first-aid",
+      "ok": true,
+      "detail": "26 sections, 27256 chars",
+      "url": "https://en.wikipedia.org/wiki/First_aid"
+    },
+    {
+      "id": "wiki-wilderness-first-aid",
+      "ok": true,
+      "detail": "10 sections, 7596 chars",
+      "url": "https://en.wikipedia.org/wiki/Wilderness_medical_emergency"
+    },
+    {
+      "id": "wiki-water-purification",
+      "ok": true,
+      "detail": "48 sections, 45535 chars",
+      "url": "https://en.wikipedia.org/wiki/Water_purification"
+    },
+    {
+      "id": "wiki-solar-water-disinfection",
+      "ok": true,
+      "detail": "16 sections, 18375 chars",
+      "url": "https://en.wikipedia.org/wiki/Solar_water_disinfection"
+    },
+    {
+      "id": "wiki-cpr",
+      "ok": true,
+      "detail": "37 sections, 45687 chars",
+      "url": "https://en.wikipedia.org/wiki/Cardiopulmonary_resuscitation"
+    },
+    {
+      "id": "wiki-choking",
+      "ok": true,
+      "detail": "34 sections, 48842 chars",
+      "url": "https://en.wikipedia.org/wiki/Choking"
+    },
+    {
+      "id": "wiki-tourniquet",
+      "ok": true,
+      "detail": "16 sections, 22335 chars",
+      "url": "https://en.wikipedia.org/wiki/Tourniquet"
+    },
+    {
+      "id": "wiki-hypothermia",
+      "ok": true,
+      "detail": "24 sections, 26577 chars",
+      "url": "https://en.wikipedia.org/wiki/Hypothermia"
+    },
+    {
+      "id": "wiki-heat-stroke",
+      "ok": true,
+      "detail": "13 sections, 15156 chars",
+      "url": "https://en.wikipedia.org/wiki/Heat_stroke"
+    },
+    {
+      "id": "wiki-frostbite",
+      "ok": true,
+      "detail": "24 sections, 16253 chars",
+      "url": "https://en.wikipedia.org/wiki/Frostbite"
+    },
+    {
+      "id": "wiki-nuclear-fallout",
+      "ok": true,
+      "detail": "19 sections, 43319 chars",
+      "url": "https://en.wikipedia.org/wiki/Nuclear_fallout"
+    },
+    {
+      "id": "wiki-potassium-iodide",
+      "ok": true,
+      "detail": "15 sections, 24020 chars",
+      "url": "https://en.wikipedia.org/wiki/Potassium_iodide"
+    },
+    {
+      "id": "wiki-morse-code",
+      "ok": true,
+      "detail": "40 sections, 51161 chars",
+      "url": "https://en.wikipedia.org/wiki/Morse_code"
+    },
+    {
+      "id": "wiki-oral-rehydration",
+      "ok": true,
+      "detail": "16 sections, 20317 chars",
+      "url": "https://en.wikipedia.org/wiki/Oral_rehydration_therapy"
+    },
+    {
+      "id": "wiki-emergency-management",
+      "ok": true,
+      "detail": "43 sections, 50895 chars",
+      "url": "https://en.wikipedia.org/wiki/Emergency_management"
+    },
+    {
+      "id": "wiki-wound",
+      "ok": true,
+      "detail": "20 sections, 28671 chars",
+      "url": "https://en.wikipedia.org/wiki/Wound"
+    },
+    {
+      "id": "wiki-burn",
+      "ok": true,
+      "detail": "28 sections, 32442 chars",
+      "url": "https://en.wikipedia.org/wiki/Burn"
+    },
+    {
+      "id": "wiki-bone-fracture",
+      "ok": true,
+      "detail": "28 sections, 22445 chars",
+      "url": "https://en.wikipedia.org/wiki/Bone_fracture"
+    },
+    {
+      "id": "wiki-anaphylaxis",
+      "ok": true,
+      "detail": "31 sections, 25241 chars",
+      "url": "https://en.wikipedia.org/wiki/Anaphylaxis"
+    },
+    {
+      "id": "wiki-food-preservation",
+      "ok": true,
+      "detail": "28 sections, 25058 chars",
+      "url": "https://en.wikipedia.org/wiki/Food_preservation"
+    },
+    {
+      "id": "wiki-compass",
+      "ok": true,
+      "detail": "10 sections, 33205 chars",
+      "url": "https://en.wikipedia.org/wiki/Compass"
+    },
+    {
+      "id": "wiki-distress-signal",
+      "ok": true,
+      "detail": "13 sections, 11981 chars",
+      "url": "https://en.wikipedia.org/wiki/Distress_signal"
+    },
+    {
+      "id": "wiki-shelter-in-place",
+      "ok": true,
+      "detail": "7 sections, 12196 chars",
+      "url": "https://en.wikipedia.org/wiki/Shelter-in-place"
+    },
+    {
+      "id": "wiki-emergency-kit",
+      "ok": true,
+      "detail": "13 sections, 17189 chars",
+      "url": "https://en.wikipedia.org/wiki/Survival_kit"
+    },
+    {
+      "id": "wiki-lean-to",
+      "ok": true,
+      "detail": "3 sections, 1557 chars",
+      "url": "https://en.wikipedia.org/wiki/Lean-to"
+    },
+    {
+      "id": "wiki-bow-drill",
+      "ok": true,
+      "detail": "4 sections, 2477 chars",
+      "url": "https://en.wikipedia.org/wiki/Bow_drill"
+    },
+    {
+      "id": "wiki-edible-plant",
+      "ok": true,
+      "detail": "1 sections, 500 chars",
+      "url": "https://en.wikipedia.org/wiki/Edible_plants"
+    },
+    {
+      "id": "wiki-lightning",
+      "ok": true,
+      "detail": "41 sections, 56250 chars",
+      "url": "https://en.wikipedia.org/wiki/Lightning"
+    },
+    {
+      "id": "wiki-earthquake",
+      "ok": true,
+      "detail": "40 sections, 38870 chars",
+      "url": "https://en.wikipedia.org/wiki/Earthquake"
+    },
+    {
+      "id": "wiki-tsunami",
+      "ok": true,
+      "detail": "25 sections, 35518 chars",
+      "url": "https://en.wikipedia.org/wiki/Tsunami"
+    },
+    {
+      "id": "wiki-wildfire",
+      "ok": true,
+      "detail": "33 sections, 60089 chars",
+      "url": "https://en.wikipedia.org/wiki/Wildfire"
+    },
+    {
+      "id": "wiki-flood",
+      "ok": true,
+      "detail": "21 sections, 37527 chars",
+      "url": "https://en.wikipedia.org/wiki/Flood"
+    },
+    {
+      "id": "wikibooks-outdoor-survival",
+      "ok": true,
+      "detail": "1 sections, 1663 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-emergency-situations",
+      "ok": true,
+      "detail": "5 sections, 5998 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/Emergency_Situations"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-fire",
+      "ok": true,
+      "detail": "3 sections, 2480 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/Fire"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-first-aid",
+      "ok": true,
+      "detail": "12 sections, 14769 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/First_Aid"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-food",
+      "ok": true,
+      "detail": "14 sections, 12534 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/Food"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-preparedness",
+      "ok": true,
+      "detail": "1 sections, 784 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/Preparedness"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-quinzhee",
+      "ok": true,
+      "detail": "3 sections, 2148 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/Quinzhee"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-shelter",
+      "ok": true,
+      "detail": "4 sections, 4207 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/Shelter"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-signals",
+      "ok": true,
+      "detail": "2 sections, 1490 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/Signals"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-survival-kit",
+      "ok": true,
+      "detail": "7 sections, 5381 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/Survival_Kit"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-water",
+      "ok": true,
+      "detail": "7 sections, 10741 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/Water"
+    },
+    {
+      "id": "wikibooks-outdoor-survival-water-in-the-desert",
+      "ok": true,
+      "detail": "4 sections, 2926 chars",
+      "url": "https://en.wikibooks.org/wiki/Outdoor_Survival/Water_in_the_desert"
+    },
+    {
+      "id": "wikibooks-backpack-camping-and-woodland-survival-skills-water-purification",
+      "ok": true,
+      "detail": "2 sections, 3643 chars",
+      "url": "https://en.wikibooks.org/wiki/Backpack_Camping_and_Woodland_Survival/Skills/Water_Purification"
+    },
+    {
+      "id": "nws-flood",
+      "ok": true,
+      "detail": "2849 chars",
+      "url": "https://www.weather.gov/safety/flood"
+    },
+    {
+      "id": "nws-tornado",
+      "ok": true,
+      "detail": "2578 chars",
+      "url": "https://www.weather.gov/safety/tornado"
+    },
+    {
+      "id": "nws-hurricane",
+      "ok": true,
+      "detail": "828 chars",
+      "url": "https://www.weather.gov/safety/hurricane"
+    },
+    {
+      "id": "nws-winter",
+      "ok": true,
+      "detail": "2752 chars",
+      "url": "https://www.weather.gov/safety/winter"
+    },
+    {
+      "id": "nws-heat",
+      "ok": true,
+      "detail": "3280 chars",
+      "url": "https://www.weather.gov/safety/heat"
+    },
+    {
+      "id": "nws-thunderstorm",
+      "ok": true,
+      "detail": "2363 chars",
+      "url": "https://www.weather.gov/safety/thunderstorm"
+    },
+    {
+      "id": "nws-lightning-safety",
+      "ok": true,
+      "detail": "2127 chars",
+      "url": "https://www.weather.gov/safety/lightning-safety"
+    },
+    {
+      "id": "nws-wildfire",
+      "ok": true,
+      "detail": "1937 chars",
+      "url": "https://www.weather.gov/safety/wildfire"
+    },
+    {
+      "id": "nws-cold",
+      "ok": true,
+      "detail": "2441 chars",
+      "url": "https://www.weather.gov/safety/cold"
+    },
+    {
+      "id": "ready-kit",
+      "ok": true,
+      "detail": "4724 chars",
+      "url": "https://www.ready.gov/kit"
+    },
+    {
+      "id": "ready-earthquakes",
+      "ok": true,
+      "detail": "6717 chars",
+      "url": "https://www.ready.gov/earthquakes"
+    },
+    {
+      "id": "cdc-make-water-safe",
+      "ok": false,
+      "detail": "HTTP 404 for https://www.cdc.gov/water-emergency/about/how-to-make-water-safe-in-an-emergency.html",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-make-water-safe-in-an-emergency.html"
+    },
+    {
+      "id": "fema-are-you-ready",
+      "ok": false,
+      "detail": "HTTP 404 for https://www.fema.gov/sites/default/files/2020-03/areyouready_full.pdf",
+      "url": "https://www.fema.gov/sites/default/files/2020-03/areyouready_full.pdf"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "nws-hurricane",
+  "title": "National Weather Service: Hurricane safety",
+  "author": "NOAA National Weather Service",
+  "license": "Public domain (work of the United States federal government)",
+  "attribution": "NOAA National Weather Service, Hurricane safety. https://www.weather.gov/safety/hurricane",
+  "sourceUrl": "https://www.weather.gov/safety/hurricane",
+  "kind": "agency",
+  "chapters": [
+    {
+      "id": "nws-hurricane-1",
+      "title": "National Weather Service: Hurricane safety",
+      "text": "Tornadoes can accompany landfalling tropical cyclones. These tornadoes typically occur in rain bands well away from the center of the storm.\n\n• Dangerous waves produced by a tropical cyclone's strong winds can pose a significant hazard to coastal residents and mariners. These waves can cause deadly rip currents, significant beach erosion, and damage to structures along the coastline, even when the storm is more than a 1,000 miles offshore.\n\n•\n\n -->\n\n -->\n\n -->\n\n -->\n\n -->\n\n -->\n\n US Dept of Commerce\n\n National Oceanic and Atmospheric Administration\n\n National Weather Service\n\n Safety\n 1325 East West Highway\n\n Silver Spring, MD 20910\n\n Comments? Questions? Please Contact Us.\n\n Disclaimer\n\n Information Quality\n\n Help\n\n Glossary\n\n Privacy Policy\n\n Freedom of Information Act (FOIA)\n\n About Us\n\n Career Opportunities\n\n -->"
+    }
+  ]
+}

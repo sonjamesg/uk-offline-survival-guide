@@ -1,0 +1,100 @@
+export type CalloutKind =
+  | "critical"
+  | "warning"
+  | "step"
+  | "tip"
+  | "improvised"
+  | "note";
+
+export type Severity = "critical" | "high" | "routine";
+
+export type DocKind =
+  | "guide"
+  | "playbook"
+  | "protocol"
+  | "plant"
+  | "tool"
+  | "manual"
+  | "encyclopedia"
+  | "wikibook"
+  | "agency";
+
+export interface Callout {
+  kind: CalloutKind;
+  title: string;
+  text: string;
+}
+
+export interface TableBlock {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface Section {
+  heading: string;
+  body?: string[];
+  steps?: string[];
+  bullets?: string[];
+  callouts?: Callout[];
+  table?: TableBlock;
+  checklist?: string[];
+}
+
+export interface Article {
+  id: string;
+  kind: "guide" | "playbook" | "protocol";
+  domain: string;
+  title: string;
+  summary: string;
+  severity: Severity;
+  tags: string[];
+  minutes: number;
+  sections: Section[];
+  related: string[];
+}
+
+export interface PlantEntry {
+  id: string;
+  commonName: string;
+  scientificName: string;
+  regions: string[];
+  edibility: "edible" | "caution" | "toxic" | "deadly";
+  habitat: string;
+  identification: string[];
+  edibleParts: string;
+  preparation: string;
+  lookalikes: string[];
+  warning: string;
+  season: string;
+}
+
+export interface LibraryChapter {
+  id: string;
+  title: string;
+  text: string;
+}
+
+export interface LibraryVolume {
+  id: string;
+  title: string;
+  author: string;
+  year?: string;
+  license: string;
+  attribution: string;
+  sourceUrl: string;
+  kind: string;
+  note?: string;
+  chapters: LibraryChapter[];
+}
+
+export interface SearchDoc {
+  id: string;
+  title: string;
+  kind: DocKind;
+  domain: string;
+  severity: Severity;
+  href: string;
+  summary: string;
+  text: string;
+  tags: string[];
+}
