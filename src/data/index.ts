@@ -20,9 +20,14 @@ import { growingGuides } from "./growing";
 import { storageGuides } from "./storage";
 import { storageFoods } from "./storage-foods";
 import { seawaterGuides } from "./seawater";
+import { medicalLibrary } from "./medical";
+import medicalImages from "./medical-images.json";
+import { medicineLibrary } from "./medicines";
+import medicineImages from "./medicine-images.json";
 
 export { plants, fungi, coastSpecies, checklists, protocols, playbooks };
-export { plantImages, fungiImages, coastImages };
+export { plantImages, fungiImages, coastImages, medicalImages, medicineImages };
+export { medicalLibrary, medicineLibrary };
 export { cornwallGuides, cookingGuides, growingGuides, storageGuides, storageFoods, seawaterGuides };
 
 export const guides: Article[] = [
@@ -42,7 +47,7 @@ export const guides: Article[] = [
 export const allArticles: Article[] = [...protocols, ...guides, ...playbooks];
 
 export const domains = [
-  { id: "medicine", title: "Emergency Medicine", blurb: "Trauma, cold-wet exposure, ticks, adder, and field care." },
+  { id: "medicine", title: "Emergency Medicine", blurb: "Injury, illness, insulin, and what to do when medicines run out." },
   { id: "water", title: "Water", blurb: "Find, treat, and store water, including UK loft tanks." },
   { id: "fire", title: "Fire", blurb: "Wet British wood, ignition, and carbon monoxide safety." },
   { id: "shelter", title: "Shelter", blurb: "Stay warm and dry in UK wind, rain, and snow." },
@@ -181,6 +186,50 @@ export function buildSearchDocs(): SearchDoc[] {
     });
   }
 
+  for (const entry of medicalLibrary) {
+    docs.push({
+      id: `medical-${entry.id}`,
+      title: entry.name,
+      kind: "medical",
+      domain: "medicine",
+      severity: entry.severity,
+      href: `#/medical/${entry.id}`,
+      summary: entry.summary,
+      text: [
+        entry.summary,
+        entry.callHelp,
+        entry.warning,
+        ...entry.lookFor,
+        ...entry.whatToDo,
+        ...entry.doNot,
+      ].join(" "),
+      tags: [entry.category, entry.severity, "medical", "first aid", "illness", "injury", "uk"],
+    });
+  }
+
+  for (const entry of medicineLibrary) {
+    docs.push({
+      id: `medicine-${entry.id}`,
+      title: entry.name,
+      kind: "medicine",
+      domain: "medicine",
+      severity: entry.severity,
+      href: `#/medicines/${entry.id}`,
+      summary: entry.summary,
+      text: [
+        entry.whatItDoes,
+        entry.summary,
+        entry.callHelp,
+        entry.warning,
+        ...entry.ifSupplyStops,
+        ...entry.whatYouCanDo,
+        ...entry.cannotReplace,
+        ...entry.dangerSigns,
+      ].join(" "),
+      tags: [entry.category, entry.severity, "medicine", "pharmacy", "prescription", "insulin", "uk"],
+    });
+  }
+
   for (const food of storageFoods) {
     docs.push({
       id: `storage-${food.id}`,
@@ -261,6 +310,8 @@ export const corpusStats = {
   plants: plants.length,
   fungi: fungi.length,
   coast: coastSpecies.length,
+  medical: medicalLibrary.length,
+  medicines: medicineLibrary.length,
   manuals: library.length,
   chapters: library.reduce((sum, volume) => sum + volume.chapters.length, 0),
 };

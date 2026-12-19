@@ -7,7 +7,7 @@ Offline-first survival encyclopedia, scenario playbook, UK wild-plant library, a
 ```bash
 npm install
 npm run fetch-plants   # refresh bundled Wikimedia plant photographs
-npm run fetch-species  # refresh bundled fungi and Cornish coast photographs
+npm run fetch-species  # refresh bundled fungi, coast, medical, and medicine photographs
 npm run ingest         # refresh the bundled public-domain / open-license library
 npm run build
 npm run preview
@@ -22,6 +22,8 @@ npm run dev
 ## What is bundled
 
 - UK-focused field guides, emergency protocols, and scenario playbooks
+- A photographed medical library for injury and illness, with what you can do and when to call 999 or NHS 111
+- A no-supply medicines library covering insulin, steroids, inhalers, and other pharmaceuticals that cannot be replaced with herbs or homemade substitutes
 - An illustrated UK wild plant, berry, seaweed, and deadly-lookalike library with locally stored photographs
 - A Cornwall and Newquay coastal hub with photographed fish and shellfish, fishing rigs, baits, tides, and preservation
 - A UK mushroom library with deadly lookalikes and side-by-side comparisons
@@ -34,7 +36,7 @@ npm run dev
 
 Unreachable sources are skipped and recorded in `src/data/library/ingest-report.json`. Historical manuals are labelled as historical. The UK guides are the preferred source for current British emergency practice.
 
-Plant, fungi, and coastal photographs are openly licensed Wikimedia Commons / Wikipedia images. Attribution and licence are stored in `src/data/plant-images.json`, `src/data/fungi-images.json`, and `src/data/coast-images.json`, and shown on each species page.
+Plant, fungi, coastal, medical, and medicine photographs are openly licensed Wikimedia Commons / Wikipedia images. Attribution and licence are stored in `src/data/plant-images.json`, `src/data/fungi-images.json`, `src/data/coast-images.json`, `src/data/medical-images.json`, and `src/data/medicine-images.json`, and shown on each library page.
 
 ## Display modes
 

@@ -1,0 +1,652 @@
+{
+  "severe-bleeding": {
+    "id": "severe-bleeding",
+    "file": "/images/medical/severe-bleeding.webp",
+    "sourceTitle": "File:Tourniquet application.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tourniquet_application.jpg",
+    "artist": "U.S. Navy photo by Mass Communication Specialist 2nd Class Barry Hirayama (Released)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 97128
+  },
+  "wound-infection": {
+    "id": "wound-infection",
+    "file": "/images/medical/wound-infection.webp",
+    "sourceTitle": "Bicycle_injury_-_Hand_Abrasion,_Day_1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_injury_-_Hand_Abrasion,_Day_1.jpg",
+    "artist": "Doug Beckers from Cardiff NSW, Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "bytes": 43212
+  },
+  "burns-scalds": {
+    "id": "burns-scalds",
+    "file": "/images/medical/burns-scalds.webp",
+    "sourceTitle": "File:The Kirk Burn and Scald Law - geograph.org.uk - 124665.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Kirk_Burn_and_Scald_Law_-_geograph.org.uk_-_124665.jpg",
+    "artist": "Iain McDonald",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "bytes": 3262
+  },
+  "fracture": {
+    "id": "fracture",
+    "file": "/images/medical/fracture.webp",
+    "sourceTitle": "File:Broken fixed arm.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Broken_fixed_arm.jpg",
+    "artist": "Sjbrown at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 22770
+  },
+  "sprain": {
+    "id": "sprain",
+    "file": "/images/medical/sprain.webp",
+    "sourceTitle": "File:ANKLE SPRAIN 01b.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ANKLE_SPRAIN_01b.JPG",
+    "artist": "Dr. Harry Gouvas (modified and updated by FocalPoint )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 30620
+  },
+  "head-injury": {
+    "id": "head-injury",
+    "file": "/images/medical/head-injury.webp",
+    "sourceTitle": "File:The Launch of Recognise and Remove, Northern Ireland April 2014.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Launch_of_Recognise_and_Remove,_Northern_Ireland_April_2014.jpg",
+    "artist": "Northern Ireland Executive",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "bytes": 30314
+  },
+  "spinal-injury": {
+    "id": "spinal-injury",
+    "file": "/images/medical/spinal-injury.webp",
+    "sourceTitle": "Cervical_Spine_MRI_(T2W).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cervical_Spine_MRI_(T2W).jpg",
+    "artist": "Андрей Королев 86",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 9628
+  },
+  "eye-injury": {
+    "id": "eye-injury",
+    "file": "/images/medical/eye-injury.webp",
+    "sourceTitle": "File:HK SYP St Louis School Open Day Sunday Laboratory equipment Emergency Eye Wash Station.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_SYP_St_Louis_School_Open_Day_Sunday_Laboratory_equipment_Emergency_Eye_Wash_Station.JPG",
+    "artist": "Spickohalls",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 87678
+  },
+  "knocked-out-tooth": {
+    "id": "knocked-out-tooth",
+    "file": "/images/medical/knocked-out-tooth.webp",
+    "sourceTitle": "File:Fracturedtooth.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fracturedtooth.jpg",
+    "artist": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 33062
+  },
+  "nosebleed": {
+    "id": "nosebleed",
+    "file": "/images/medical/nosebleed.webp",
+    "sourceTitle": "File:BleedingNose.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BleedingNose.jpg",
+    "artist": "TenarAiuola",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 36952
+  },
+  "chest-injury": {
+    "id": "chest-injury",
+    "file": "/images/medical/chest-injury.webp",
+    "sourceTitle": "File:Fracturedribsmarked.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fracturedribsmarked.jpg",
+    "artist": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 25110
+  },
+  "cpr": {
+    "id": "cpr",
+    "file": "/images/medical/cpr.webp",
+    "sourceTitle": "File:CPR training-04.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CPR_training-04.jpg",
+    "artist": "Rama",
+    "license": "CC BY-SA 2.0 fr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+    "bytes": 32724
+  },
+  "choking": {
+    "id": "choking",
+    "file": "/images/medical/choking.webp",
+    "sourceTitle": "File:Heimlich-manoeuver.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heimlich-manoeuver.jpg",
+    "artist": "Image created by Rama",
+    "license": "CC BY-SA 3.0 fr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
+    "bytes": 34186
+  },
+  "unconscious-breathing": {
+    "id": "unconscious-breathing",
+    "file": "/images/medical/unconscious-breathing.webp",
+    "sourceTitle": "File:Recovery position.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Recovery_position.jpg",
+    "artist": "Rama",
+    "license": "CC BY-SA 3.0 fr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
+    "bytes": 12678
+  },
+  "anaphylaxis": {
+    "id": "anaphylaxis",
+    "file": "/images/medical/anaphylaxis.webp",
+    "sourceTitle": "File:Epipen.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epipen.jpg",
+    "artist": "Sean William",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 5482
+  },
+  "heart-attack": {
+    "id": "heart-attack",
+    "file": "/images/medical/heart-attack.webp",
+    "sourceTitle": "File:Diseases of the chest and the principles of physical diagnosis (1920) (14594015238).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diseases_of_the_chest_and_the_principles_of_physical_diagnosis_(1920)_(14594015238).jpg",
+    "artist": "Internet Archive Book Images",
+    "license": "No restrictions",
+    "licenseUrl": "https://www.flickr.com/commons/usage/",
+    "bytes": 43722
+  },
+  "stroke": {
+    "id": "stroke",
+    "file": "/images/medical/stroke.webp",
+    "sourceTitle": "File:Cerebral infarction.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cerebral_infarction.jpg",
+    "artist": "علاء",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 46368
+  },
+  "seizure": {
+    "id": "seizure",
+    "file": "/images/medical/seizure.webp",
+    "sourceTitle": "File:Spike-waves.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spike-waves.png",
+    "artist": "Jul059",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "bytes": 41622
+  },
+  "asthma-attack": {
+    "id": "asthma-attack",
+    "file": "/images/medical/asthma-attack.webp",
+    "sourceTitle": "File:Asthma spacer.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asthma_spacer.JPG",
+    "artist": "Tradimus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 11800
+  },
+  "hypoglycaemia": {
+    "id": "hypoglycaemia",
+    "file": "/images/medical/hypoglycaemia.webp",
+    "sourceTitle": "File:Glucometer.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glucometer.jpg",
+    "artist": "Anelya Topoleva",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 30098
+  },
+  "shock": {
+    "id": "shock",
+    "file": "/images/medical/shock.webp",
+    "sourceTitle": "File:US Navy 120203-N-CD652-004 U.S. Naval Hospital Guantanamo Bay emergency technician (EMT) trainees work with Naval Station Guantanamo Bay firemen to.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:US_Navy_120203-N-CD652-004_U.S._Naval_Hospital_Guantanamo_Bay_emergency_technician_(EMT)_trainees_work_with_Naval_Station_Guantanamo_Bay_firemen_to.jpg",
+    "artist": "U.S. Navy photo by Stacey Byington",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 88278
+  },
+  "hypothermia": {
+    "id": "hypothermia",
+    "file": "/images/medical/hypothermia.webp",
+    "sourceTitle": "File:US Navy 030108-N-2338M-006 U.S. Navy nurse Cmdr. Brian Lewis covers a rescued fisherman with a wool blanket as the attending doctor.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:US_Navy_030108-N-2338M-006_U.S._Navy_nurse_Cmdr._Brian_Lewis_covers_a_rescued_fisherman_with_a_wool_blanket_as_the_attending_doctor.jpg",
+    "artist": "U.S. Navy photo by Journalist 2nd Class J. Maurer.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 82614
+  },
+  "frostbite": {
+    "id": "frostbite",
+    "file": "/images/medical/frostbite.webp",
+    "sourceTitle": "File:Frostbitten hands.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frostbitten_hands.jpg",
+    "artist": "Winky from Oxford, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "bytes": 27934
+  },
+  "heat-illness": {
+    "id": "heat-illness",
+    "file": "/images/medical/heat-illness.webp",
+    "sourceTitle": "File:The British Army in the Middle East 1943 E26027.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_British_Army_in_the_Middle_East_1943_E26027.jpg",
+    "artist": "Neill (Sgt), No 1 Army Film & Photographic Unit",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 31914
+  },
+  "dehydration-diarrhoea": {
+    "id": "dehydration-diarrhoea",
+    "file": "/images/medical/dehydration-diarrhoea.webp",
+    "sourceTitle": "File:Oral rehydration salts - Packet.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oral_rehydration_salts_-_Packet.jpg",
+    "artist": "Cjp24",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 70922
+  },
+  "sepsis": {
+    "id": "sepsis",
+    "file": "/images/medical/sepsis.webp",
+    "sourceTitle": "File:Patient lying in bed in intensive care unit of hospital with apparatuses and hemodialysis machine.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patient_lying_in_bed_in_intensive_care_unit_of_hospital_with_apparatuses_and_hemodialysis_machine.jpg",
+    "artist": "Pittigrilli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 9814
+  },
+  "meningitis": {
+    "id": "meningitis",
+    "file": "/images/medical/meningitis.webp",
+    "sourceTitle": "File:Meningitis, boy of eleven 1911-12.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meningitis,_boy_of_eleven_1911-12.jpg",
+    "artist": "unknown, maybe L.A. Marty, M.D, Kansas City (author of other photographies in this book)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 44166
+  },
+  "carbon-monoxide": {
+    "id": "carbon-monoxide",
+    "file": "/images/medical/carbon-monoxide.webp",
+    "sourceTitle": "File:Carbon monoxide alarm.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carbon_monoxide_alarm.jpg",
+    "artist": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 27582
+  },
+  "tick-lyme": {
+    "id": "tick-lyme",
+    "file": "/images/medical/tick-lyme.webp",
+    "sourceTitle": "File:Erythema migrans - erythematous rash in Lyme disease - PHIL 9875.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erythema_migrans_-_erythematous_rash_in_Lyme_disease_-_PHIL_9875.jpg",
+    "artist": "Photo Credit: James Gathany Content Providers(s): CDC/ James Gathany",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 96534
+  },
+  "adder-bite": {
+    "id": "adder-bite",
+    "file": "/images/medical/adder-bite.webp",
+    "sourceTitle": "File:Benny Trapp Vipera berus.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benny_Trapp_Vipera_berus.jpg",
+    "artist": "Benny Trapp",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "bytes": 141300
+  },
+  "jellyfish-weever": {
+    "id": "jellyfish-weever",
+    "file": "/images/medical/jellyfish-weever.webp",
+    "sourceTitle": "File:Trachinus draco.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trachinus_draco.jpg",
+    "artist": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 61228
+  },
+  "food-poisoning": {
+    "id": "food-poisoning",
+    "file": "/images/medical/food-poisoning.webp",
+    "sourceTitle": "File:SalmonellaNIAID.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SalmonellaNIAID.jpg",
+    "artist": "Taragui",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 60450
+  },
+  "chest-infection": {
+    "id": "chest-infection",
+    "file": "/images/medical/chest-infection.webp",
+    "sourceTitle": "File:XR chest - pneumonia with abscess and caverns - d0.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:XR_chest_-_pneumonia_with_abscess_and_caverns_-_d0.jpg",
+    "artist": "Christaras A",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "bytes": 10442
+  },
+  "poisoning": {
+    "id": "poisoning",
+    "file": "/images/medical/poisoning.webp",
+    "sourceTitle": "File:Poison.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poison.jpg",
+    "artist": "Andrew Kuznetsov",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "bytes": 33078
+  },
+  "drowning": {
+    "id": "drowning",
+    "file": "/images/medical/drowning.webp",
+    "sourceTitle": "File:Lifebuoy.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lifebuoy.jpg",
+    "artist": "Photo by Thermos",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "bytes": 61462
+  },
+  "dislocation": {
+    "id": "dislocation",
+    "file": "/images/medical/dislocation.webp",
+    "sourceTitle": "File:A practical treatise on fractures and dislocations (1875) (14596966487).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_practical_treatise_on_fractures_and_dislocations_(1875)_(14596966487).jpg",
+    "artist": "Internet Archive Book Images",
+    "license": "No restrictions",
+    "licenseUrl": "https://www.flickr.com/commons/usage/",
+    "bytes": 20710
+  },
+  "crush-injury": {
+    "id": "crush-injury",
+    "file": "/images/medical/crush-injury.webp",
+    "sourceTitle": "File:Crushed fingers 2014-06-24 14-21.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crushed_fingers_2014-06-24_14-21.jpg",
+    "artist": "User:Wanttoobe69",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 37224
+  },
+  "amputation": {
+    "id": "amputation",
+    "file": "/images/medical/amputation.webp",
+    "sourceTitle": "File:An Afghan National Police officer applies a tourniquet to the arm of the demonstrator during first-aid training.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_Afghan_National_Police_officer_applies_a_tourniquet_to_the_arm_of_the_demonstrator_during_first-aid_training.jpg",
+    "artist": "Sgt. Matthew Thompson",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 56880
+  },
+  "impaled-object": {
+    "id": "impaled-object",
+    "file": "/images/medical/impaled-object.webp",
+    "sourceTitle": "Empalement.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Empalement.jpg",
+    "artist": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 307204
+  },
+  "internal-bleeding": {
+    "id": "internal-bleeding",
+    "file": "/images/medical/internal-bleeding.webp",
+    "sourceTitle": "File:BSRF Corpsmen teach First Aid to local volunteers 120725-M-BM244-003.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BSRF_Corpsmen_teach_First_Aid_to_local_volunteers_120725-M-BM244-003.jpg",
+    "artist": "Cpl. Paul Zellner",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 25822
+  },
+  "electric-shock": {
+    "id": "electric-shock",
+    "file": "/images/medical/electric-shock.webp",
+    "sourceTitle": "File:US Navy 090416-N-5251G-045 Medical training team member Hospital Corpsman 1st Class Nikki Craig watches over a response team as they lift a simulated electrical shock victim during a general quarters drill aboard the aircraft c.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:US_Navy_090416-N-5251G-045_Medical_training_team_member_Hospital_Corpsman_1st_Class_Nikki_Craig_watches_over_a_response_team_as_they_lift_a_simulated_electrical_shock_victim_during_a_general_quarters_drill_aboard_the_aircraft_c.jpg",
+    "artist": "U.S. Navy photo by Mass Communication Specialist 3rd Class Rosalie Garcia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 57100
+  },
+  "chemical-burn": {
+    "id": "chemical-burn",
+    "file": "/images/medical/chemical-burn.webp",
+    "sourceTitle": "File:Mustard gas chemical burns on combat soldier of the First World War in France about 1918.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mustard_gas_chemical_burns_on_combat_soldier_of_the_First_World_War_in_France_about_1918.jpg",
+    "artist": "unknown member of the US army",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 49458
+  },
+  "smoke-inhalation": {
+    "id": "smoke-inhalation",
+    "file": "/images/medical/smoke-inhalation.webp",
+    "sourceTitle": "File:London-07.07.2005-trapped underground.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:London-07.07.2005-trapped_underground.jpg",
+    "artist": "Adam Stacey",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "bytes": 6610
+  },
+  "lightning-strike": {
+    "id": "lightning-strike",
+    "file": "/images/medical/lightning-strike.webp",
+    "sourceTitle": "File:Lightning injury.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lightning_injury.jpg",
+    "artist": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 17018
+  },
+  "animal-bite": {
+    "id": "animal-bite",
+    "file": "/images/medical/animal-bite.webp",
+    "sourceTitle": "File:DogBite.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DogBite.jpg",
+    "artist": "U.S. Government copyright",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 9650
+  },
+  "bee-wasp-sting": {
+    "id": "bee-wasp-sting",
+    "file": "/images/medical/bee-wasp-sting.webp",
+    "sourceTitle": "File:American bee journal (1918) (17927064668).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:American_bee_journal_(1918)_(17927064668).jpg",
+    "artist": "Internet Archive Book Images",
+    "license": "No restrictions",
+    "licenseUrl": "https://www.flickr.com/commons/usage/",
+    "bytes": 7190
+  },
+  "insect-bites": {
+    "id": "insect-bites",
+    "file": "/images/medical/insect-bites.webp",
+    "sourceTitle": "File:Mosquito back.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosquito_back.jpg",
+    "artist": "Servasbemal",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 13822
+  },
+  "sunburn": {
+    "id": "sunburn",
+    "file": "/images/medical/sunburn.webp",
+    "sourceTitle": "File:Sun burn.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun_burn.JPG",
+    "artist": "Wikioogle=world take over at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 21750
+  },
+  "blisters": {
+    "id": "blisters",
+    "file": "/images/medical/blisters.webp",
+    "sourceTitle": "File:Smlp6860.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smlp6860.jpg",
+    "artist": "Frazzmatazz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 26718
+  },
+  "trench-foot": {
+    "id": "trench-foot",
+    "file": "/images/medical/trench-foot.webp",
+    "sourceTitle": "File:Trench foot.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trench_foot.jpg",
+    "artist": "Mehmet Karatay",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 31394
+  },
+  "fever": {
+    "id": "fever",
+    "file": "/images/medical/fever.webp",
+    "sourceTitle": "File:Symptoms-fever.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Symptoms-fever.jpg",
+    "artist": "CDC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 31760
+  },
+  "vomiting": {
+    "id": "vomiting",
+    "file": "/images/medical/vomiting.webp",
+    "sourceTitle": "File:49-aspetti di vita quotidiana, vomito,Taccuino Sanitatis, Ca.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:49-aspetti_di_vita_quotidiana,_vomito,Taccuino_Sanitatis,_Ca.jpg",
+    "artist": "Unknown master Unknown master",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 111434
+  },
+  "abdominal-pain": {
+    "id": "abdominal-pain",
+    "file": "/images/medical/abdominal-pain.webp",
+    "sourceTitle": "File:Abdominal ultrasound examination.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abdominal_ultrasound_examination.jpg",
+    "artist": "JoAnn Moravac, U.S. Army",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 33516
+  },
+  "urinary-infection": {
+    "id": "urinary-infection",
+    "file": "/images/medical/urinary-infection.webp",
+    "sourceTitle": "File:Pyuria.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyuria.JPG",
+    "artist": "Bobjgalindo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 19972
+  },
+  "hyperglycaemia": {
+    "id": "hyperglycaemia",
+    "file": "/images/medical/hyperglycaemia.webp",
+    "sourceTitle": "File:Hyperglycemia.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyperglycemia.png",
+    "artist": "BruceBlaus . When using this image in external sources it can be cited as: Blausen.com staff (2014). \" Medical gallery of Blausen Medical 2014 \". WikiJournal of Medicine 1 (2). DOI : 10.15347/wjm/2014.010 . ISSN 2002-4436 .",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "bytes": 45298
+  },
+  "dental-abscess": {
+    "id": "dental-abscess",
+    "file": "/images/medical/dental-abscess.webp",
+    "sourceTitle": "File:Abces parulique.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abces_parulique.jpg",
+    "artist": "Damdent",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 4628
+  },
+  "earache": {
+    "id": "earache",
+    "file": "/images/medical/earache.webp",
+    "sourceTitle": "File:US Navy 051109-F-8425S-256 U.S. Navy Hospital Corpsman Miami Gollyhorn looks into the ears of a local child with an otoscope during a medical examination in Gode, Ethiopia.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:US_Navy_051109-F-8425S-256_U.S._Navy_Hospital_Corpsman_Miami_Gollyhorn_looks_into_the_ears_of_a_local_child_with_an_otoscope_during_a_medical_examination_in_Gode,_Ethiopia.jpg",
+    "artist": "U.S. Navy photo",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 15398
+  },
+  "sore-throat": {
+    "id": "sore-throat",
+    "file": "/images/medical/sore-throat.webp",
+    "sourceTitle": "File:US Navy 040113-N-4614W-005 Capt. Wan Mun Chin examines a patient suffering from a sore throat and high fever.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:US_Navy_040113-N-4614W-005_Capt._Wan_Mun_Chin_examines_a_patient_suffering_from_a_sore_throat_and_high_fever.jpg",
+    "artist": "U.S. Navy photo by Journalist 1st Class Jeremy L. Wood.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 29456
+  },
+  "allergic-rash": {
+    "id": "allergic-rash",
+    "file": "/images/medical/allergic-rash.webp",
+    "sourceTitle": "File:Steven Johnsons Syndrome.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steven_Johnsons_Syndrome.jpg",
+    "artist": "Kaleysmom71 at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 13016
+  },
+  "pregnancy-emergency": {
+    "id": "pregnancy-emergency",
+    "file": "/images/medical/pregnancy-emergency.webp",
+    "sourceTitle": "File:PregnantWoman.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PregnantWoman.jpg",
+    "artist": "Ken Hammond (USDA)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 18248
+  },
+  "mental-health-crisis": {
+    "id": "mental-health-crisis",
+    "file": "/images/medical/mental-health-crisis.webp",
+    "sourceTitle": "File:Counseling.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Counseling.jpg",
+    "artist": "https://pixabay.com/ko/users/tiyowprasetyo-12298/",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "bytes": 50918
+  },
+  "panic-attack": {
+    "id": "panic-attack",
+    "file": "/images/medical/panic-attack.webp",
+    "sourceTitle": "File:Anxiety.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anxiety.jpg",
+    "artist": "Bhargov Buragohain",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 100906
+  },
+  "broken-nose": {
+    "id": "broken-nose",
+    "file": "/images/medical/broken-nose.webp",
+    "sourceTitle": "File:BrokenNose.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BrokenNose.jpg",
+    "artist": "en:User:Rls",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 7832
+  },
+  "diabetic-ketoacidosis": {
+    "id": "diabetic-ketoacidosis",
+    "file": "/images/medical/diabetic-ketoacidosis.webp",
+    "sourceTitle": "File:Insulin pen (labeled).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Insulin_pen_(labeled).jpg",
+    "artist": "User:Wesalius , labeled by User:Berchanhimez",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "bytes": 9148
+  },
+  "adrenal-crisis": {
+    "id": "adrenal-crisis",
+    "file": "/images/medical/adrenal-crisis.webp",
+    "sourceTitle": "File:AdrenalCrisis.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AdrenalCrisis.jpg",
+    "artist": "Christine Streetz-van der Werf, Wolfram Karges, Marcus Blaum, Ilonka Kreitschmann-Andermahr",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "bytes": 18512
+  }
+}

@@ -93,6 +93,7 @@ export const wizardResults: WizardResult[] = [
     links: [
       { href: "#/protocol/act-severe-bleeding", label: "Severe bleeding protocol" },
       { href: "#/guide/march-assessment", label: "MARCH assessment" },
+      { href: "#/medical/severe-bleeding", label: "Medical library: severe bleeding" },
     ],
   },
   {
@@ -107,6 +108,7 @@ export const wizardResults: WizardResult[] = [
     links: [
       { href: "#/protocol/act-cpr-choking", label: "CPR & choking protocol" },
       { href: "#/guide/cpr-airway", label: "Full CPR guide" },
+      { href: "#/medical/cpr", label: "Medical library: CPR" },
     ],
   },
   {
@@ -121,6 +123,7 @@ export const wizardResults: WizardResult[] = [
     links: [
       { href: "#/protocol/act-cold-heat", label: "Hypothermia & heatstroke" },
       { href: "#/guide/heat-illness", label: "Heat illness guide" },
+      { href: "#/medical/hypothermia", label: "Medical library: hypothermia" },
     ],
   },
   {
@@ -352,6 +355,8 @@ export const wizardResults: WizardResult[] = [
     links: [
       { href: "#/playbook/pandemic", label: "Pandemic playbook" },
       { href: "#/guide/ors-recipe", label: "ORS recipe" },
+      { href: "#/medical/dehydration-diarrhoea", label: "Medical library: dehydration" },
+      { href: "#/medicines/insulin", label: "Insulin when supply stops" },
     ],
   },
 ];

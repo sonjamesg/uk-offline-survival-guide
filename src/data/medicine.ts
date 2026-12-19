@@ -704,7 +704,7 @@ export const medicineGuides: Article[] = [
     severity: "high",
     tags: ["sanitation", "latrine", "hygiene", "cholera", "diarrhoea"],
     minutes: 8,
-    related: ["ors-recipe", "finding-water", "composting-sanitation"],
+    related: ["ors-recipe", "finding-water", "composting-sanitation", "medicines-no-supply"],
     sections: [
       {
         heading: "Why sanitation fails people",
@@ -743,6 +743,285 @@ export const medicineGuides: Article[] = [
           "Sudden watery diarrhoea, vomiting, and rapid dehydration suggest cholera or similar disease. Start ORS immediately.",
           "Isolate the sick person's toilet area. Disinfect soiled clothing with hot water or bleach solution.",
           "Fever with bloody diarrhoea needs medical care when it exists.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "medicines-no-supply",
+    kind: "guide",
+    domain: "medicine",
+    title: "When Medicines Run Out",
+    summary:
+      "What people who depend on pharmaceuticals actually do if supply stops: which medicines have no substitute, what can be stretched, and what cannot be made at home.",
+    severity: "critical",
+    tags: ["medicines", "pharmacy", "insulin", "prescription", "stockpile", "nhs"],
+    minutes: 12,
+    related: ["insulin-no-supply", "critical-medicines", "uk-emergency-medicine-supply", "ors-recipe"],
+    sections: [
+      {
+        heading: "The hard fact",
+        body: [
+          "Most survival manuals spend pages on water, fire, and food, then go quiet about the person who will die without a manufactured medicine. In Britain that includes people on insulin, long-term steroids, epilepsy treatment, transplant drugs, heart medicines, oxygen, and dialysis. Bulk buying does not solve this. Many of these products cannot legally or practically be stockpiled in large amounts, and several need a fridge, a device, or a blood test.",
+          "The honest answer is not a hedgerow pharmacy. Some conditions can be eased by food, fluids, warmth, and time. A smaller set of medicines have no substitute at all. The work is to know which is which, keep a written regimen, protect what remains, and use every remaining NHS, pharmacy, and hospital route before those routes disappear.",
+        ],
+        callouts: [
+          {
+            kind: "critical",
+            title: "NO HOMEMADE INSULIN",
+            text: "There is no food, herb, spice, or kitchen process that replaces insulin in type 1 diabetes. Missing insulin can cause ketoacidosis within hours.",
+          },
+        ],
+      },
+      {
+        heading: "What people actually do",
+        steps: [
+          "Write the regimen now: medicine names, strengths, doses, times, allergies, and the condition each drug treats. Keep a paper copy with the person and in the kit.",
+          "Keep a rolling buffer. In ordinary UK practice, order repeats early rather than on the last tablet. A few spare weeks is more realistic than a hidden year of prescription-only stock.",
+          "Split the buffer. Do not keep every insulin pen or inhaler in one fridge or one bag.",
+          "Know the emergency routes while they exist: GP, NHS 111, community pharmacy emergency supply, out-of-hours service, and hospital.",
+          "Protect remaining stock from heat, damp, frost, and sunlight. Insulin must never freeze.",
+          "If supply fails, do not stop a cannot-miss medicine suddenly just to make the last pack last longer, unless a clinician has given a specific plan.",
+          "Treat the illness the medicine was controlling: sit a breathless person up, rehydrate diarrhoea, keep a steroid-dependent person from vomiting untreated, and watch diabetes for ketoacidosis.",
+        ],
+      },
+      {
+        heading: "Three kinds of medicine",
+        table: {
+          headers: ["Kind", "Examples", "If supply stops"],
+          rows: [
+            ["No substitute", "Insulin in type 1 diabetes, adrenal steroids, transplant drugs, many epilepsy and heart medicines, oxygen, dialysis", "This becomes an emergency. Seek any remaining pharmaceutical supply. Do not invent a replacement."],
+            ["Can sometimes be eased", "Some type 2 diabetes tablets, mild pain, simple reflux, some blood-pressure cases", "Food, salt, activity, and monitoring may reduce harm for a time. This is not a promise that treatment is optional."],
+            ["Can be improvised in part", "Oral rehydration, wound washing, a few first-aid dressings", "ORS can be mixed from sugar, salt, and safe water. Serious infection still needs real antibiotics if they exist."],
+          ],
+        },
+      },
+      {
+        heading: "What cannot be made safely at home",
+        bullets: [
+          "Insulin, adrenaline, inhalers, vaccines, and most injections.",
+          "Antibiotics reliable enough for pneumonia, sepsis, or kidney infection.",
+          "Sterile eye drops, transplant medicines, and concentrated heart drugs.",
+          "Dialysis, home oxygen, and most powered medical devices.",
+          "Animal-pancreas extraction, plant 'insulin', and leftover antibiotics from another person.",
+        ],
+      },
+      {
+        heading: "Community reality",
+        body: [
+          "In a prolonged supply failure, the people at highest risk are those whose next dose is measured in hours, not months. A household or street that knows who needs insulin, oxygen, dialysis, or steroids can share fridge space, spare pens, transport to a remaining pharmacy, and watch for collapse. That is more useful than a cupboard of unidentified tablets.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "insulin-no-supply",
+    kind: "guide",
+    domain: "medicine",
+    title: "Insulin When There Is No Supply",
+    summary:
+      "Insulin-dependent diabetes without a pharmacy: what fails, what can be protected, what cannot be replaced, and the emergency signs of ketoacidosis.",
+    severity: "critical",
+    tags: ["insulin", "diabetes", "ketoacidosis", "type 1", "fridge", "hypo"],
+    minutes: 14,
+    related: ["medicines-no-supply", "critical-medicines", "ors-recipe", "uk-emergency-help"],
+    sections: [
+      {
+        heading: "Why insulin is different",
+        body: [
+          "Insulin is not a comfort medicine. In type 1 diabetes the body makes little or none. Without it, glucose cannot enter cells properly, the blood sugar rises, and the body starts burning fat in a way that produces ketones. Diabetic ketoacidosis can develop within hours of missing basal insulin. People with type 2 diabetes who use insulin can also become dangerously unwell, though the pace varies.",
+          "UK emergency pathways treat inability to get insulin as urgent. While services exist, use the GP, out-of-hours service, NHS 111, a pharmacy, or a hospital. Diabetes UK helpline: 0345 123 2399.",
+        ],
+        callouts: [
+          {
+            kind: "critical",
+            title: "CRITICAL WARNING",
+            text: "Do not stop insulin because food is short or the person is ill. Illness raises blood sugar. Type 1 diabetes still needs insulin when the person is not eating.",
+          },
+        ],
+      },
+      {
+        heading: "There is no alternative insulin",
+        bullets: [
+          "Cinnamon, bitter melon, fenugreek, berberine, vinegar, and similar remedies do not replace insulin.",
+          "A low-carbohydrate diet can reduce the amount of insulin needed. It does not remove the need for insulin in type 1 diabetes.",
+          "Metformin and other diabetes tablets do not replace insulin in type 1 diabetes.",
+          "Fasting is not a treatment. It can worsen dehydration and ketoacidosis.",
+          "Animal insulin was manufactured as a pharmaceutical product, with known strength and matching syringes. Home extraction from a pancreas is not safe, sterile, or dose-reliable.",
+        ],
+      },
+      {
+        heading: "If some insulin remains",
+        steps: [
+          "Keep using the prescribed regimen if you still have the insulin and the person can follow it.",
+          "Do not skip basal insulin to save it for later if that leaves the person with no background insulin.",
+          "If food is scarce, the person may need less mealtime insulin. That adjustment needs monitoring. Guessing a large cut can cause either ketoacidosis or a hypo.",
+          "If a sulfonylurea or insulin is still being taken and meals shrink, watch for low blood sugar: shaking, sweating, confusion, or aggression. Give sugar if they can swallow.",
+          "Keep a meter, strips, ketone strips if you have them, and a written dose list with the insulin.",
+        ],
+      },
+      {
+        heading: "If no insulin remains",
+        steps: [
+          "Treat this as an emergency and keep looking for any remaining pharmaceutical insulin: pharmacy, hospital, diabetes team, or another reliable prescribed supply.",
+          "If the person is fully alert, give sugar-free fluids and eat as little carbohydrate as possible while help is sought.",
+          "Do not use herbs, extra sugar, or alcohol as a substitute.",
+          "Watch for ketoacidosis: thirst, frequent urine, vomiting, abdominal pain, deep sighing breaths, fruity breath, drowsiness, or confusion.",
+          "Call 999 if those signs appear, or if a person with type 1 diabetes has already missed insulin and is becoming unwell.",
+        ],
+        callouts: [
+          {
+            kind: "warning",
+            title: "TIME",
+            text: "Without insulin, survival for a person with type 1 diabetes is measured in days, not months. This is not a condition that can be waited out on foraged food.",
+          },
+        ],
+      },
+      {
+        heading: "Storage without a working fridge",
+        bullets: [
+          "Unopened insulin is stored in a fridge at 2–8°C and must never freeze. Keep it off the fridge wall and out of the ice box.",
+          "In-use pens, cartridges, and vials are usually kept below about 25–28°C for up to 28 days. Follow the packet for the exact product.",
+          "During a power cut, keep the fridge door shut. A closed fridge can stay cold for several hours.",
+          "Keep insulin in shade, away from radiators, fires, windows, and car dashboards.",
+          "A Frio-style evaporative wallet can keep insulin cool without electricity if you have one and water to reactivate it.",
+          "If ice packs are used, wrap them so the insulin cannot freeze. Frozen insulin should not be used.",
+          "Heat-damaged insulin may look normal and still work poorly. Rising blood sugar on the usual dose is a warning.",
+        ],
+      },
+      {
+        heading: "If only a different insulin is left",
+        body: [
+          "A different brand or type is still insulin. It is not a herb. Switching should be done with a pharmacist or clinician whenever one can be reached, with closer blood sugar checks.",
+          "Public emergency guidance from the US FDA, used when no clinician is reachable, allows some same-class switches: one rapid-acting insulin for another, or one regular insulin for another, often on a unit-for-unit basis, with different meal timing. Intermediate and long-acting insulins are not all interchangeable in the same way, and a once-daily basal dose split into twice-daily intermediate insulin is a specific emergency manoeuvre, not a casual swap.",
+          "Concentrated insulins such as U-200, U-300, or U-500 are not the same as standard U-100 insulin. Do not draw them up as if the units matched. Weekly insulin also needs specialist switching advice.",
+          "If a pump fails, injected insulin may be needed. That change should follow a clinician or the person's written backup plan if one exists.",
+        ],
+        callouts: [
+          {
+            kind: "warning",
+            title: "CHECK THE STRENGTH",
+            text: "Read the pen or vial. U-100, U-200, and U-300 are different strengths. A unit-for-unit swap is only for compatible products.",
+          },
+        ],
+      },
+      {
+        heading: "Type 2 diabetes is not the same problem",
+        body: [
+          "Some people with type 2 diabetes can reduce tablets for a time with lower carbohydrate intake, weight loss, and activity. That is not true for everyone, and it is not true for type 1 diabetes. Illness, infection, and dehydration can still push type 2 diabetes into a dangerous high. SGLT2 inhibitor tablets can rarely cause ketoacidosis during illness even when the sugar is not extremely high.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "critical-medicines",
+    kind: "guide",
+    domain: "medicine",
+    title: "Medicines You Must Not Suddenly Stop",
+    summary:
+      "Steroids, epilepsy drugs, heart medicines, blood thinners, inhalers, transplant drugs, and other treatments where a missed supply can become an emergency.",
+    severity: "critical",
+    tags: ["steroids", "epilepsy", "anticoagulant", "inhaler", "transplant", "withdrawal"],
+    minutes: 11,
+    related: ["medicines-no-supply", "insulin-no-supply", "uk-emergency-medicine-supply"],
+    sections: [
+      {
+        heading: "Cannot-miss list",
+        body: [
+          "Ask a pharmacist, while pharmacies exist, which of a person's medicines cannot be stopped suddenly. The list below is the survival shortlist, not a complete formulary.",
+        ],
+        table: {
+          headers: ["Medicine group", "What can happen if it stops", "What to do"],
+          rows: [
+            ["Insulin", "Ketoacidosis, especially type 1", "Emergency supply. Do not substitute herbs."],
+            ["Long-term steroids or adrenal replacement", "Adrenal crisis, collapse, death", "Do not stop suddenly. Illness needs more steroid, not less."],
+            ["Epilepsy medicines", "Seizures, including status epilepticus", "Keep doses going. Call 999 for a prolonged seizure."],
+            ["Heart failure, angina, beta blockers", "Breathlessness, rebound pulse and pressure, chest pain", "Seek supply. Call 999 for chest pain or severe breathlessness."],
+            ["Anticoagulants and some antiplatelets", "Stroke, clot, stent blockage", "Do not stop on your own. Watch for bleeding and stroke signs."],
+            ["Reliever and preventer inhalers", "Severe asthma or COPD attack", "Replace before the last doses. Call 999 if breathing fails."],
+            ["Transplant immunosuppressants", "Organ rejection", "Missed doses are urgent. Contact the transplant pathway."],
+            ["Parkinson's medicines", "Sudden stiffness, swallowing failure, feverish rigidity", "Do not stop suddenly."],
+            ["Adrenaline auto-injector", "Untreated anaphylaxis", "Antihistamine does not replace adrenaline."],
+            ["Dialysis, oxygen, powered devices", "Fluid overload, hypoxia, collapse", "A power and supply plan is part of the medicine."],
+          ],
+        },
+      },
+      {
+        heading: "Serious, but usually slower",
+        bullets: [
+          "Levothyroxine: missed doses usually cause a slower decline over weeks, but replacement is still essential.",
+          "Glaucoma drops: sight can be lost without pain. Keep using them if any remain.",
+          "Mental-health medicines: relapse and withdrawal can be severe. Benzodiazepine withdrawal can cause seizures.",
+          "Lithium: dehydration and missed monitoring make levels dangerous.",
+          "Strong opioids: sudden stop causes severe withdrawal and returning pain. Many cannot be obtained as a simple pharmacy emergency supply.",
+        ],
+      },
+      {
+        heading: "Withdrawal that can kill",
+        body: [
+          "Alcohol withdrawal and benzodiazepine withdrawal can cause seizures and can be fatal. They are not the same as opioid withdrawal, which is usually not fatal on its own in an otherwise healthy adult but can still cause dangerous dehydration. Do not treat either with more alcohol.",
+        ],
+      },
+      {
+        heading: "If only a short supply remains",
+        steps: [
+          "Get emergency replacement before the last dose, while any pharmacy or prescriber still exists.",
+          "Do not invent a taper for steroids, epilepsy drugs, transplant drugs, or Parkinson's medicines.",
+          "Do not share these medicines. Names can look similar and strengths differ.",
+          "Keep the person watched for the danger signs of that condition, not only for generic illness.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "uk-emergency-medicine-supply",
+    kind: "guide",
+    domain: "medicine",
+    title: "UK Emergency Medicine Supply",
+    summary:
+      "How people in Britain get a last-minute prescription while services still work: NHS 111, pharmacy emergency supply, and what a pharmacist can and cannot give.",
+    severity: "high",
+    tags: ["nhs 111", "pharmacy", "emergency supply", "prescription", "uk"],
+    minutes: 8,
+    related: ["medicines-no-supply", "insulin-no-supply", "uk-emergency-help"],
+    sections: [
+      {
+        heading: "While the NHS still works",
+        steps: [
+          "Order repeat prescriptions early. Allow several working days in ordinary times.",
+          "If you have completely run out, use NHS 111, including the 111 emergency prescription route when it is available.",
+          "If the surgery is open, ask for an emergency prescription. If it is closed, use the out-of-hours service or NHS 111.",
+          "A community pharmacist can sometimes make an emergency supply of a previously prescribed medicine after interviewing the person.",
+          "Take the medicine packet, a photo of the label, or a written dose list. The pharmacist needs the name, strength, and dose.",
+        ],
+      },
+      {
+        heading: "What a UK pharmacy emergency supply usually allows",
+        bullets: [
+          "Most prescription-only medicines: up to 30 days, if the legal conditions are met.",
+          "Insulin, asthma inhalers, creams, and ointments: usually the smallest pack the pharmacy has.",
+          "Oral contraceptives: usually a full treatment cycle.",
+          "Some controlled drugs, including certain epilepsy medicines: often no more than 5 days.",
+          "Many strong opioids and other controlled drugs cannot be supplied by a pharmacist as a simple emergency supply.",
+        ],
+        callouts: [
+          {
+            kind: "note",
+            title: "THIS IS NOT A STOCKPILE ROUTE",
+            text: "Emergency supply is for immediate need when a prescription cannot be obtained without delay. It is not a way to build a long private reserve.",
+          },
+        ],
+      },
+      {
+        heading: "If the usual product is unavailable",
+        body: [
+          "A pharmacist or prescriber may offer a different brand, a disposable insulin pen, or a temporary alternative. Ask what has changed and whether the dose or timing is different. Test blood sugar more often if insulin has changed. Do not assume two boxes with similar names are the same strength.",
+        ],
+      },
+      {
+        heading: "When services have failed",
+        body: [
+          "If 111, pharmacies, and hospitals are no longer reachable, the remaining tasks are to protect what is left, keep the written regimen, watch for the specific emergency that medicine was preventing, and help the person reach any remaining clinical care. Homemade substitutes are not a fallback for insulin, adrenaline, oxygen, or dialysis.",
         ],
       },
     ],

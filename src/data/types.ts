@@ -15,6 +15,8 @@ export type DocKind =
   | "plant"
   | "fungus"
   | "coast"
+  | "medical"
+  | "medicine"
   | "tool"
   | "manual"
   | "encyclopedia"
@@ -127,6 +129,43 @@ export interface FungusEntry {
   lookalikeNotes: string[];
   preparation: string;
   warning: string;
+}
+
+export type MedicalCategory = "injury" | "emergency" | "illness" | "environment" | "bite";
+
+export interface MedicalEntry {
+  id: string;
+  name: string;
+  wikiTitle: string;
+  category: MedicalCategory;
+  severity: Severity;
+  summary: string;
+  lookFor: string[];
+  whatToDo: string[];
+  doNot: string[];
+  callHelp: string;
+  warning: string;
+  relatedGuide?: string;
+  imageQuery?: string;
+}
+
+export type MedicineCategory = "critical" | "chronic" | "infection" | "device";
+
+export interface MedicineEntry {
+  id: string;
+  name: string;
+  wikiTitle: string;
+  category: MedicineCategory;
+  severity: Severity;
+  summary: string;
+  whatItDoes: string;
+  ifSupplyStops: string[];
+  whatYouCanDo: string[];
+  cannotReplace: string[];
+  dangerSigns: string[];
+  callHelp: string;
+  warning: string;
+  relatedGuide?: string;
 }
 
 export type CoastKind = "fish" | "shellfish";

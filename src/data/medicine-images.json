@@ -1,0 +1,182 @@
+{
+  "insulin": {
+    "id": "insulin",
+    "file": "/images/medicines/insulin.webp",
+    "sourceTitle": "File:Insulin pen (labeled).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Insulin_pen_(labeled).jpg",
+    "artist": "User:Wesalius , labeled by User:Berchanhimez",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "bytes": 9148
+  },
+  "diabetes-tablets": {
+    "id": "diabetes-tablets",
+    "file": "/images/medicines/diabetes-tablets.webp",
+    "sourceTitle": "File:Glucophage.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glucophage.jpg",
+    "artist": "Abdsomod",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "bytes": 24616
+  },
+  "steroids-adrenal": {
+    "id": "steroids-adrenal",
+    "file": "/images/medicines/steroids-adrenal.webp",
+    "sourceTitle": "File:Sandoz.Methylprednisolone.4mg.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandoz.Methylprednisolone.4mg.jpg",
+    "artist": "Anonymous Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 24334
+  },
+  "epilepsy-medicines": {
+    "id": "epilepsy-medicines",
+    "file": "/images/medicines/epilepsy-medicines.webp",
+    "sourceTitle": "File:Tegretol.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tegretol.jpg",
+    "artist": "Nuklear",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 104048
+  },
+  "heart-blood-pressure": {
+    "id": "heart-blood-pressure",
+    "file": "/images/medicines/heart-blood-pressure.webp",
+    "sourceTitle": "File:Blood pressure cuff.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blood_pressure_cuff.jpg",
+    "artist": "Sistema d’Emergències Mèdiques (SEM)",
+    "license": "CC BY-SA 3.0 igo",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+    "bytes": 23324
+  },
+  "anticoagulants": {
+    "id": "anticoagulants",
+    "file": "/images/medicines/anticoagulants.webp",
+    "sourceTitle": "File:Prescription drugs.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
+    "artist": "J. Troha (Photographer)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 43994
+  },
+  "asthma-inhalers": {
+    "id": "asthma-inhalers",
+    "file": "/images/medicines/asthma-inhalers.webp",
+    "sourceTitle": "File:Metered-dose Inhaler.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metered-dose_Inhaler.JPG",
+    "artist": "Wikip2011",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 7336
+  },
+  "thyroid-hormone": {
+    "id": "thyroid-hormone",
+    "file": "/images/medicines/thyroid-hormone.webp",
+    "sourceTitle": "File:Prescription drugs.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
+    "artist": "J. Troha (Photographer)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 43994
+  },
+  "transplant-immunosuppressants": {
+    "id": "transplant-immunosuppressants",
+    "file": "/images/medicines/transplant-immunosuppressants.webp",
+    "sourceTitle": "File:Prescription drugs.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
+    "artist": "J. Troha (Photographer)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 43994
+  },
+  "parkinsons-medicines": {
+    "id": "parkinsons-medicines",
+    "file": "/images/medicines/parkinsons-medicines.webp",
+    "sourceTitle": "File:Prescription drugs.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
+    "artist": "J. Troha (Photographer)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 43994
+  },
+  "mental-health-medicines": {
+    "id": "mental-health-medicines",
+    "file": "/images/medicines/mental-health-medicines.webp",
+    "sourceTitle": "File:Prescription drugs.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
+    "artist": "J. Troha (Photographer)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 43994
+  },
+  "opioid-pain-medicines": {
+    "id": "opioid-pain-medicines",
+    "file": "/images/medicines/opioid-pain-medicines.webp",
+    "sourceTitle": "File:Prescription drugs.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
+    "artist": "J. Troha (Photographer)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 43994
+  },
+  "antibiotics-infection": {
+    "id": "antibiotics-infection",
+    "file": "/images/medicines/antibiotics-infection.webp",
+    "sourceTitle": "File:Amoxil.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amoxil.jpg",
+    "artist": "Abdsomod",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "bytes": 32454
+  },
+  "adrenaline-allergy": {
+    "id": "adrenaline-allergy",
+    "file": "/images/medicines/adrenaline-allergy.webp",
+    "sourceTitle": "File:Epipen.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epipen.jpg",
+    "artist": "Sean William",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 5482
+  },
+  "glaucoma-eye-drops": {
+    "id": "glaucoma-eye-drops",
+    "file": "/images/medicines/glaucoma-eye-drops.webp",
+    "sourceTitle": "File:Eye drop.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eye_drop.jpg",
+    "artist": "\"Applying Eye Drops\" by National Eye Institute (licensed under CC BY 2.0).",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "bytes": 13304
+  },
+  "oxygen-dialysis": {
+    "id": "oxygen-dialysis",
+    "file": "/images/medicines/oxygen-dialysis.webp",
+    "sourceTitle": "File:Patient receiving dialysis 03.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patient_receiving_dialysis_03.jpg",
+    "artist": "Anna Frodesiak",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "bytes": 58386
+  },
+  "contraception-hormones": {
+    "id": "contraception-hormones",
+    "file": "/images/medicines/contraception-hormones.webp",
+    "sourceTitle": "File:Pilule contraceptive.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pilule_contraceptive.jpg",
+    "artist": "Ceridwen~commonswiki",
+    "license": "CC BY-SA 2.0 fr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+    "bytes": 62828
+  },
+  "medicine-fridge-storage": {
+    "id": "medicine-fridge-storage",
+    "file": "/images/medicines/medicine-fridge-storage.webp",
+    "sourceTitle": "File:Insulin pen inside a refridgerator.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Insulin_pen_inside_a_refridgerator.png",
+    "artist": "Ian1237",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 19080
+  }
+}
