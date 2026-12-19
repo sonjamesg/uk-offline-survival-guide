@@ -7,7 +7,7 @@ export const waterGuides: Article[] = [
     domain: "water",
     title: "Finding Water Across Biomes",
     summary:
-      "Where to look for water in temperate, desert, alpine, coastal, and urban settings, and which sources to reject.",
+      "Where to look for water in British hills, woodland, coast, and towns, and which sources to reject.",
     severity: "high",
     tags: ["water", "desert", "urban", "spring", "rain"],
     minutes: 10,
@@ -233,14 +233,14 @@ export const waterGuides: Article[] = [
           headers: ["Bleach", "Clear water per litre", "Cloudy water per litre"],
           rows: [
             ["5–6%", "2 drops (about 0.1 mL)", "4 drops (about 0.2 mL)"],
-            ["8.25%", "2 drops for 1 L; 6 drops per gallon clear", "double the clear dose"],
+            ["8.25%", "2 drops for 1 litre", "4 drops for 1 litre"],
           ],
         },
         callouts: [
           {
             kind: "note",
             title: "NOTE",
-            text: "For 1 US gallon (3.8 L) of clear water: about 8 drops of 6% bleach or 6 drops of 8.25% bleach. Double if the water remains cloudy.",
+            text: "For 4 litres of clear water: about 8 drops of 6% bleach or 6 drops of 8.25% bleach. Double if the water remains cloudy.",
           },
         ],
       },

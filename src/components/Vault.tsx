@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { allArticles, corpusStats, library } from "../data";
 import { loadJson, saveJson } from "../lib/storage";
+import { ImporterPanel } from "./Importer";
 
 export interface VaultData {
   notes: string;
@@ -118,6 +119,7 @@ export function VaultPage() {
           {message && <p>{message}</p>}
         </section>
       </div>
+      <ImporterPanel />
     </div>
   );
 }

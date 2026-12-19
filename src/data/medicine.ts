@@ -439,14 +439,20 @@ export const medicineGuides: Article[] = [
     id: "hypothermia-frostbite",
     kind: "guide",
     domain: "medicine",
-    title: "Hypothermia & Frostbite",
+    title: "Cold-Wet Hypothermia & Frostbite",
     summary:
-      "Stage cold injury, rewarm safely, and protect frozen tissue without causing further damage.",
+      "British exposure often starts at 5–10°C in wind and rain. Stage cold injury, rewarm safely, and protect frozen tissue.",
     severity: "critical",
     tags: ["hypothermia", "frostbite", "cold", "rewarming"],
     minutes: 9,
     related: ["act-cold-heat", "clothing-layering", "snow-shelters"],
     sections: [
+      {
+        heading: "UK cold-wet exposure",
+        body: [
+          "In Britain, hypothermia often begins well above freezing. Wet clothing, wind, exhaustion, and immersion in cold water or bog strip heat at 5–10°C. Treat shivering, clumsiness, or confusion as an emergency, even on a mild-looking day.",
+        ],
+      },
       {
         heading: "Hypothermia stages",
         table: {
@@ -473,7 +479,7 @@ export const medicineGuides: Article[] = [
           "Frostnip is numb, pale skin that recovers quickly with skin-to-skin warming. Frostbite is hard, waxy, white or mottled tissue that does not recover quickly.",
           "Get out of the cold. Do not rub with snow. Do not thaw if there is any chance of refreezing.",
           "If evacuation is close, protect the part, pad it, and keep it from refreezing.",
-          "If definitive care is far away and refreezing can be prevented, rewarm in clean water at about 37–39°C (98–102°F) for 15–30 minutes until tissue is flushed and pliable. This is extremely painful.",
+          "If definitive care is far away and refreezing can be prevented, rewarm in clean water at about 37–39°C for 15–30 minutes until tissue is flushed and pliable. This is extremely painful.",
           "After thawing, air-dry, pad between digits, do not walk on thawed feet if you can avoid it, and evacuate.",
         ],
         callouts: [
@@ -568,13 +574,12 @@ export const medicineGuides: Article[] = [
         ],
       },
       {
-        heading: "Snakebite",
+        heading: "Adder bite",
         steps: [
-          "Move away from the snake. Keep the casualty still and calm. Remove rings and tight items.",
+          "The adder is the UK's only venomous snake. Move away. Keep the casualty still and calm. Remove rings and tight items.",
           "Immobilise the bitten limb at about heart level. Mark the edge of swelling with time.",
-          "Do not cut, suck, ice, or apply a tight arterial tourniquet for most snakebites.",
-          "For some neurotoxic elapid bites, a trained pressure-immobilisation bandage is used in regions where that protocol applies. If you are not trained in the local protocol, immobilise and evacuate.",
-          "Photograph the snake only if it can be done without another bite. Evacuate to antivenom care.",
+          "Do not cut, suck, ice, or apply a tourniquet.",
+          "Call 999. Photograph the snake only if it can be done without another bite.",
         ],
       },
       {

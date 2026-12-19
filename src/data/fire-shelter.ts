@@ -48,7 +48,7 @@ export const fireShelterGuides: Article[] = [
     domain: "fire",
     title: "Fire in Wet Conditions",
     summary:
-      "Find dry inner wood, make feather sticks, and keep a fire going when everything on the ground is soaked.",
+      "British firecraft for soaked woodland: dry inner wood, birch bark, feather sticks, and a fire that survives rain.",
     severity: "high",
     tags: ["wet fire", "feather stick", "fatwood", "rain"],
     minutes: 7,
@@ -57,11 +57,12 @@ export const fireShelterGuides: Article[] = [
       {
         heading: "Find dry fuel",
         bullets: [
-          "Dead standing wood is drier than dead wood on the ground.",
-          "Split logs; the core is often dry.",
-          "Look under leaning trunks, in dense spruce skirts, and inside standing dead stumps.",
+          "Dead standing wood is drier than dead wood on the wet British ground.",
+          "Split logs; the core is often dry even when the outside is soaked.",
+          "Look under leaning trunks, in dense conifer skirts, and inside standing dead stumps.",
           "Resinous fatwood from pine stumps lights even when damp.",
-          "Birch bark contains oils and can burn wet.",
+          "Silver birch bark contains oils and can burn wet. Gather loose bark only; do not strip living trees.",
+          "Keep tinder in a dry bag. In UK rain, the fire fails at the tinder stage, not for lack of logs.",
         ],
       },
       {
@@ -388,7 +389,7 @@ export const fireShelterGuides: Article[] = [
     domain: "shelter",
     title: "Tarp Pitches & Desert Shade",
     summary:
-      "A-frame, lean-to, plough point, and desert shade pitches that shed rain and wind.",
+      "A-frame, lean-to, plough point, and shade pitches that shed British rain and wind.",
     severity: "routine",
     tags: ["tarp", "plough point", "desert shade", "ridgeline"],
     minutes: 7,
@@ -406,7 +407,7 @@ export const fireShelterGuides: Article[] = [
       {
         heading: "Desert shade",
         body: [
-          "In hot desert, shade is the shelter. Pitch a tarp or cloth with an air gap above you so heat does not radiate directly onto your body. A double roof is better than a single dark sheet. Stay off hot ground with insulation. Do not seal yourself into a sunlit vehicle.",
+          "In a UK heatwave, shade is the shelter. Pitch a tarp or cloth with an air gap above you so heat does not radiate directly onto your body. A double roof is better than a single dark sheet. Stay off hot ground with insulation. Do not seal yourself into a sunlit vehicle.",
         ],
         callouts: [
           {
@@ -497,7 +498,7 @@ export const fireShelterGuides: Article[] = [
     domain: "shelter",
     title: "Clothing Layering in Cold and Heat",
     summary:
-      "Practical dress rules for cold, wet, wind, and desert sun.",
+      "Practical dress rules for British cold, wet, wind, and summer sun.",
     severity: "routine",
     tags: ["clothing", "layers", "cotton", "desert dress"],
     minutes: 5,

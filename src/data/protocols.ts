@@ -287,9 +287,9 @@ export const protocols: Article[] = [
         table: {
           headers: ["Water volume", "6% bleach, clear", "6% bleach, cloudy", "8.25% bleach, clear", "8.25% bleach, cloudy"],
           rows: [
-            ["1 litre / 1 quart", "2 drops", "4 drops", "2 drops", "4 drops"],
-            ["4 litres / 1 gallon", "8 drops (⅛ tsp)", "16 drops (¼ tsp)", "6 drops", "12 drops"],
-            ["20 litres / 5 gallons", "½ tsp", "1 tsp", "⅓ tsp", "⅔ tsp"],
+            ["1 litre", "2 drops", "4 drops", "2 drops", "4 drops"],
+            ["4 litres", "8 drops (⅛ tsp)", "16 drops (¼ tsp)", "6 drops", "12 drops"],
+            ["20 litres", "½ tsp", "1 tsp", "⅓ tsp", "⅔ tsp"],
           ],
         },
         callouts: [
@@ -306,9 +306,9 @@ export const protocols: Article[] = [
     id: "act-storm-quake",
     kind: "protocol",
     domain: "emergency",
-    title: "Immediate Storm & Earthquake Action",
+    title: "Immediate UK Storm, Flood & Rare Quake Action",
     summary:
-      "Protect life in the first minutes of an earthquake, tsunami warning, tornado, flood, or violent storm.",
+      "Protect life in the first minutes of a British storm, flood, coastal surge, or rare earthquake.",
     severity: "critical",
     tags: ["earthquake", "tsunami", "tornado", "flood", "storm"],
     minutes: 4,

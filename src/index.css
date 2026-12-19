@@ -162,6 +162,7 @@ code, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
   cursor: pointer;
 }
 .solid-btn { background: var(--accent); color: #16120a; border-color: var(--accent); font-weight: 600; }
+[data-theme="daylight"] .solid-btn { color: #fffaf1; }
 [data-theme="night"] .solid-btn { color: #000; }
 .ghost-btn, .solid-btn, .mode-btn, .card { text-decoration: none; }
 .ghost-btn:hover, .icon-btn:hover, .mode-btn:hover { border-color: var(--accent); }
@@ -464,10 +465,152 @@ textarea { width: 100%; min-height: 7rem; }
   margin-top: 1.2rem;
 }
 
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.plant-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+}
+.plant-card:hover { border-color: var(--accent); }
+.plant-card-photo, .plant-hero-photo, .lookalike-photo, .lightbox-photo {
+  width: 100%;
+  object-fit: cover;
+  background: var(--bg);
+  display: block;
+}
+.plant-card-photo { height: 11.5rem; }
+.plant-card-body { padding: 0.8rem 0.9rem 1rem; }
+.plant-card h3 { margin-bottom: 0.2rem; }
+.plant-filters { margin: 1rem 0; }
+.plant-filters input[type="search"] { width: 100%; margin-bottom: 0.7rem; }
+.plant-filters .mono { white-space: normal; }
+.check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+}
+.season-bar {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.2rem;
+  margin: 0.5rem 0 0.7rem;
+}
+.season-cell {
+  text-align: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  padding: 0.35rem 0;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.season-cell.on {
+  background: color-mix(in srgb, var(--tip) 28%, var(--bg-2));
+  color: var(--ink);
+  border-color: var(--tip);
+}
+[data-theme="night"] .season-cell { color: #ffc2bb; font-size: 0.7rem; }
+[data-theme="night"] .season-cell.on { color: #fff4f2; background: #6a1410; }
+.season-cell.now { outline: 2px solid var(--accent); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.plant-hero {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--muted);
+  cursor: zoom-in;
+  margin-bottom: 0.8rem;
+}
+.plant-hero-photo { height: min(52vh, 28rem); }
+.plant-hero span { display: block; padding: 0.4rem 0.7rem; font-size: 0.8rem; }
+.lookalike-grid { display: grid; gap: 0.7rem; }
+.lookalike-card {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: inherit;
+  text-decoration: none;
+  padding: 0.6rem;
+}
+.lookalike-photo { height: 7.5rem; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: color-mix(in srgb, #000 82%, transparent);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  gap: 0.7rem;
+}
+.compare-panel { margin: 1rem 0; }
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+.compare-photo {
+  width: 100%;
+  height: 12rem;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.lightbox-photo {
+  max-width: min(96vw, 980px);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.dropzone {
+  display: grid;
+  place-items: center;
+  min-height: 6.5rem;
+  border: 1px dashed var(--accent);
+  background: var(--bg);
+  cursor: pointer;
+  margin: 0.8rem 0;
+  padding: 1rem;
+  text-align: center;
+}
+.importer { margin: 1rem 0 1.4rem; }
+.uk-help {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0.8rem 0 1.2rem;
+}
+.uk-help a, .uk-help div {
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  padding: 0.7rem;
+  color: inherit;
+  text-decoration: none;
+}
+.uk-help strong { display: block; }
+
 @media (max-width: 960px) {
   .layout { grid-template-columns: 1fr; }
   .sidenav { display: none; }
-  .hero, .grid-3, .card-grid, .grid-2, .knot-stage { grid-template-columns: 1fr; }
+  .hero, .grid-3, .card-grid, .grid-2, .knot-stage, .plant-grid, .uk-help { grid-template-columns: 1fr; }
+  .lookalike-card { grid-template-columns: 1fr; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .season-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .topbar { padding-block: 0.4rem; }
+  .plant-hero-photo { height: 14rem; }
   .topbar { grid-template-columns: 1fr auto; }
   .search-launch { grid-column: 1 / -1; max-width: none; }
   .bottom-nav { display: grid; }

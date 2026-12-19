@@ -53,19 +53,57 @@ export interface Article {
   related: string[];
 }
 
+export type PlantStatus = "edible" | "prepare" | "medicinal" | "toxic" | "deadly";
+
+export type PlantCategory = "greens" | "berries" | "coastal" | "deadly";
+
+export type PlantHabitat =
+  | "hedgerow"
+  | "woodland"
+  | "moorland"
+  | "coast"
+  | "wasteland"
+  | "urban"
+  | "riverbank";
+
+export type PlantBenefitTag =
+  | "vitamin-c"
+  | "minerals"
+  | "first-aid"
+  | "high-calorie"
+  | "tea"
+  | "hydration"
+  | "cordage"
+  | "tinder";
+
 export interface PlantEntry {
   id: string;
   commonName: string;
   scientificName: string;
-  regions: string[];
-  edibility: "edible" | "caution" | "toxic" | "deadly";
-  habitat: string;
+  wikiTitle: string;
+  status: PlantStatus;
+  category: PlantCategory;
+  habitats: PlantHabitat[];
+  months: number[];
+  seasonNote: string;
+  benefits: string[];
+  benefitTags: PlantBenefitTag[];
   identification: string[];
-  edibleParts: string;
+  partsUsed: string;
   preparation: string;
-  lookalikes: string[];
+  lookalikeIds: string[];
+  lookalikeNotes: string[];
   warning: string;
-  season: string;
+}
+
+export interface PlantImageMeta {
+  id: string;
+  file: string;
+  sourceTitle: string;
+  sourceUrl: string;
+  artist: string;
+  license: string;
+  licenseUrl: string;
 }
 
 export interface LibraryChapter {

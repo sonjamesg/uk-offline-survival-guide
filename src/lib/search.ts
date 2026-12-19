@@ -118,6 +118,7 @@ export function searchCorpus(
     if (doc.kind === "protocol") score += 36;
     if (doc.kind === "guide" || doc.kind === "playbook") score += 22;
     if (doc.kind === "plant" || doc.kind === "tool") score += 16;
+    if (doc.domain === "import") score += 18;
     if (doc.domain === "library") score -= 10;
 
     if (score > 4) {

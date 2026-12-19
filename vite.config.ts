@@ -9,16 +9,16 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.svg", "icons/icon-192.png", "icons/icon-512.png"],
       manifest: {
-        name: "Survival-DB",
-        short_name: "Survival-DB",
+        name: "Survival-DB · UK",
+        short_name: "Survival-DB UK",
         description:
-          "Offline-first survival encyclopedia, scenario playbook, and field toolkit.",
+          "Offline UK survival encyclopedia, scenario playbook, plant library, and field toolkit.",
         theme_color: "#10140f",
         background_color: "#10140f",
         display: "standalone",
         start_url: "/",
         scope: "/",
-        lang: "en",
+        lang: "en-GB",
         icons: [
           {
             src: "/icons/icon-192.png",
@@ -35,7 +35,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,ico,woff,woff2,json,webmanifest}"],
+        globPatterns: ["**/*.{js,mjs,css,html,svg,png,jpg,jpeg,webp,ico,woff,woff2,json,webmanifest}"],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         navigateFallback: "/index.html",
       },

@@ -3,12 +3,16 @@ import { protocols } from "./protocols";
 import { medicineGuides } from "./medicine";
 import { waterGuides } from "./water";
 import { fireShelterGuides } from "./fire-shelter";
-import { foodNavGuides, plants } from "./food-nav";
+import { foodNavGuides } from "./food-nav";
+import { plants } from "./plants";
+import plantImages from "./plant-images.json";
 import { playbooks } from "./playbooks";
 import { selfSufficiencyGuides } from "./selfsufficiency";
 import { checklists } from "./checklists";
+import { ukGuides } from "./uk";
 
 export { plants, checklists, protocols, playbooks };
+export { plantImages };
 
 export const guides: Article[] = [
   ...medicineGuides,
@@ -16,17 +20,18 @@ export const guides: Article[] = [
   ...fireShelterGuides,
   ...foodNavGuides,
   ...selfSufficiencyGuides,
+  ...ukGuides,
 ];
 
 export const allArticles: Article[] = [...protocols, ...guides, ...playbooks];
 
 export const domains = [
-  { id: "medicine", title: "Emergency Medicine", blurb: "Trauma, illness, and field care." },
-  { id: "water", title: "Water", blurb: "Find, filter, disinfect, and store." },
-  { id: "fire", title: "Fire", blurb: "Ignition, wet weather, and safety." },
-  { id: "shelter", title: "Shelter", blurb: "Site, build, and stay warm or cool." },
-  { id: "food", title: "Food & Foraging", blurb: "Edibility, traps, and preservation." },
-  { id: "navigation", title: "Navigation & Signaling", blurb: "Find direction and be found." },
+  { id: "medicine", title: "Emergency Medicine", blurb: "Trauma, cold-wet exposure, ticks, adder, and field care." },
+  { id: "water", title: "Water", blurb: "Find, treat, and store water, including UK loft tanks." },
+  { id: "fire", title: "Fire", blurb: "Wet British wood, ignition, and carbon monoxide safety." },
+  { id: "shelter", title: "Shelter", blurb: "Stay warm and dry in UK wind, rain, and snow." },
+  { id: "food", title: "Food & Foraging", blurb: "UK wild plants, coast, and deadly lookalikes." },
+  { id: "navigation", title: "Navigation & Signalling", blurb: "OS grids, rescue, radio, and being found in Britain." },
   { id: "selfsufficiency", title: "Self-Sufficiency", blurb: "Garden, power, cordage, community." },
   { id: "playbooks", title: "Scenario Playbooks", blurb: "What to do in a named crisis." },
 ] as const;
@@ -35,10 +40,13 @@ const libraryModules = import.meta.glob<{ default: LibraryVolume }>("./library/*
   eager: true,
 });
 
+const DEMOTED_LIBRARY = /^(ready-|nws-|wikibooks-outdoor-survival-water-in-the-desert)/;
+
 export const library: LibraryVolume[] = Object.entries(libraryModules)
   .filter(([path]) => !path.endsWith("catalog.json") && !path.endsWith("ingest-report.json"))
   .map(([, mod]) => mod.default)
   .filter((doc) => doc && Array.isArray(doc.chapters))
+  .filter((doc) => !DEMOTED_LIBRARY.test(doc.id))
   .sort((a, b) => a.title.localeCompare(b.title));
 
 export function articleText(article: Article): string {
@@ -88,19 +96,21 @@ export function buildSearchDocs(): SearchDoc[] {
       title: plant.commonName,
       kind: "plant",
       domain: "food",
-      severity: plant.edibility === "deadly" || plant.edibility === "toxic" ? "critical" : "routine",
+      severity: plant.status === "deadly" || plant.status === "toxic" ? "critical" : "routine",
       href: `#/plants/${plant.id}`,
-      summary: `${plant.scientificName}. ${plant.habitat}`,
+      summary: `${plant.scientificName}. ${plant.habitats.join(", ")}`,
       text: [
         plant.scientificName,
-        plant.habitat,
-        plant.edibleParts,
+        plant.seasonNote,
+        plant.partsUsed,
         plant.preparation,
         plant.warning,
         ...plant.identification,
-        ...plant.lookalikes,
+        ...plant.benefits,
+        ...plant.lookalikeNotes,
+        ...plant.habitats,
       ].join(" "),
-      tags: [plant.edibility, ...plant.regions, "plant", "foraging"],
+      tags: [plant.status, plant.category, ...plant.benefitTags, ...plant.habitats, "plant", "foraging", "uk"],
     });
   }
 

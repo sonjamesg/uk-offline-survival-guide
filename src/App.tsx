@@ -7,7 +7,6 @@ import {
   findArticle,
   guides,
   library,
-  plants,
   playbooks,
   protocols,
 } from "./data";
@@ -17,14 +16,19 @@ import { loadTheme, saveTheme, type ThemeMode } from "./lib/storage";
 import { ChecklistTool, MorseTool, WaterTool, WizardTool } from "./components/Tools";
 import { KnotGuide } from "./components/Knots";
 import { toggleBookmark, VaultPage } from "./components/Vault";
+import { PlantDetail, PlantLibrary } from "./components/Plants";
+import { ImporterPanel } from "./components/Importer";
+import { listImportedDocs, type ImportedDoc } from "./lib/imports";
+import type { SearchDoc } from "./data/types";
 
 const ACT_NOW = [
   ["#/protocol/act-severe-bleeding", "Bleeding"],
   ["#/protocol/act-cpr-choking", "CPR & Choking"],
   ["#/protocol/act-cold-heat", "Cold / Heat"],
-  ["#/protocol/act-fallout", "Fallout 7-10"],
+  ["#/protocol/act-fallout", "Fallout"],
   ["#/protocol/act-water", "Water"],
-  ["#/protocol/act-storm-quake", "Storm / Quake"],
+  ["#/protocol/act-storm-quake", "Storm / Flood"],
+  ["#/guide/uk-emergency-help", "999 / Rescue"],
 ] as const;
 
 function useHashRoute() {
@@ -197,13 +201,13 @@ function SearchModal({
 }: {
   open: boolean;
   onClose: () => void;
-  docs: ReturnType<typeof buildSearchDocs>;
+  docs: SearchDoc[];
 }) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("");
   const [severity, setSeverity] = useState<Severity | "">("");
   const hits = useMemo(
-    () => searchCorpus(docs, query, { kind, severity }, 30),
+    () => searchCorpus(docs, query, { kind, severity }, 40),
     [docs, query, kind, severity],
   );
 
@@ -226,7 +230,7 @@ function SearchModal({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search guides, protocols, plants, manuals…"
+            placeholder="Search UK guides, plants, manuals, your PDFs…"
             style={{ width: "100%" }}
           />
           <div className="filters">
@@ -278,7 +282,28 @@ export default function App() {
   const { path, parts } = useHashRoute();
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [searchOpen, setSearchOpen] = useState(false);
-  const docs = useMemo(() => buildSearchDocs(), []);
+  const [imports, setImports] = useState<ImportedDoc[]>([]);
+  const docs = useMemo(() => {
+    const base = buildSearchDocs();
+    for (const item of imports) {
+      base.push({
+        id: item.id,
+        title: item.name,
+        kind: "manual",
+        domain: "import",
+        severity: "routine",
+        href: `#/library/import/${item.id}`,
+        summary: "Imported personal manual stored on this device.",
+        text: item.text.slice(0, 12000),
+        tags: ["import", item.kind, "manual"],
+      });
+    }
+    return base;
+  }, [imports]);
+
+  useEffect(() => {
+    listImportedDocs().then(setImports).catch(() => setImports([]));
+  }, [path]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -317,10 +342,10 @@ export default function App() {
       <>
         <section className="hero">
           <div className="panel">
-            <p className="kicker">Offline field manual</p>
-            <h1>Survival-DB</h1>
+            <p className="kicker">Offline UK field manual</p>
+            <h1>Survival-DB · UK</h1>
             <p className="lede">
-              A self-contained survival encyclopedia, scenario playbook, and field toolkit. Once loaded, it works with the internet gone.
+              A self-contained guide to surviving in Britain: cold-wet exposure, floods, hills, coast, home outages, and a photographed wild-plant library. Once loaded, it works with the internet gone.
             </p>
             <div className="toolbar">
               <a className="solid-btn" href="#/tools/wizard">What is your situation?</a>
@@ -329,6 +354,12 @@ export default function App() {
           </div>
           <OfflineBadge />
         </section>
+        <div className="uk-help">
+          <a href="#/guide/uk-emergency-help"><strong>999 / 112</strong>Life-threatening emergency</a>
+          <a href="#/guide/uk-emergency-help"><strong>NHS 111</strong>Urgent medical advice</a>
+          <a href="#/guide/emergency-radio"><strong>BBC Radio 4</strong>198 kHz LW and FM</a>
+          <a href="#/playbook/flood"><strong>Floodline</strong>0345 988 1188</a>
+        </div>
         <div className="card-grid">
           {domains.map((domain) => (
             <a key={domain.id} className="card" href={domain.id === "playbooks" ? "#/playbooks" : `#/encyclopedia/${domain.id}`}>
@@ -341,8 +372,8 @@ export default function App() {
             <p>Public-domain manuals and open-license field references.</p>
           </a>
           <a className="card" href="#/plants">
-            <h3>Plants</h3>
-            <p>Edibles, lookalikes, and deadly species.</p>
+            <h3>UK Plant Library</h3>
+            <p>Photographs, benefits, seasons, and deadly lookalikes.</p>
           </a>
           <a className="card" href="#/checklists">
             <h3>Checklists</h3>
@@ -411,6 +442,15 @@ export default function App() {
   } else if ((parts[0] === "guide" || parts[0] === "playbook" || parts[0] === "protocol") && parts[1]) {
     const article = findArticle(parts[1]);
     page = article ? <ArticleView article={article} /> : <p>Article not found.</p>;
+  } else if (parts[0] === "library" && parts[1] === "import" && parts[2]) {
+    const imported = imports.find((item) => item.id === parts[2]);
+    page = imported ? (
+      <article className="article">
+        <div className="meta"><span>{imported.kind}</span><span>stored on this device</span></div>
+        <h1>{imported.name}</h1>
+        <div className="library-text">{imported.text}</div>
+      </article>
+    ) : <p>Imported manual not found.</p>;
   } else if (parts[0] === "library" && parts[1] && parts[2]) {
     const volume = library.find((item) => item.id === parts[1]);
     const chapter = volume?.chapters.find((item) => item.id === parts[2]);
@@ -444,7 +484,8 @@ export default function App() {
     page = (
       <div>
         <h1>Reference Library</h1>
-        <p className="lede">Public-domain and open-license manuals bundled for offline reading. Historical texts are labelled; use modern encyclopedia articles for current medical and water practice.</p>
+        <p className="lede">Public-domain and open-license manuals bundled for offline reading. US agency leaflets are kept out of the main UK library. Historical texts are labelled; use the UK guides for current British practice.</p>
+        <ImporterPanel onChange={setImports} />
         <div className="card-grid">
           {library.map((volume) => (
             <a key={volume.id} className="card" href={`#/library/${volume.id}`}>
@@ -456,41 +497,12 @@ export default function App() {
         </div>
       </div>
     );
+  } else if ((parts[0] === "plants" || parts[0] === "plant") && parts[1] && parts[2] === "vs" && parts[3]) {
+    page = <PlantDetail id={parts[1]} compareId={parts[3]} />;
   } else if ((parts[0] === "plants" || parts[0] === "plant") && parts[1]) {
-    const plant = plants.find((item) => item.id === parts[1]);
-    page = plant ? (
-      <article className="article">
-        <div className="meta"><span className={`badge ${plant.edibility === "deadly" ? "critical" : "routine"}`}>{plant.edibility}</span></div>
-        <h1>{plant.commonName}</h1>
-        <p className="lede"><em>{plant.scientificName}</em> · {plant.regions.join(", ")}</p>
-        <p>{plant.habitat}</p>
-        <h2>Identification</h2>
-        <ul className="bullets">{plant.identification.map((item) => <li key={item}>{item}</li>)}</ul>
-        <h2>Edible parts</h2>
-        <p>{plant.edibleParts}</p>
-        <h2>Preparation</h2>
-        <p>{plant.preparation}</p>
-        <h2>Lookalikes</h2>
-        <ul className="bullets">{plant.lookalikes.map((item) => <li key={item}>{item}</li>)}</ul>
-        <Callout kind={plant.edibility === "deadly" ? "critical" : "warning"} title={plant.edibility === "deadly" ? "CRITICAL WARNING" : "WARNING"} text={plant.warning} />
-      </article>
-    ) : <p>Plant not found.</p>;
+    page = <PlantDetail id={parts[1]} />;
   } else if (parts[0] === "plants") {
-    page = (
-      <div>
-        <h1>Plants</h1>
-        <p className="lede">Temperate Europe, UK, and North America. Identify both the plant and its dangerous lookalike before eating anything.</p>
-        <div className="card-grid">
-          {plants.map((plant) => (
-            <a key={plant.id} className="card" href={`#/plants/${plant.id}`}>
-              <div className="meta"><span className={`badge ${plant.edibility === "deadly" ? "critical" : "routine"}`}>{plant.edibility}</span></div>
-              <h3>{plant.commonName}</h3>
-              <p>{plant.scientificName}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-    );
+    page = <PlantLibrary />;
   } else if (parts[0] === "tools" && parts[1] === "water") page = <WaterTool />;
   else if (parts[0] === "tools" && parts[1] === "morse") page = <MorseTool />;
   else if (parts[0] === "tools" && parts[1] === "knots") page = <KnotGuide />;
@@ -519,8 +531,8 @@ export default function App() {
         <a className="brand" href="#/">
           <div className="brand-mark">SD</div>
           <div>
-            <strong>SURVIVAL-DB</strong>
-            <span>OFFLINE FIELD MANUAL</span>
+            <strong>SURVIVAL-DB · UK</strong>
+            <span>OFFLINE UK FIELD MANUAL</span>
           </div>
         </a>
         <button className="search-launch" onClick={() => setSearchOpen(true)}>
@@ -554,12 +566,12 @@ export default function App() {
         <main className="main">{page}</main>
       </div>
       <footer className="footer">
-        Survival-DB · bundled public-domain and open-license references · no runtime network required after first load.
+        Survival-DB · UK · bundled public-domain and open-license references · plant photographs stored locally · no runtime network required after first load.
         {" "}Corpus: {allArticles.length} articles, {library.length} library volumes.
       </footer>
       <nav className="bottom-nav">
         <a href="#/" className={parts.length === 0 ? "active" : ""}>Home</a>
-        <a href="#/encyclopedia">Guides</a>
+        <a href="#/plants">Plants</a>
         <a href="#/act">Act</a>
         <a href="#/library">Library</a>
         <a href="#/tools">Tools</a>
