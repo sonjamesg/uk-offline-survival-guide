@@ -174,6 +174,7 @@ export const ukGuides: Article[] = [
           "Fill baths, bottles, and pans while the taps still run. A typical bath holds well over 100 litres of washing water.",
           "Do not drink from radiators. Inhibitor chemicals make that water unsuitable.",
         ],
+        diagram: "house-water",
       },
       {
         heading: "Getting water from a loft tank",

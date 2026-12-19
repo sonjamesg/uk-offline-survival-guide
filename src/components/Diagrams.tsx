@@ -1,0 +1,458 @@
+import type { ReactNode } from "react";
+
+const titles: Record<string, string> = {
+  "rocket-stove": "Brick and tin-can rocket stove cross-section",
+  haybox: "Haybox thermal fireless cooker",
+  "solar-oven": "DIY cardboard solar box oven",
+  "feather-rig": "Mackerel feather spinning rig",
+  "sliding-float": "Sliding float rig for Cornish rock marks",
+  "running-ledger": "Running ledger rig for beaches and estuaries",
+  "bottle-handline": "Improvised bottle and spool handline",
+  "water-filter": "Multi-stage sand, charcoal, and cloth water filter",
+  "debris-hut": "Debris hut shelter build",
+  "tarp-aframe": "Tarp A-frame pitch",
+  "ridge-line": "Ridgeline for a tarp shelter",
+  tourniquet: "Tourniquet placement on a limb",
+  splint: "Improvised limb splint",
+  "recovery-position": "Recovery position",
+  "house-water": "UK loft cold-water tank and mains stopcock",
+  "solar-12v": "Basic 12V solar and battery wiring",
+  "mylar-seal": "Mylar bag sealed with a household iron",
+  "canning-jars": "Water-bath and pressure canning jars",
+  "pot-still": "Pot-in-pot inverted-lid seawater still",
+  "coil-still": "Kettle and coil condenser still",
+  "solar-seawater-still": "Coastal solar seawater still",
+  "sea-salt-pan": "Solar pan for harvesting sea salt",
+};
+
+function Frame({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <figure className="field-diagram-wrap">
+      <svg className="field-diagram" viewBox="0 0 640 360" role="img" aria-label={titles[id] ?? id}>
+        <rect x="0" y="0" width="640" height="360" className="diagram-bg" />
+        {children}
+      </svg>
+      <figcaption>{titles[id] ?? id}</figcaption>
+    </figure>
+  );
+}
+
+function Label({ x, y, children, anchor = "start" }: { x: number; y: number; children: string; anchor?: "start" | "middle" | "end" }) {
+  return (
+    <text x={x} y={y} textAnchor={anchor} className="diagram-label">
+      {children}
+    </text>
+  );
+}
+
+export function FieldDiagram({ id }: { id: string }) {
+  if (id === "rocket-stove") {
+    return (
+      <Frame id={id}>
+        <rect x="70" y="70" width="150" height="230" className="diagram-fill" />
+        <rect x="70" y="250" width="150" height="50" className="diagram-accent-fill" />
+        <rect x="220" y="150" width="150" height="150" className="diagram-fill" />
+        <rect x="250" y="40" width="90" height="220" className="diagram-stroke" />
+        <path d="M295 250 V70" className="diagram-accent" />
+        <path d="M120 275 H200" className="diagram-danger" />
+        <path d="M295 70 L280 40 L310 40 Z" className="diagram-tip-fill" />
+        <ellipse cx="295" cy="36" rx="48" ry="12" className="diagram-stroke" />
+        <Label x={78} y={62}>Feed tube</Label>
+        <Label x={250} y={28}>Chimney / pot</Label>
+        <Label x={78} y={292}>Air in</Label>
+        <Label x={390} y={120}>Insulated riser</Label>
+        <Label x={390} y={150}>Hot gases rise</Label>
+        <Label x={390} y={200}>Cook on a handful</Label>
+        <Label x={390} y={222}>of twigs or gorse</Label>
+        <Label x={70} y={340}>Keep the chimney taller than the feed opening. Cook outdoors.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "haybox") {
+    return (
+      <Frame id={id}>
+        <rect x="80" y="70" width="300" height="230" rx="8" className="diagram-stroke" />
+        <rect x="110" y="100" width="240" height="170" className="diagram-fill" />
+        <rect x="160" y="130" width="140" height="110" rx="8" className="diagram-accent-fill" />
+        <path d="M175 120 H285" className="diagram-stroke" />
+        <Label x={175} y={190} anchor="middle">Hot pot</Label>
+        <Label x={400} y={110}>1. Boil 5 minutes</Label>
+        <Label x={400} y={140}>2. Lid on tight</Label>
+        <Label x={400} y={170}>3. Wrap in duvet,</Label>
+        <Label x={400} y={192}>wool, or hay</Label>
+        <Label x={400} y={222}>4. Leave for hours</Label>
+        <Label x={400} y={252}>No more fuel</Label>
+        <Label x={80} y={340}>Rice, lentils, potatoes, and stews finish in the retained heat.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "solar-oven") {
+    return (
+      <Frame id={id}>
+        <path d="M90 250 L180 90 L460 90 L540 250 Z" className="diagram-stroke" />
+        <path d="M180 90 L250 40 L530 40 L460 90" className="diagram-accent" />
+        <rect x="230" y="150" width="180" height="80" className="diagram-fill" />
+        <circle cx="560" cy="70" r="22" className="diagram-accent-fill" />
+        <path d="M520 90 L470 140" className="diagram-accent" />
+        <Label x={250} y={195}>Black pot</Label>
+        <Label x={250} y={70}>Foil reflector</Label>
+        <Label x={250} y={250}>Glass or clear film</Label>
+        <Label x={90} y={300}>Cardboard box, foil lining, south-facing on a clear Cornish day.</Label>
+        <Label x={90} y={328}>Check meat and fish reach a safe temperature throughout.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "feather-rig") {
+    return (
+      <Frame id={id}>
+        <path d="M40 80 H280" className="diagram-stroke" />
+        <path d="M280 80 V150" className="diagram-stroke" />
+        <path d="M280 150 V250" className="diagram-accent" />
+        <path d="M280 175 H360" className="diagram-stroke" />
+        <path d="M280 205 H360" className="diagram-stroke" />
+        <path d="M280 235 H360" className="diagram-stroke" />
+        <path d="M360 175 l28 8 l-28 8" className="diagram-tip-fill" />
+        <path d="M360 205 l28 8 l-28 8" className="diagram-tip-fill" />
+        <path d="M360 235 l28 8 l-28 8" className="diagram-tip-fill" />
+        <circle cx="280" cy="270" r="14" className="diagram-fill" />
+        <Label x={40} y={68}>Main line from rod or handline</Label>
+        <Label x={300} y={145}>Swivel</Label>
+        <Label x={400} y={185}>Feathers or small metals</Label>
+        <Label x={310} y={278}>Weight 30–80 g</Label>
+        <Label x={40} y={330}>Cast beyond the shoal, let it sink, then retrieve with lifts and pauses.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "sliding-float") {
+    return (
+      <Frame id={id}>
+        <path d="M80 40 V300" className="diagram-stroke" />
+        <ellipse cx="80" cy="120" rx="16" ry="28" className="diagram-accent-fill" />
+        <circle cx="80" cy="168" r="6" className="diagram-fill" />
+        <circle cx="80" cy="250" r="8" className="diagram-fill" />
+        <path d="M80 258 V300" className="diagram-stroke" />
+        <path d="M80 300 l-10 16 h20 z" className="diagram-danger-fill" />
+        <path d="M200 300 H560" className="diagram-muted" />
+        <Label x={110} y={70}>Main line</Label>
+        <Label x={110} y={120}>Sliding float</Label>
+        <Label x={110} y={172}>Stop knot and bead</Label>
+        <Label x={110} y={252}>Shot or olivette</Label>
+        <Label x={110} y={312}>Hook and bait</Label>
+        <Label x={250} y={290}>Rock mark / tide</Label>
+        <Label x={250} y={340}>Set the stop so the bait hangs just off the kelp or sand.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "running-ledger") {
+    return (
+      <Frame id={id}>
+        <path d="M40 90 H420" className="diagram-stroke" />
+        <circle cx="430" cy="90" r="10" className="diagram-fill" />
+        <path d="M440 90 H520" className="diagram-stroke" />
+        <path d="M430 100 V170" className="diagram-accent" />
+        <path d="M410 170 H450 L430 210 Z" className="diagram-fill" />
+        <path d="M520 90 V150" className="diagram-stroke" />
+        <path d="M520 150 l-10 18 h20 z" className="diagram-danger-fill" />
+        <path d="M40 250 H600" className="diagram-muted" />
+        <Label x={40} y={78}>Main line</Label>
+        <Label x={400} y={70}>Running lead</Label>
+        <Label x={450} y={150}>Boom or clip</Label>
+        <Label x={540} y={150}>Hook length</Label>
+        <Label x={40} y={280}>Beach or estuary sand</Label>
+        <Label x={40} y={330}>A running lead lets a biting fish take line before it feels the weight.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "bottle-handline") {
+    return (
+      <Frame id={id}>
+        <rect x="70" y="90" width="120" height="200" rx="18" className="diagram-stroke" />
+        <rect x="100" y="60" width="60" height="36" className="diagram-fill" />
+        <path d="M190 160 H300" className="diagram-accent" />
+        <circle cx="340" cy="160" r="36" className="diagram-stroke" />
+        <path d="M376 160 H500" className="diagram-stroke" />
+        <path d="M500 160 V250" className="diagram-stroke" />
+        <circle cx="500" cy="268" r="12" className="diagram-fill" />
+        <path d="M500 280 V320" className="diagram-danger" />
+        <Label x={70} y={50}>Bottle as grip</Label>
+        <Label x={300} y={120}>Line wound on bottle</Label>
+        <Label x={430} y={145}>Dropper or weight</Label>
+        <Label x={520} y={300}>Hook</Label>
+        <Label x={70} y={340}>Wind neat turns. Wear gloves. Never wrap line around a hand.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "water-filter") {
+    return (
+      <Frame id={id}>
+        <path d="M220 40 H420 L390 310 H250 Z" className="diagram-stroke" />
+        <rect x="250" y="70" width="140" height="40" className="diagram-fill" />
+        <rect x="255" y="115" width="130" height="45" className="diagram-accent-fill" />
+        <rect x="260" y="165" width="120" height="40" className="diagram-fill" />
+        <rect x="265" y="210" width="110" height="40" className="diagram-tip-fill" />
+        <rect x="270" y="255" width="100" height="30" className="diagram-fill" />
+        <path d="M320 310 V340" className="diagram-accent" />
+        <Label x={440} y={92}>Cloth</Label>
+        <Label x={440} y={140}>Gravel</Label>
+        <Label x={440} y={188}>Sand</Label>
+        <Label x={440} y={232}>Charcoal</Label>
+        <Label x={440} y={272}>Fine sand + cloth</Label>
+        <Label x={40} y={120}>Dirty water in</Label>
+        <Label x={40} y={330}>Then boil or disinfect. A filter is not a purifier.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "debris-hut") {
+    return (
+      <Frame id={id}>
+        <path d="M80 280 L250 90 L520 280" className="diagram-stroke" />
+        <path d="M250 90 L250 280" className="diagram-accent" />
+        <path d="M140 280 L250 140 L430 280" className="diagram-muted" />
+        <path d="M100 250 Q250 40 500 250" className="diagram-tip" />
+        <Label x={260} y={120}>Ridgepole</Label>
+        <Label x={430} y={200}>Ribs</Label>
+        <Label x={80} y={70}>Debris 60–90 cm thick</Label>
+        <Label x={80} y={320}>Size it to your body. A large hut cannot be warmed.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "tarp-aframe") {
+    return (
+      <Frame id={id}>
+        <path d="M80 80 V280" className="diagram-stroke" />
+        <path d="M560 80 V280" className="diagram-stroke" />
+        <path d="M80 100 H560" className="diagram-accent" />
+        <path d="M80 100 L320 250 L560 100" className="diagram-stroke" />
+        <path d="M320 250 V290" className="diagram-muted" />
+        <Label x={250} y={88}>Ridgeline</Label>
+        <Label x={300} y={180}>Tarp</Label>
+        <Label x={80} y={320}>Stake the corners. Close the windward end. Pitch low in a gale.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "ridge-line") {
+    return (
+      <Frame id={id}>
+        <path d="M70 70 V300" className="diagram-stroke" />
+        <path d="M570 70 V300" className="diagram-stroke" />
+        <path d="M70 120 C200 150, 440 150, 570 120" className="diagram-accent" />
+        <path d="M180 140 L180 250" className="diagram-muted" />
+        <path d="M460 140 L460 250" className="diagram-muted" />
+        <Label x={220} y={110}>Taut ridgeline</Label>
+        <Label x={70} y={330}>Use a taut-line or trucker’s hitch. Keep the line high.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "tourniquet") {
+    return (
+      <Frame id={id}>
+        <path d="M80 180 H560" className="diagram-stroke" />
+        <ellipse cx="140" cy="180" rx="40" ry="28" className="diagram-fill" />
+        <rect x="300" y="150" width="70" height="60" className="diagram-danger-fill" />
+        <path d="M335 150 V110" className="diagram-danger" />
+        <path d="M310 110 H360" className="diagram-danger" />
+        <circle cx="470" cy="180" r="16" className="diagram-accent-fill" />
+        <Label x={80} y={130}>Torso</Label>
+        <Label x={280} y={130}>5–8 cm above the wound</Label>
+        <Label x={300} y={240}>Windlass locked</Label>
+        <Label x={450} y={230}>Wound</Label>
+        <Label x={80} y={300}>Tighten until bleeding stops. Record the time. Do not loosen in the field.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "splint") {
+    return (
+      <Frame id={id}>
+        <path d="M120 80 V300" className="diagram-stroke" />
+        <rect x="150" y="70" width="28" height="240" className="diagram-fill" />
+        <rect x="250" y="70" width="28" height="240" className="diagram-fill" />
+        <path d="M140 120 H290" className="diagram-accent" />
+        <path d="M140 190 H290" className="diagram-accent" />
+        <path d="M140 260 H290" className="diagram-accent" />
+        <Label x={320} y={100}>Pad bony points</Label>
+        <Label x={320} y={160}>Bind above and below</Label>
+        <Label x={320} y={210}>the fracture, not on it</Label>
+        <Label x={320} y={260}>Immobilise joint above</Label>
+        <Label x={320} y={282}>and joint below</Label>
+        <Label x={80} y={340}>Recheck fingers or toes after every wrap.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "recovery-position") {
+    return (
+      <Frame id={id}>
+        <circle cx="180" cy="150" r="28" className="diagram-stroke" />
+        <path d="M208 160 C280 150, 340 190, 420 180" className="diagram-stroke" />
+        <path d="M250 170 L210 230" className="diagram-accent" />
+        <path d="M300 175 L360 120" className="diagram-accent" />
+        <path d="M400 185 L470 250" className="diagram-stroke" />
+        <path d="M360 190 L330 270" className="diagram-stroke" />
+        <Label x={80} y={80}>Unconscious and breathing</Label>
+        <Label x={80} y={300}>Head tilted, airway open, top knee bent. Keep watching breathing.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "house-water") {
+    return (
+      <Frame id={id}>
+        <rect x="60" y="40" width="520" height="70" className="diagram-fill" />
+        <rect x="120" y="55" width="140" height="40" className="diagram-accent-fill" />
+        <path d="M190 95 V160" className="diagram-accent" />
+        <rect x="150" y="160" width="80" height="110" className="diagram-stroke" />
+        <path d="M80 300 H200" className="diagram-stroke" />
+        <circle cx="110" cy="300" r="12" className="diagram-danger-fill" />
+        <path d="M230 250 H360 V300" className="diagram-muted" />
+        <Label x={280} y={70}>Loft cold-water tank</Label>
+        <Label x={250} y={210}>Hot cylinder</Label>
+        <Label x={80} y={330}>Mains stopcock</Label>
+        <Label x={300} y={330}>Gravity cold tap, often a bathroom basin</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "solar-12v") {
+    return (
+      <Frame id={id}>
+        <rect x="40" y="70" width="120" height="80" className="diagram-accent-fill" />
+        <rect x="230" y="80" width="120" height="60" className="diagram-fill" />
+        <rect x="430" y="70" width="140" height="90" className="diagram-stroke" />
+        <path d="M160 110 H230" className="diagram-stroke" />
+        <path d="M350 110 H430" className="diagram-stroke" />
+        <path d="M500 160 V230 H200 V280" className="diagram-accent" />
+        <rect x="140" y="270" width="120" height="40" className="diagram-fill" />
+        <circle cx="390" cy="250" r="10" className="diagram-danger-fill" />
+        <Label x={55} y={115}>Panel</Label>
+        <Label x={245} y={115}>Controller</Label>
+        <Label x={455} y={120}>Battery</Label>
+        <Label x={400} y={245}>Fuse near +</Label>
+        <Label x={150} y={295}>12V loads</Label>
+        <Label x={40} y={340}>Fuse the battery positive. Ventilate lead-acid charging. Do not skip the controller.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "mylar-seal") {
+    return (
+      <Frame id={id}>
+        <rect x="70" y="70" width="220" height="200" className="diagram-fill" />
+        <rect x="90" y="50" width="180" height="28" className="diagram-accent-fill" />
+        <rect x="150" y="150" width="60" height="40" className="diagram-tip-fill" />
+        <rect x="340" y="90" width="90" height="36" rx="6" className="diagram-stroke" />
+        <path d="M360 126 V170" className="diagram-stroke" />
+        <rect x="60" y="270" width="250" height="18" className="diagram-fill" />
+        <Label x={118} y={230}>Dry food</Label>
+        <Label x={180} y={168} anchor="middle">O2 pack</Label>
+        <Label x={90} y={42}>Iron seal</Label>
+        <Label x={450} y={115}>Iron or straightener</Label>
+        <Label x={70} y={310}>Board under the seal</Label>
+        <Label x={340} y={220}>Then store the bag</Label>
+        <Label x={340} y={244}>in a lidded bucket</Label>
+        <Label x={70} y={345}>Dry staples only. No sugar, salt, wet food, or oily food.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "canning-jars") {
+    return (
+      <Frame id={id}>
+        <rect x="50" y="80" width="240" height="180" className="diagram-stroke" />
+        <rect x="80" y="140" width="50" height="80" className="diagram-fill" />
+        <rect x="150" y="140" width="50" height="80" className="diagram-fill" />
+        <rect x="220" y="140" width="50" height="80" className="diagram-fill" />
+        <path d="M50 150 H290" className="diagram-accent" />
+        <rect x="360" y="70" width="220" height="200" rx="16" className="diagram-stroke" />
+        <rect x="400" y="150" width="50" height="80" className="diagram-fill" />
+        <rect x="470" y="150" width="50" height="80" className="diagram-fill" />
+        <circle cx="470" cy="100" r="16" className="diagram-danger-fill" />
+        <Label x={70} y={70}>Water bath</Label>
+        <Label x={70} y={250}>High-acid food only</Label>
+        <Label x={380} y={60}>Pressure canner</Label>
+        <Label x={372} y={250}>Low-acid, about 116°C</Label>
+        <Label x={50} y={320}>Water-bath high-acid food. Pressure-can meat, fish, and beans.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "pot-still") {
+    return (
+      <Frame id={id}>
+        <path d="M120 80 H420 V280 H120 Z" className="diagram-stroke" />
+        <path d="M120 200 H420" className="diagram-accent" />
+        <rect x="230" y="150" width="80" height="50" className="diagram-tip-fill" />
+        <path d="M140 80 L270 40 L400 80" className="diagram-stroke" />
+        <path d="M270 40 V70" className="diagram-muted" />
+        <Label x={140} y={240}>Seawater</Label>
+        <Label x={248} y={180}>Bowl</Label>
+        <Label x={270} y={32} anchor="middle">Inverted lid</Label>
+        <Label x={440} y={120}>Cool the lid</Label>
+        <Label x={440} y={150}>Steam drips</Label>
+        <Label x={440} y={172}>into the bowl</Label>
+        <Label x={120} y={330}>Keep the bowl above the brine. Salty taste means splash.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "coil-still") {
+    return (
+      <Frame id={id}>
+        <rect x="40" y="120" width="120" height="140" className="diagram-fill" />
+        <path d="M160 150 H230" className="diagram-accent" />
+        <rect x="250" y="80" width="200" height="200" className="diagram-stroke" />
+        <path d="M280 120 C340 120, 340 160, 280 160 C340 160, 340 200, 280 200 C340 200, 340 240, 300 240" className="diagram-accent" />
+        <path d="M300 240 H500 V300" className="diagram-stroke" />
+        <rect x="470" y="290" width="70" height="40" className="diagram-tip-fill" />
+        <Label x={55} y={190}>Kettle</Label>
+        <Label x={280} y={70}>Cold-water bucket</Label>
+        <Label x={470} y={280}>Fresh drip</Label>
+        <Label x={40} y={340}>Food-grade coil only. Keep the outlet above the collected water.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "solar-seawater-still") {
+    return (
+      <Frame id={id}>
+        <path d="M80 250 H520 L480 140 H120 Z" className="diagram-stroke" />
+        <path d="M120 140 L300 70 L480 140" className="diagram-accent" />
+        <rect x="270" y="190" width="60" height="40" className="diagram-tip-fill" />
+        <circle cx="540" cy="70" r="20" className="diagram-accent-fill" />
+        <Label x={250} y={230}>Cup</Label>
+        <Label x={300} y={120}>Clear cover</Label>
+        <Label x={80} y={290}>Seawater or wet brine</Label>
+        <Label x={80} y={330}>Yield is often under 1 litre a day from a small still. Taste for salt.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "sea-salt-pan") {
+    return (
+      <Frame id={id}>
+        <rect x="80" y="140" width="360" height="90" className="diagram-fill" />
+        <path d="M100 185 H420" className="diagram-accent" />
+        <circle cx="520" cy="80" r="22" className="diagram-accent-fill" />
+        <Label x={140} y={175}>Shallow brine tray</Label>
+        <Label x={80} y={270}>Sun or low heat</Label>
+        <Label x={80} y={300}>Harvest crystals, dry them, store sealed</Label>
+        <Label x={80} y={340}>Collect clean coastal water, not harbour or post-rain runoff.</Label>
+      </Frame>
+    );
+  }
+
+  return null;
+}
+
+export const diagramIds = Object.keys(titles);

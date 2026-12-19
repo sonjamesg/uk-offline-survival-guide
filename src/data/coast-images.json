@@ -1,0 +1,152 @@
+{
+  "mackerel": {
+    "id": "mackerel",
+    "file": "/images/coast/mackerel.webp",
+    "sourceTitle": "Scomber_scombrus_217326414.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scomber_scombrus_217326414.jpg",
+    "artist": "Mikael Nyman",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "bytes": 134738
+  },
+  "sea-bass": {
+    "id": "sea-bass",
+    "file": "/images/coast/sea-bass.webp",
+    "sourceTitle": "Sealife,_Bray,_Ireland._(6985874908).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sealife,_Bray,_Ireland._(6985874908).jpg",
+    "artist": "Miguel Mendez from Malahide, Ireland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "bytes": 20906
+  },
+  "pollock": {
+    "id": "pollock",
+    "file": "/images/coast/pollock.webp",
+    "sourceTitle": "Pollachius_pollachius_aquarium.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pollachius_pollachius_aquarium.jpg",
+    "artist": "This illustration was made by Citron You must credit this : Citron / CC-BY-SA-3.0",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 35072
+  },
+  "ballan-wrasse": {
+    "id": "ballan-wrasse",
+    "file": "/images/coast/ballan-wrasse.webp",
+    "sourceTitle": "Maragota_(Labrus_bergylta),_isla_de_Mouro,_Santander,_España,_2019-08-15,_DD_55.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maragota_(Labrus_bergylta),_isla_de_Mouro,_Santander,_Espa%C3%B1a,_2019-08-15,_DD_55.jpg",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 106980
+  },
+  "lesser-spotted-dogfish": {
+    "id": "lesser-spotted-dogfish",
+    "file": "/images/coast/lesser-spotted-dogfish.webp",
+    "sourceTitle": "Scyliorhinus_canicula.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scyliorhinus_canicula.jpg",
+    "artist": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 15340
+  },
+  "garfish": {
+    "id": "garfish",
+    "file": "/images/coast/garfish.webp",
+    "sourceTitle": "Garfish,_Peloponnese,_Peloponnese,_Western_Greece_and_the_Ionian_Islands,_GR_imported_from_iNaturalist_photo_222165464.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garfish,_Peloponnese,_Peloponnese,_Western_Greece_and_the_Ionian_Islands,_GR_imported_from_iNaturalist_photo_222165464.jpg",
+    "artist": "(c) Sarah Faulwetter, some rights reserved (CC BY)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "bytes": 13636
+  },
+  "flounder": {
+    "id": "flounder",
+    "file": "/images/coast/flounder.webp",
+    "sourceTitle": "Platichthys_flesus_1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Platichthys_flesus_1.jpg",
+    "artist": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 34550
+  },
+  "thick-lipped-mullet": {
+    "id": "thick-lipped-mullet",
+    "file": "/images/coast/thick-lipped-mullet.webp",
+    "sourceTitle": "Chelon_labrosus.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chelon_labrosus.jpg",
+    "artist": "Roberto Pillon",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "bytes": 47890
+  },
+  "whiting": {
+    "id": "whiting",
+    "file": "/images/coast/whiting.webp",
+    "sourceTitle": "Wijting002.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wijting002.jpg",
+    "artist": "Georges Jansoone ( JoJan ) -",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "bytes": 56008
+  },
+  "conger-eel": {
+    "id": "conger-eel",
+    "file": "/images/coast/conger-eel.webp",
+    "sourceTitle": "European_conger.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:European_conger.jpg",
+    "artist": "West Brom 4ever",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 67402
+  },
+  "edible-shore-crab": {
+    "id": "edible-shore-crab",
+    "file": "/images/coast/edible-shore-crab.webp",
+    "sourceTitle": "Cancer_pagurus.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cancer_pagurus.jpg",
+    "artist": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 59896
+  },
+  "blue-mussels": {
+    "id": "blue-mussels",
+    "file": "/images/coast/blue-mussels.webp",
+    "sourceTitle": "Miesmuscheln-2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miesmuscheln-2.jpg",
+    "artist": "Rainer Zenz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 100210
+  },
+  "limpets": {
+    "id": "limpets",
+    "file": "/images/coast/limpets.webp",
+    "sourceTitle": "Common_limpets1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_limpets1.jpg",
+    "artist": "Tango22",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 98110
+  },
+  "razor-clams": {
+    "id": "razor-clams",
+    "file": "/images/coast/razor-clams.webp",
+    "sourceTitle": "File:FMIB 34805 Razor Clam, Siliqua patula.jpeg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FMIB_34805_Razor_Clam,_Siliqua_patula.jpeg",
+    "artist": "Charles Howard Edmondson",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 24320
+  },
+  "cockles": {
+    "id": "cockles",
+    "file": "/images/coast/cockles.webp",
+    "sourceTitle": "Coque_blanche_(Cerastoderma_edule).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coque_blanche_(Cerastoderma_edule).jpg",
+    "artist": "Féron Benjamin",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "bytes": 43332
+  }
+}

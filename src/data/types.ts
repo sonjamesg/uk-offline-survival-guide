@@ -13,6 +13,8 @@ export type DocKind =
   | "playbook"
   | "protocol"
   | "plant"
+  | "fungus"
+  | "coast"
   | "tool"
   | "manual"
   | "encyclopedia"
@@ -38,6 +40,7 @@ export interface Section {
   callouts?: Callout[];
   table?: TableBlock;
   checklist?: string[];
+  diagram?: string;
 }
 
 export interface Article {
@@ -104,6 +107,47 @@ export interface PlantImageMeta {
   artist: string;
   license: string;
   licenseUrl: string;
+}
+
+export type SpeciesImageMeta = PlantImageMeta;
+
+export type FungusStatus = "edible" | "caution" | "toxic" | "deadly";
+
+export interface FungusEntry {
+  id: string;
+  commonName: string;
+  scientificName: string;
+  wikiTitle: string;
+  status: FungusStatus;
+  months: number[];
+  seasonNote: string;
+  habitat: string;
+  identification: string[];
+  lookalikeIds: string[];
+  lookalikeNotes: string[];
+  preparation: string;
+  warning: string;
+}
+
+export type CoastKind = "fish" | "shellfish";
+
+export interface CoastEntry {
+  id: string;
+  commonName: string;
+  scientificName: string;
+  wikiTitle: string;
+  kind: CoastKind;
+  months: number[];
+  seasonNote: string;
+  habitat: string;
+  marks: string;
+  bait: string;
+  identification: string[];
+  legalSafety: string;
+  preparation: string;
+  lookalikeIds: string[];
+  lookalikeNotes: string[];
+  warning: string;
 }
 
 export interface LibraryChapter {

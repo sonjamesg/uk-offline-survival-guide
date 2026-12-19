@@ -117,7 +117,7 @@ export function searchCorpus(
     if (titleHasAllTokens) score += 28;
     if (doc.kind === "protocol") score += 36;
     if (doc.kind === "guide" || doc.kind === "playbook") score += 22;
-    if (doc.kind === "plant" || doc.kind === "tool") score += 16;
+    if (doc.kind === "plant" || doc.kind === "fungus" || doc.kind === "coast" || doc.kind === "tool") score += 16;
     if (doc.domain === "import") score += 18;
     if (doc.domain === "library") score -= 10;
 

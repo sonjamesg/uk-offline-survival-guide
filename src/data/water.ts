@@ -84,7 +84,7 @@ export const waterGuides: Article[] = [
     severity: "routine",
     tags: ["solar still", "transpiration", "dew", "desert"],
     minutes: 7,
-    related: ["finding-water", "desalination"],
+    related: ["finding-water", "seawater-still-salt", "sodis"],
     sections: [
       {
         heading: "Ground solar still",
@@ -149,6 +149,7 @@ export const waterGuides: Article[] = [
           "Pour settled water slowly through. Discard the first cloudy output.",
           "Charcoal from a hardwood fire, crushed and rinsed, improves taste and binds some chemicals. It is not activated carbon of laboratory grade.",
         ],
+        diagram: "water-filter",
         callouts: [
           {
             kind: "improvised",
@@ -265,7 +266,7 @@ export const waterGuides: Article[] = [
     severity: "routine",
     tags: ["sodis", "solar", "desalination", "seawater"],
     minutes: 6,
-    related: ["chemical-purification", "solar-still", "finding-water"],
+    related: ["chemical-purification", "solar-still", "finding-water", "seawater-still-salt"],
     sections: [
       {
         heading: "SODIS method",

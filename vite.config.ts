@@ -12,7 +12,7 @@ export default defineConfig({
         name: "Survival-DB · UK",
         short_name: "Survival-DB UK",
         description:
-          "Offline UK survival encyclopedia, scenario playbook, plant library, and field toolkit.",
+          "Offline UK and Cornwall survival encyclopedia, coastal hub, plant and fungi libraries, and field toolkit.",
         theme_color: "#10140f",
         background_color: "#10140f",
         display: "standalone",

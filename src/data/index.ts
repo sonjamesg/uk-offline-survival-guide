@@ -6,13 +6,24 @@ import { fireShelterGuides } from "./fire-shelter";
 import { foodNavGuides } from "./food-nav";
 import { plants } from "./plants";
 import plantImages from "./plant-images.json";
+import { fungi } from "./fungi";
+import fungiImages from "./fungi-images.json";
+import { coastSpecies } from "./coast";
+import coastImages from "./coast-images.json";
 import { playbooks } from "./playbooks";
 import { selfSufficiencyGuides } from "./selfsufficiency";
 import { checklists } from "./checklists";
 import { ukGuides } from "./uk";
+import { cornwallGuides } from "./cornwall";
+import { cookingGuides } from "./cooking";
+import { growingGuides } from "./growing";
+import { storageGuides } from "./storage";
+import { storageFoods } from "./storage-foods";
+import { seawaterGuides } from "./seawater";
 
-export { plants, checklists, protocols, playbooks };
-export { plantImages };
+export { plants, fungi, coastSpecies, checklists, protocols, playbooks };
+export { plantImages, fungiImages, coastImages };
+export { cornwallGuides, cookingGuides, growingGuides, storageGuides, storageFoods, seawaterGuides };
 
 export const guides: Article[] = [
   ...medicineGuides,
@@ -21,6 +32,11 @@ export const guides: Article[] = [
   ...foodNavGuides,
   ...selfSufficiencyGuides,
   ...ukGuides,
+  ...cornwallGuides,
+  ...cookingGuides,
+  ...growingGuides,
+  ...storageGuides,
+  ...seawaterGuides,
 ];
 
 export const allArticles: Article[] = [...protocols, ...guides, ...playbooks];
@@ -30,9 +46,13 @@ export const domains = [
   { id: "water", title: "Water", blurb: "Find, treat, and store water, including UK loft tanks." },
   { id: "fire", title: "Fire", blurb: "Wet British wood, ignition, and carbon monoxide safety." },
   { id: "shelter", title: "Shelter", blurb: "Stay warm and dry in UK wind, rain, and snow." },
-  { id: "food", title: "Food & Foraging", blurb: "UK wild plants, coast, and deadly lookalikes." },
+  { id: "food", title: "Food & Foraging", blurb: "UK wild plants, fungi, coast, and deadly lookalikes." },
   { id: "navigation", title: "Navigation & Signalling", blurb: "OS grids, rescue, radio, and being found in Britain." },
   { id: "selfsufficiency", title: "Self-Sufficiency", blurb: "Garden, power, cordage, community." },
+  { id: "cornwall", title: "Cornwall & Coast", blurb: "Newquay fishing, tides, baits, and fish preservation." },
+  { id: "cooking", title: "Zero-Power Cooking", blurb: "Fuel stockpile, rocket stoves, haybox, and cold food." },
+  { id: "growing", title: "Cornish Crops", blurb: "Fast calories for a mild, windy, maritime garden." },
+  { id: "storage", title: "Food Storage", blurb: "Long-life staples, Mylar, canning, and UK bulk buying." },
   { id: "playbooks", title: "Scenario Playbooks", blurb: "What to do in a named crisis." },
 ] as const;
 
@@ -114,6 +134,67 @@ export function buildSearchDocs(): SearchDoc[] {
     });
   }
 
+  for (const fungus of fungi) {
+    docs.push({
+      id: fungus.id,
+      title: fungus.commonName,
+      kind: "fungus",
+      domain: "food",
+      severity: fungus.status === "deadly" || fungus.status === "toxic" ? "critical" : "high",
+      href: `#/fungi/${fungus.id}`,
+      summary: `${fungus.scientificName}. ${fungus.habitat}`,
+      text: [
+        fungus.scientificName,
+        fungus.habitat,
+        fungus.seasonNote,
+        fungus.preparation,
+        fungus.warning,
+        ...fungus.identification,
+        ...fungus.lookalikeNotes,
+      ].join(" "),
+      tags: [fungus.status, "fungus", "mushroom", "foraging", "uk"],
+    });
+  }
+
+  for (const species of coastSpecies) {
+    docs.push({
+      id: species.id,
+      title: species.commonName,
+      kind: "coast",
+      domain: "cornwall",
+      severity: "routine",
+      href: `#/coast/${species.id}`,
+      summary: `${species.scientificName}. ${species.marks}`,
+      text: [
+        species.scientificName,
+        species.habitat,
+        species.marks,
+        species.bait,
+        species.seasonNote,
+        species.legalSafety,
+        species.preparation,
+        species.warning,
+        ...species.identification,
+        ...species.lookalikeNotes,
+      ].join(" "),
+      tags: [species.kind, "cornwall", "newquay", "fishing", "shellfish", "coast"],
+    });
+  }
+
+  for (const food of storageFoods) {
+    docs.push({
+      id: `storage-${food.id}`,
+      title: food.name,
+      kind: "guide",
+      domain: "storage",
+      severity: "routine",
+      href: "#/storage/foods",
+      summary: `${food.shelfLife}. ${food.caloriesPerKg} kcal/kg.`,
+      text: `${food.name} ${food.shelfLife} ${food.caloriesPerKg} ${food.storage} ${food.notes}`,
+      tags: [food.category, "food storage", "stockpile", "uk"],
+    });
+  }
+
   for (const list of checklists) {
     docs.push({
       id: list.id,
@@ -178,6 +259,8 @@ export const corpusStats = {
   playbooks: playbooks.length,
   protocols: protocols.length,
   plants: plants.length,
+  fungi: fungi.length,
+  coast: coastSpecies.length,
   manuals: library.length,
   chapters: library.reduce((sum, volume) => sum + volume.chapters.length, 0),
 };

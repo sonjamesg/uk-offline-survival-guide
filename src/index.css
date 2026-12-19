@@ -575,6 +575,63 @@ textarea { width: 100%; min-height: 7rem; }
   height: auto;
   object-fit: contain;
 }
+.field-diagram-wrap {
+  margin: 0.9rem 0 1.1rem;
+}
+.field-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.field-diagram .diagram-bg { fill: var(--bg); }
+.field-diagram .diagram-stroke { fill: none; stroke: currentColor; stroke-width: 3; }
+.field-diagram .diagram-fill {
+  fill: color-mix(in srgb, var(--ink) 14%, var(--bg-2));
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.field-diagram .diagram-accent { fill: none; stroke: var(--accent); stroke-width: 4; }
+.field-diagram .diagram-accent-fill {
+  fill: color-mix(in srgb, var(--accent) 38%, var(--bg));
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.field-diagram .diagram-danger { fill: none; stroke: var(--danger); stroke-width: 3; }
+.field-diagram .diagram-danger-fill {
+  fill: color-mix(in srgb, var(--danger) 42%, var(--bg));
+  stroke: var(--danger);
+  stroke-width: 2;
+}
+.field-diagram .diagram-tip { fill: none; stroke: var(--tip); stroke-width: 3; }
+.field-diagram .diagram-tip-fill {
+  fill: color-mix(in srgb, var(--tip) 38%, var(--bg));
+  stroke: var(--tip);
+  stroke-width: 2;
+}
+.field-diagram .diagram-muted { fill: none; stroke: var(--muted); stroke-width: 2; }
+.field-diagram .diagram-label {
+  fill: currentColor;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 15px;
+}
+.field-diagram-wrap figcaption {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 0.35rem;
+}
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+
+.storage-card { min-height: 0; }
+.storage-card p { margin: 0 0 0.4rem; color: var(--muted); }
+
 .dropzone {
   display: grid;
   place-items: center;
@@ -605,7 +662,7 @@ textarea { width: 100%; min-height: 7rem; }
 @media (max-width: 960px) {
   .layout { grid-template-columns: 1fr; }
   .sidenav { display: none; }
-  .hero, .grid-3, .card-grid, .grid-2, .knot-stage, .plant-grid, .uk-help { grid-template-columns: 1fr; }
+  .hero, .grid-3, .card-grid, .grid-2, .knot-stage, .plant-grid, .uk-help, .diagram-grid { grid-template-columns: 1fr; }
   .lookalike-card { grid-template-columns: 1fr; }
   .compare-grid { grid-template-columns: 1fr; }
   .season-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }

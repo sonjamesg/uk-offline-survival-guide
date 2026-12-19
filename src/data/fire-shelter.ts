@@ -323,6 +323,7 @@ export const fireShelterGuides: Article[] = [
           "Make a door plug of debris in a bag or basket of sticks.",
           "Test the entrance so rain sheds off the ridge, not into the opening.",
         ],
+        diagram: "debris-hut",
         callouts: [
           {
             kind: "tip",
@@ -403,6 +404,14 @@ export const fireShelterGuides: Article[] = [
           "Plough point / diamond: one high corner, opposite corner staked, sides pulled out. Fast one-person rain cover.",
           "In wind, pitch low, stake every point, and put the closed end into the wind.",
         ],
+        diagram: "tarp-aframe",
+      },
+      {
+        heading: "Ridgeline",
+        body: [
+          "A taut ridgeline between two anchors carries the tarp. Keep the line above head height and tension it with a taut-line hitch or trucker’s hitch.",
+        ],
+        diagram: "ridge-line",
       },
       {
         heading: "Desert shade",

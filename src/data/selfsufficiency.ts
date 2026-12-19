@@ -132,6 +132,7 @@ export const selfSufficiencyGuides: Article[] = [
           "Lead-acid batteries vent hydrogen. Charge them in ventilated spaces, away from sparks.",
           "Lithium batteries need the correct charger and protection circuit. Do not improvise charging.",
         ],
+        diagram: "solar-12v",
         callouts: [
           {
             kind: "warning",

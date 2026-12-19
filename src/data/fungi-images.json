@@ -1,0 +1,142 @@
+{
+  "chanterelle": {
+    "id": "chanterelle",
+    "file": "/images/fungi/chanterelle.webp",
+    "sourceTitle": "Chanterelle_Cantharellus_cibarius.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chanterelle_Cantharellus_cibarius.jpg",
+    "artist": "Strobilomyces",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 83818
+  },
+  "penny-bun": {
+    "id": "penny-bun",
+    "file": "/images/fungi/penny-bun.webp",
+    "sourceTitle": "Boletus_edulis_IT.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boletus_edulis_IT.jpg",
+    "artist": "ReddishClover",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 154142
+  },
+  "chicken-of-the-woods": {
+    "id": "chicken-of-the-woods",
+    "file": "/images/fungi/chicken-of-the-woods.webp",
+    "sourceTitle": "Laetiporus_sulphureus_big.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laetiporus_sulphureus_big.jpg",
+    "artist": "Rror",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 63228
+  },
+  "giant-puffball": {
+    "id": "giant-puffball",
+    "file": "/images/fungi/giant-puffball.webp",
+    "sourceTitle": "Giant_Puffball.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giant_Puffball.jpg",
+    "artist": "The original uploader was Sulfur at English Wikipedia .",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 51728
+  },
+  "oyster-mushroom": {
+    "id": "oyster-mushroom",
+    "file": "/images/fungi/oyster-mushroom.webp",
+    "sourceTitle": "Pleurotus_ostreatus_JPG7.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pleurotus_ostreatus_JPG7.jpg",
+    "artist": "voir ci-dessous / see below",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "bytes": 57144
+  },
+  "field-mushroom": {
+    "id": "field-mushroom",
+    "file": "/images/fungi/field-mushroom.webp",
+    "sourceTitle": "Agaricus_campestris.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agaricus_campestris.jpg",
+    "artist": "Alan Rockefeller",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 58938
+  },
+  "wood-blewit": {
+    "id": "wood-blewit",
+    "file": "/images/fungi/wood-blewit.webp",
+    "sourceTitle": "Clitocybe_nuda_(Fr.)_H.E._Bigelow_&_A.H._Sm_267650.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clitocybe_nuda_(Fr.)_H.E._Bigelow_%26_A.H._Sm_267650.jpg",
+    "artist": "This image was created by user Jimmie Veitch (jimmiev) at Mushroom Observer , a source for mycological images. You can contact this user here .",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 111768
+  },
+  "death-cap": {
+    "id": "death-cap",
+    "file": "/images/fungi/death-cap.webp",
+    "sourceTitle": "Amanita_phalloides_1.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amanita_phalloides_1.JPG",
+    "artist": "Archenzo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 105080
+  },
+  "destroying-angel": {
+    "id": "destroying-angel",
+    "file": "/images/fungi/destroying-angel.webp",
+    "sourceTitle": "Destroying_Angel_02.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Destroying_Angel_02.jpg",
+    "artist": "en:User:Ben DeRoy",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 79572
+  },
+  "yellow-stainer": {
+    "id": "yellow-stainer",
+    "file": "/images/fungi/yellow-stainer.webp",
+    "sourceTitle": "Agaricus_xanthodermus_section.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agaricus_xanthodermus_section.jpg",
+    "artist": "Velella",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 61596
+  },
+  "fly-agaric": {
+    "id": "fly-agaric",
+    "file": "/images/fungi/fly-agaric.webp",
+    "sourceTitle": "Amanita_muscaria_Aberystwyth_2023.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg",
+    "artist": "Kieran Roy Powell",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "bytes": 196468
+  },
+  "funeral-bell": {
+    "id": "funeral-bell",
+    "file": "/images/fungi/funeral-bell.webp",
+    "sourceTitle": "Galerina_marginata_Point_Reyes.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_Point_Reyes.jpg",
+    "artist": "Alan Rockefeller",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 100478
+  },
+  "panthercap": {
+    "id": "panthercap",
+    "file": "/images/fungi/panthercap.webp",
+    "sourceTitle": "Amanita_pantherina_2013_G1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amanita_pantherina_2013_G1.jpg",
+    "artist": "George Chernilevsky",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 93426
+  },
+  "fools-funnel": {
+    "id": "fools-funnel",
+    "file": "/images/fungi/fools-funnel.webp",
+    "sourceTitle": "2007-08-29_Clitocybe_rivulosa.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007-08-29_Clitocybe_rivulosa.jpg",
+    "artist": "Andreas Kunze",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 85924
+  }
+}

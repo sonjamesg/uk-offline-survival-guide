@@ -162,6 +162,7 @@ export const medicineGuides: Article[] = [
           "Record time. Do not cover. Do not periodically loosen.",
           "Improvised bands must be wide. A windlass must lock.",
         ],
+        diagram: "tourniquet",
         callouts: [
           {
             kind: "improvised",
@@ -274,6 +275,7 @@ export const medicineGuides: Article[] = [
           "Recheck circulation after every wrap and after swelling increases.",
           "Elevate if it does not compromise circulation, and keep the casualty warm.",
         ],
+        diagram: "splint",
       },
       {
         heading: "Common improvised splints",
@@ -426,6 +428,7 @@ export const medicineGuides: Article[] = [
           "Place the near arm out, bring the far arm across the chest, bend the far knee, and roll them toward you.",
           "Tilt the head back slightly so the airway stays open, and keep monitoring breathing.",
         ],
+        diagram: "recovery-position",
       },
       {
         heading: "Choking details",

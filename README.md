@@ -7,6 +7,7 @@ Offline-first survival encyclopedia, scenario playbook, UK wild-plant library, a
 ```bash
 npm install
 npm run fetch-plants   # refresh bundled Wikimedia plant photographs
+npm run fetch-species  # refresh bundled fungi and Cornish coast photographs
 npm run ingest         # refresh the bundled public-domain / open-license library
 npm run build
 npm run preview
@@ -22,13 +23,18 @@ npm run dev
 
 - UK-focused field guides, emergency protocols, and scenario playbooks
 - An illustrated UK wild plant, berry, seaweed, and deadly-lookalike library with locally stored photographs
+- A Cornwall and Newquay coastal hub with photographed fish and shellfish, fishing rigs, baits, tides, and preservation
+- A UK mushroom library with deadly lookalikes and side-by-side comparisons
+- Zero-power cooking, treeless Cornwall fuels, and fast Cornish survival crops
+- Long-term food storage, Mylar packing, home canning, UK bulk buying, seawater distillation, and Cornish sea salt
+- Theme-aware SVG field diagrams for stoves, rigs, filters, shelters, first aid, house water, and 12V solar
 - Interactive tools: water calculator, Morse signaler, knot guide, checklists, decision wizard, field vault
 - A local reference library ingested at build time from Project Gutenberg, Internet Archive public-domain scans, Wikipedia, and Wikibooks
 - An offline importer for your own PDF, TXT, and Markdown manuals
 
 Unreachable sources are skipped and recorded in `src/data/library/ingest-report.json`. Historical manuals are labelled as historical. The UK guides are the preferred source for current British emergency practice.
 
-Plant photographs are openly licensed Wikimedia Commons / Wikipedia images. Attribution and licence for each photograph are stored in `src/data/plant-images.json` and shown on the plant page.
+Plant, fungi, and coastal photographs are openly licensed Wikimedia Commons / Wikipedia images. Attribution and licence are stored in `src/data/plant-images.json`, `src/data/fungi-images.json`, and `src/data/coast-images.json`, and shown on each species page.
 
 ## Display modes
 

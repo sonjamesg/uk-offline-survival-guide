@@ -17,6 +17,10 @@ import { ChecklistTool, MorseTool, WaterTool, WizardTool } from "./components/To
 import { KnotGuide } from "./components/Knots";
 import { toggleBookmark, VaultPage } from "./components/Vault";
 import { PlantDetail, PlantLibrary } from "./components/Plants";
+import { CoastDetail, CoastLibrary, FungusDetail, FungiLibrary } from "./components/Species";
+import { CookingHub, CornwallHub, GrowingHub } from "./components/Cornwall";
+import { FoodStoreList, StorageHub } from "./components/FoodStore";
+import { FieldDiagram } from "./components/Diagrams";
 import { ImporterPanel } from "./components/Importer";
 import { listImportedDocs, type ImportedDoc } from "./lib/imports";
 import type { SearchDoc } from "./data/types";
@@ -101,6 +105,7 @@ function ArticleView({ article }: { article: Article }) {
               </tbody>
             </table>
           )}
+          {section.diagram && <FieldDiagram id={section.diagram} />}
         </section>
       ))}
       {article.related.length > 0 && (
@@ -185,7 +190,7 @@ function OfflineBadge() {
         <span className="badge ok">cache</span>
       </div>
       <p>
-        {corpusStats.guides} guides · {corpusStats.playbooks} playbooks · {corpusStats.protocols} protocols · {corpusStats.plants} plants · {corpusStats.manuals} manuals · {corpusStats.chapters} chapters
+        {corpusStats.guides} guides · {corpusStats.plants} plants · {corpusStats.fungi} fungi · {corpusStats.coast} coastal species · {corpusStats.manuals} manuals
       </p>
       <p className="mono">{storage}</p>
       <button className="ghost-btn" onClick={verifyCache}>Verify offline cache</button>
@@ -230,7 +235,7 @@ function SearchModal({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search UK guides, plants, manuals, your PDFs…"
+            placeholder="Search UK guides, Cornwall, plants, fungi, manuals…"
             style={{ width: "100%" }}
           />
           <div className="filters">
@@ -239,8 +244,10 @@ function SearchModal({
               <option value="protocol">Protocols</option>
               <option value="guide">Guides</option>
               <option value="playbook">Playbooks</option>
-              <option value="plant">Plants</option>
-              <option value="manual">Manuals</option>
+            <option value="plant">Plants</option>
+            <option value="fungus">Fungi</option>
+            <option value="coast">Coast</option>
+            <option value="manual">Manuals</option>
               <option value="encyclopedia">Wikipedia</option>
               <option value="tool">Tools</option>
             </select>
@@ -327,10 +334,15 @@ export default function App() {
 
   const nav = [
     ["#/", "Home"],
+    ["#/cornwall", "Cornwall"],
+    ["#/cooking", "Cooking"],
+    ["#/growing", "Growing"],
+    ["#/storage", "Storage"],
+    ["#/fungi", "Fungi"],
+    ["#/plants", "Plants"],
     ["#/encyclopedia", "Encyclopedia"],
     ["#/playbooks", "Playbooks"],
     ["#/library", "Library"],
-    ["#/plants", "Plants"],
     ["#/tools", "Tools"],
     ["#/checklists", "Checklists"],
     ["#/vault", "Vault"],
@@ -345,10 +357,11 @@ export default function App() {
             <p className="kicker">Offline UK field manual</p>
             <h1>Survival-DB · UK</h1>
             <p className="lede">
-              A self-contained guide to surviving in Britain: cold-wet exposure, floods, hills, coast, home outages, and a photographed wild-plant library. Once loaded, it works with the internet gone.
+              A self-contained guide to surviving in Britain, with a Cornwall and Newquay coastal hub, photographed plants, fungi, and shore species, and zero-power cooking for a county with little woodland. Once loaded, it works with the internet gone.
             </p>
             <div className="toolbar">
-              <a className="solid-btn" href="#/tools/wizard">What is your situation?</a>
+              <a className="solid-btn" href="#/cornwall">Cornwall & coast</a>
+              <a className="ghost-btn" href="#/tools/wizard">What is your situation?</a>
               <a className="ghost-btn" href="#/act">Act Now protocols</a>
             </div>
           </div>
@@ -371,9 +384,37 @@ export default function App() {
             <h3>Reference Library</h3>
             <p>Public-domain manuals and open-license field references.</p>
           </a>
+          <a className="card" href="#/cornwall">
+            <h3>Cornwall & Coastal Survival</h3>
+            <p>Newquay fishing, tides, baits, and photographed shore species.</p>
+          </a>
+          <a className="card" href="#/cooking">
+            <h3>Zero-Power Cooking</h3>
+            <p>Gas, rocket stoves, gorse, haybox, and cold-food stages.</p>
+          </a>
+          <a className="card" href="#/growing">
+            <h3>Cornish Survival Crops</h3>
+            <p>Fast leaves, potatoes, winter greens, and wind tactics.</p>
+          </a>
+          <a className="card" href="#/storage">
+            <h3>Food Storage & Canning</h3>
+            <p>Long-life staples, Mylar bags, Kilner jars, and UK bulk buying.</p>
+          </a>
+          <a className="card" href="#/guide/seawater-still-salt">
+            <h3>Seawater Stills & Sea Salt</h3>
+            <p>Distil Cornish seawater and harvest salt. Never drink the sea.</p>
+          </a>
           <a className="card" href="#/plants">
             <h3>UK Plant Library</h3>
             <p>Photographs, benefits, seasons, and deadly lookalikes.</p>
+          </a>
+          <a className="card" href="#/fungi">
+            <h3>UK Mushroom Library</h3>
+            <p>Edible fungi and deadly lookalikes, with side-by-side photos.</p>
+          </a>
+          <a className="card" href="#/coast">
+            <h3>Cornish Fish & Shellfish</h3>
+            <p>Fifteen photographed species with marks, bait, and season.</p>
           </a>
           <a className="card" href="#/checklists">
             <h3>Checklists</h3>
@@ -503,6 +544,28 @@ export default function App() {
     page = <PlantDetail id={parts[1]} />;
   } else if (parts[0] === "plants") {
     page = <PlantLibrary />;
+  } else if (parts[0] === "fungi" && parts[1] && parts[2] === "vs" && parts[3]) {
+    page = <FungusDetail id={parts[1]} compareId={parts[3]} />;
+  } else if (parts[0] === "fungi" && parts[1]) {
+    page = <FungusDetail id={parts[1]} />;
+  } else if (parts[0] === "fungi") {
+    page = <FungiLibrary />;
+  } else if (parts[0] === "coast" && parts[1] && parts[2] === "vs" && parts[3]) {
+    page = <CoastDetail id={parts[1]} compareId={parts[3]} />;
+  } else if (parts[0] === "coast" && parts[1]) {
+    page = <CoastDetail id={parts[1]} />;
+  } else if (parts[0] === "coast") {
+    page = <CoastLibrary />;
+  } else if (parts[0] === "cornwall") {
+    page = <CornwallHub />;
+  } else if (parts[0] === "cooking") {
+    page = <CookingHub />;
+  } else if (parts[0] === "growing") {
+    page = <GrowingHub />;
+  } else if (parts[0] === "storage" && parts[1] === "foods") {
+    page = <FoodStoreList />;
+  } else if (parts[0] === "storage") {
+    page = <StorageHub />;
   } else if (parts[0] === "tools" && parts[1] === "water") page = <WaterTool />;
   else if (parts[0] === "tools" && parts[1] === "morse") page = <MorseTool />;
   else if (parts[0] === "tools" && parts[1] === "knots") page = <KnotGuide />;
@@ -532,7 +595,7 @@ export default function App() {
           <div className="brand-mark">SD</div>
           <div>
             <strong>SURVIVAL-DB · UK</strong>
-            <span>OFFLINE UK FIELD MANUAL</span>
+            <span>OFFLINE UK & CORNWALL MANUAL</span>
           </div>
         </a>
         <button className="search-launch" onClick={() => setSearchOpen(true)}>
@@ -566,14 +629,14 @@ export default function App() {
         <main className="main">{page}</main>
       </div>
       <footer className="footer">
-        Survival-DB · UK · bundled public-domain and open-license references · plant photographs stored locally · no runtime network required after first load.
+        Survival-DB · UK · bundled public-domain and open-license references · plant, fungi, and coastal photographs stored locally · no runtime network required after first load.
         {" "}Corpus: {allArticles.length} articles, {library.length} library volumes.
       </footer>
       <nav className="bottom-nav">
         <a href="#/" className={parts.length === 0 ? "active" : ""}>Home</a>
-        <a href="#/plants">Plants</a>
+        <a href="#/cornwall" className={parts[0] === "cornwall" || parts[0] === "coast" ? "active" : ""}>Coast</a>
+        <a href="#/plants" className={parts[0] === "plants" || parts[0] === "fungi" ? "active" : ""}>Plants</a>
         <a href="#/act">Act</a>
-        <a href="#/library">Library</a>
         <a href="#/tools">Tools</a>
       </nav>
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} docs={docs} />
