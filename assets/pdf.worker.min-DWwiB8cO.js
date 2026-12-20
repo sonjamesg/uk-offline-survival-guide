@@ -1,0 +1,1 @@
+var e=`/uk-offline-survival-guide/assets/pdf.worker.min-CIqJB0yW.mjs`;export{e as default};
