@@ -17,6 +17,8 @@ export type DocKind =
   | "coast"
   | "medical"
   | "medicine"
+  | "remedy"
+  | "game"
   | "tool"
   | "manual"
   | "encyclopedia"

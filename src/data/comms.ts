@@ -11,7 +11,7 @@ export const commsGuides: Article[] = [
     severity: "critical",
     tags: ["pmr446", "meshtastic", "lora", "cb radio", "vhf", "radio 4", "rally point", "comms"],
     minutes: 16,
-    related: ["emergency-radio", "signaling", "uk-emergency-help", "grid-down", "offgrid-power-devices"],
+    related: ["emergency-radio", "radio-repair-fm-am", "radio-signal-boost", "crystal-radio-diy", "signaling", "uk-emergency-help"],
     sections: [
       {
         heading: "Agree the plan before the network dies",

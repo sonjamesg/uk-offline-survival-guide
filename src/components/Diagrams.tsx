@@ -40,6 +40,22 @@ const titles: Record<string, string> = {
   "door-bar": "Internal door bar and window track wedge",
   "fallout-room": "Inner-room fallout shelter with mass on the outside walls",
   "bike-puncture": "Bicycle puncture: find the hole, patch the tube, seat the tyre",
+  "birth-support": "Supporting the head at crowning, then skin-to-skin warmth",
+  "car-12v": "Fused 12V feed from a car battery to a radio or USB adapter",
+  "first-flush": "Roof gutter, first-flush diverter, and covered storage tank",
+  "slow-sand": "Slow-sand filter with gravel, sand, and a living surface layer",
+  "earth-clamp": "Earth clamp for potatoes and roots, with straw and a vent",
+  "cloud-types": "UK cloud types from high cirrus to a storm cumulonimbus",
+  "shadow-stick": "Shadow-stick method: first mark west, later mark east",
+  polaris: "The Plough pointing to Polaris, almost due north",
+  "contour-shapes": "Contours on a ridge, a valley, and a steep slope",
+  "series-parallel": "12V batteries wired in parallel and in series",
+  "pulley-advantage": "Fixed pulley and moving pulley for lifting a load",
+  "radio-aerial-repair": "Replacing a snapped telescopic aerial with wire",
+  "crystal-radio": "Crystal radio: aerial, coil, diode, earpiece, and earth",
+  "fm-regen": "Minimal FM regenerative receiver with a short aerial",
+  "fm-dipole": "Half-wave FM dipole, about 75 cm per leg at 98 MHz",
+  "ferrite-rod": "Rotating an AM radio so the ferrite rod peaks the station",
 };
 
 function Frame({ id, children }: { id: string; children: ReactNode }) {
@@ -798,6 +814,286 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={376} y={218}>Seat the bead, then inflate</Label>
         <Label x={48} y={318}>Remove glass or thorn from the tyre before the new tube goes in.</Label>
         <Label x={48} y={344}>A pinched tube punctures again on the first ride.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "birth-support") {
+    return (
+      <Frame id={id}>
+        <ellipse cx="180" cy="190" rx="110" ry="70" className="diagram-fill" />
+        <circle cx="250" cy="168" r="28" className="diagram-accent-fill" />
+        <path d="M300 150 C340 120 390 130 420 170" className="diagram-stroke" />
+        <Label x={70} y={120}>Support, do not pull</Label>
+        <Label x={300} y={110}>Head crowning</Label>
+        <rect x="430" y="150" width="150" height="90" rx="12" className="diagram-fill" />
+        <circle cx="470" cy="188" r="16" className="diagram-accent-fill" />
+        <Label x={448} y={268}>Skin-to-skin, hat, dry cover</Label>
+        <Label x={48} y={328}>Call 999 or 112. Keep the room warm. Dry the baby at once.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "car-12v") {
+    return (
+      <Frame id={id}>
+        <rect x="50" y="90" width="150" height="110" className="diagram-fill" />
+        <Label x={78} y={150}>12V battery</Label>
+        <rect x="230" y="120" width="70" height="36" className="diagram-accent-fill" />
+        <Label x={236} y={112}>Fuse</Label>
+        <path d="M200 130 H230 M300 138 H360" className="diagram-danger" />
+        <path d="M125 200 V250 H400" className="diagram-stroke" />
+        <rect x="360" y="90" width="90" height="50" className="diagram-fill" />
+        <Label x={372} y={120}>Radio</Label>
+        <rect x="470" y="90" width="110" height="50" className="diagram-fill" />
+        <Label x={482} y={120}>12V USB</Label>
+        <path d="M405 140 V180 H470" className="diagram-accent" />
+        <Label x={48} y={300}>Fuse the positive lead close to the battery.</Label>
+        <Label x={48} y={328}>Match voltage. A short can weld metal and start a fire.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "first-flush") {
+    return (
+      <Frame id={id}>
+        <path d="M40 70 L180 40 L320 70" className="diagram-stroke" />
+        <path d="M180 70 V110" className="diagram-accent" />
+        <rect x="150" y="110" width="60" height="150" className="diagram-fill" />
+        <Label x={156} y={190}>First flush</Label>
+        <path d="M210 130 H280" className="diagram-accent" />
+        <rect x="280" y="90" width="160" height="180" className="diagram-stroke" />
+        <rect x="292" y="150" width="136" height="108" className="diagram-fill" />
+        <Label x={310} y={210}>Covered tank</Label>
+        <path d="M180 260 V290" className="diagram-muted" />
+        <Label x={48} y={318}>Dump the dirty first rain. Treat stored water before drinking.</Label>
+        <Label x={360} y={80}>1 mm rain ≈ 1 litre per m²</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "slow-sand") {
+    return (
+      <Frame id={id}>
+        <rect x="180" y="40" width="220" height="260" className="diagram-stroke" />
+        <rect x="192" y="52" width="196" height="40" className="diagram-accent-fill" />
+        <rect x="192" y="92" width="196" height="28" className="diagram-tip-fill" />
+        <rect x="192" y="120" width="196" height="70" className="diagram-fill" />
+        <rect x="192" y="190" width="196" height="50" className="diagram-accent-fill" />
+        <rect x="192" y="240" width="196" height="40" className="diagram-fill" />
+        <Label x={420} y={74}>Water cover</Label>
+        <Label x={420} y={112}>Living layer</Label>
+        <Label x={420} y={160}>Fine sand</Label>
+        <Label x={420} y={218}>Coarse sand</Label>
+        <Label x={420} y={266}>Gravel and tap</Label>
+        <Label x={48} y={328}>Keep the sand wet. Boil the output until the filter has ripened.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "earth-clamp") {
+    return (
+      <Frame id={id}>
+        <path d="M80 250 L200 90 L420 90 L540 250 Z" className="diagram-fill" />
+        <path d="M140 250 L220 140 L400 140 L480 250 Z" className="diagram-accent-fill" />
+        <path d="M300 90 V50" className="diagram-stroke" />
+        <Label x={312} y={48}>Vent</Label>
+        <Label x={250} y={200} anchor="middle">Roots on straw</Label>
+        <Label x={250} y={280} anchor="middle">Soil cover, drained base</Label>
+        <Label x={48} y={328}>Check the clamp. A wet heap rots. Keep potatoes away from apples.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "cloud-types") {
+    return (
+      <Frame id={id}>
+        <path d="M40 70 C80 40 120 50 150 70 C180 40 230 55 240 80" className="diagram-stroke" />
+        <Label x={40} y={110}>Cirrus</Label>
+        <path d="M280 60 Q300 40 320 60 Q340 40 360 60 Q380 40 400 60 Q420 40 440 60" className="diagram-accent" />
+        <Label x={300} y={110}>Mackerel sky</Label>
+        <rect x="40" y="150" width="200" height="36" className="diagram-fill" />
+        <Label x={50} y={210}>Altostratus</Label>
+        <path d="M300 250 C300 170 360 140 420 160 C470 120 540 150 540 210 C560 250 500 280 420 270 C340 290 280 270 300 250 Z" className="diagram-accent-fill" />
+        <Label x={360} y={310}>Cumulonimbus</Label>
+        <Label x={40} y={340}>Thickening high cloud often means rain within 12 to 24 hours.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "shadow-stick") {
+    return (
+      <Frame id={id}>
+        <circle cx="90" cy="70" r="22" className="diagram-accent-fill" />
+        <path d="M220 250 V90" className="diagram-stroke" />
+        <path d="M220 250 L120 210" className="diagram-muted" />
+        <path d="M220 250 L340 200" className="diagram-accent" />
+        <circle cx="120" cy="210" r="6" className="diagram-fill" />
+        <circle cx="340" cy="200" r="6" className="diagram-accent-fill" />
+        <Label x={70} y={200}>First mark: west</Label>
+        <Label x={350} y={196}>Later mark: east</Label>
+        <Label x={230} y={80}>Stick</Label>
+        <Label x={48} y={320}>The line from first to second mark runs west to east. Noon shadow points north.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "polaris") {
+    return (
+      <Frame id={id}>
+        <circle cx="140" cy="220" r="5" className="diagram-accent-fill" />
+        <circle cx="190" cy="180" r="5" className="diagram-accent-fill" />
+        <circle cx="250" cy="190" r="5" className="diagram-accent-fill" />
+        <circle cx="240" cy="250" r="5" className="diagram-accent-fill" />
+        <circle cx="170" cy="260" r="5" className="diagram-accent-fill" />
+        <circle cx="300" cy="150" r="5" className="diagram-accent-fill" />
+        <circle cx="350" cy="110" r="5" className="diagram-accent-fill" />
+        <path d="M140 220 L190 180 L250 190 L240 250 L170 260 Z M250 190 L300 150 L350 110" className="diagram-stroke" />
+        <path d="M190 180 L250 190" className="diagram-accent" />
+        <path d="M250 190 L430 70" className="diagram-accent" />
+        <circle cx="450" cy="58" r="8" className="diagram-tip-fill" />
+        <Label x={470} y={54}>Polaris</Label>
+        <Label x={120} y={300}>Plough pointers</Label>
+        <Label x={48} y={336}>Polaris sits almost due north. Orion’s belt is only a rough east–west check.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "contour-shapes") {
+    return (
+      <Frame id={id}>
+        <path d="M60 80 Q160 40 260 90 Q200 140 120 130 Q70 120 60 80" className="diagram-stroke" />
+        <path d="M80 100 Q160 70 240 105" className="diagram-stroke" />
+        <Label x={90} y={170}>Ridge: V points downhill</Label>
+        <path d="M340 70 Q420 160 520 80" className="diagram-accent" />
+        <path d="M360 90 Q420 150 500 100" className="diagram-accent" />
+        <Label x={360} y={190}>Valley: V points uphill</Label>
+        <path d="M80 230 H260 M80 250 H260 M80 262 H260 M80 268 H260" className="diagram-stroke" />
+        <Label x={80} y={300}>Close contours: steep</Label>
+        <path d="M340 230 H520 M340 270 H520" className="diagram-muted" />
+        <Label x={340} y={300}>Wide contours: gentle</Label>
+        <Label x={48} y={340}>Check the contour interval on the map margin. Irish sheets have their own legend.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "series-parallel") {
+    return (
+      <Frame id={id}>
+        <rect x="50" y="70" width="90" height="60" className="diagram-fill" />
+        <rect x="50" y="160" width="90" height="60" className="diagram-fill" />
+        <path d="M140 90 H190 V190 H140 M40 90 H20 V190 H40" className="diagram-accent" />
+        <Label x={40} y={50}>Parallel: still 12V</Label>
+        <rect x="320" y="110" width="90" height="60" className="diagram-fill" />
+        <rect x="460" y="110" width="90" height="60" className="diagram-fill" />
+        <path d="M410 140 H460" className="diagram-danger" />
+        <Label x={320} y={50}>Series: 24V</Label>
+        <Label x={48} y={280}>Parallel adds capacity. Series adds voltage and can destroy 12V kit.</Label>
+        <Label x={48} y={312}>Fuse every positive feed close to the battery.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "pulley-advantage") {
+    return (
+      <Frame id={id}>
+        <path d="M160 40 H280" className="diagram-stroke" />
+        <circle cx="220" cy="80" r="28" className="diagram-fill" />
+        <path d="M192 80 V220 M248 80 V160" className="diagram-accent" />
+        <rect x="150" y="220" width="70" height="40" className="diagram-accent-fill" />
+        <Label x={140} y={300}>Fixed: changes direction</Label>
+        <path d="M420 40 V120" className="diagram-stroke" />
+        <circle cx="420" cy="150" r="28" className="diagram-fill" />
+        <path d="M392 150 V250 M448 40 V250" className="diagram-accent" />
+        <rect x="380" y="250" width="80" height="36" className="diagram-accent-fill" />
+        <Label x={360} y={320}>Moving: less effort</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "radio-aerial-repair") {
+    return (
+      <Frame id={id}>
+        <rect x="80" y="140" width="180" height="110" className="diagram-fill" />
+        <path d="M160 140 V70" className="diagram-stroke" />
+        <path d="M160 70 L190 40" className="diagram-danger" />
+        <Label x={200} y={48}>Snapped stub</Label>
+        <path d="M168 90 L280 40" className="diagram-accent" />
+        <Label x={290} y={48}>Copper wire or coat hanger</Label>
+        <rect x="360" y="150" width="180" height="80" className="diagram-stroke" />
+        <Label x={376} y={196}>Headphone lead as aerial</Label>
+        <Label x={48} y={320}>Clean battery crust first. Match any external pack to the radio voltage.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "crystal-radio") {
+    return (
+      <Frame id={id}>
+        <path d="M40 60 H160" className="diagram-accent" />
+        <Label x={40} y={48}>Long aerial</Label>
+        <rect x="160" y="90" width="40" height="140" className="diagram-fill" />
+        <Label x={150} y={250}>Coil</Label>
+        <path d="M200 120 H260" className="diagram-stroke" />
+        <path d="M260 110 L290 130 L260 150 Z" className="diagram-accent-fill" />
+        <Label x={250} y={90}>Diode</Label>
+        <circle cx="360" cy="130" r="28" className="diagram-stroke" />
+        <Label x={330} y={180}>Earpiece</Label>
+        <path d="M180 230 V290 H40" className="diagram-stroke" />
+        <path d="M360 158 V290" className="diagram-stroke" />
+        <Label x={48} y={320}>Earth stake in damp ground. Receive only. Keep clear of power lines.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "fm-regen") {
+    return (
+      <Frame id={id}>
+        <path d="M80 50 V120" className="diagram-accent" />
+        <Label x={90} y={48}>Short aerial</Label>
+        <path d="M60 140 Q90 110 120 140 Q150 170 180 140" className="diagram-stroke" />
+        <Label x={60} y={190}>FM coil</Label>
+        <circle cx="280" cy="150" r="26" className="diagram-fill" />
+        <Label x={250} y={200}>Transistor</Label>
+        <path d="M180 140 H254 M306 150 H360" className="diagram-stroke" />
+        <circle cx="400" cy="150" r="24" className="diagram-stroke" />
+        <Label x={370} y={200}>Earpiece</Label>
+        <rect x="470" y="110" width="90" height="50" className="diagram-accent-fill" />
+        <Label x={478} y={140}>Battery</Label>
+        <Label x={48} y={280}>Back off regeneration before the set squeals.</Label>
+        <Label x={48} y={312}>A salvaged pocket FM radio is usually better than a home-built set.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "fm-dipole") {
+    return (
+      <Frame id={id}>
+        <path d="M40 160 H300" className="diagram-accent" />
+        <path d="M340 160 H600" className="diagram-accent" />
+        <circle cx="320" cy="160" r="8" className="diagram-fill" />
+        <path d="M320 168 V250" className="diagram-stroke" />
+        <rect x="270" y="250" width="100" height="40" className="diagram-fill" />
+        <Label x={286} y={276}>Radio</Label>
+        <Label x={120} y={140}>About 75 cm</Label>
+        <Label x={420} y={140}>About 75 cm</Label>
+        <Label x={200} y={80}>Half-wave dipole, about 1.5 m tip to tip at 98 MHz</Label>
+        <Label x={48} y={330}>Hang it high and horizontal. Turn it until the station is clearest.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "ferrite-rod") {
+    return (
+      <Frame id={id}>
+        <rect x="80" y="90" width="200" height="140" className="diagram-fill" />
+        <rect x="110" y="140" width="140" height="24" rx="10" className="diagram-accent-fill" />
+        <Label x={120} y={200}>Ferrite rod</Label>
+        <path d="M340 160 A70 70 0 0 1 470 160" className="diagram-accent" />
+        <path d="M460 148 L478 162 L456 170" className="diagram-accent" />
+        <Label x={360} y={120}>Rotate the radio</Label>
+        <Label x={340} y={220}>Loudest broadside to the station</Label>
+        <Label x={48} y={300}>The quietest angle can null interference. Height still helps.</Label>
       </Frame>
     );
   }

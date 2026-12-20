@@ -28,6 +28,10 @@ import { storageGuides } from "./storage";
 import { storageFoods } from "./storage-foods";
 import { seawaterGuides } from "./seawater";
 import { commsGuides } from "./comms";
+import { v5Guides } from "./v5-guides";
+import { radioGuides } from "./radio-guides";
+import { remedies, ailmentLabel } from "./remedies";
+import { boardGames, cardGames, riddles, spokenGames } from "./games";
 import { medicalLibrary } from "./medical";
 import medicalImages from "./medical-images.json";
 import { medicineLibrary } from "./medicines";
@@ -38,6 +42,8 @@ export { plantImages, fungiImages, coastImages, freshwaterImages, medicalImages,
 export { medicalLibrary, medicineLibrary };
 export { coastalGuides, cornwallGuides, cookingGuides, growingGuides, storageGuides, storageFoods, seawaterGuides };
 export { sanitationGuides, winterGuides, securityGuides, homesteadGuides, catastropheGuides };
+export { v5Guides, radioGuides, remedies };
+export { boardGames, cardGames, riddles, spokenGames };
 
 export const guides: Article[] = [
   ...medicineGuides,
@@ -57,6 +63,8 @@ export const guides: Article[] = [
   ...securityGuides,
   ...homesteadGuides,
   ...catastropheGuides,
+  ...v5Guides,
+  ...radioGuides,
 ];
 
 export const allArticles: Article[] = [...protocols, ...guides, ...playbooks];
@@ -314,6 +322,10 @@ export function buildSearchDocs(): SearchDoc[] {
     ["cpr-tool", "CPR Metronome & Casualty Timers", "#/tools/cpr", "cpr 110 bpm tourniquet vitals avpu pulse breathing"],
     ["convert-tool", "Field Units & OS Grid Converter", "#/tools/convert", "celsius fahrenheit miles gallons psi bar os grid irish grid"],
     ["family-card", "Print 1-Page Family Emergency Card", "#/family-card", "print family contacts blood type allergies rally pmr446 3-3-3 grid"],
+    ["survival-pack", "All-Scenarios Survival Pack", "#/survival", "childbirth dental veterinary vehicle water preservation seed weather navigation electrics morale"],
+    ["radio-hub", "FM AM and Long-Wave Radio", "#/radio", "fm am lw radio repair crystal radio dipole ferrite aerial signal boost"],
+    ["remedies-hub", "Natural and Herbal Remedies", "#/remedies", "infusion decoction poultice salve tincture oxymel herbal remedy"],
+    ["games-hub", "Entertainment and Games", "#/games", "riddles card games chess draughts charades morale children"],
   ] as const;
 
   for (const [id, title, href, text] of tools) {
@@ -327,6 +339,85 @@ export function buildSearchDocs(): SearchDoc[] {
       summary: text,
       text,
       tags: ["tool"],
+    });
+  }
+
+  for (const remedy of remedies) {
+    const plantNames = remedy.plantIds.map((id) => plants.find((plant) => plant.id === id)?.commonName ?? id);
+    docs.push({
+      id: `remedy-${remedy.id}`,
+      title: remedy.name,
+      kind: "remedy",
+      domain: "medicine",
+      severity: "routine",
+      href: `#/remedies/${remedy.id}`,
+      summary: remedy.preparation,
+      text: [
+        remedy.preparation,
+        remedy.dose,
+        remedy.cautions,
+        remedy.contraindications,
+        remedy.redFlags,
+        ...plantNames,
+        ...remedy.ailments.map((id) => ailmentLabel[id]),
+      ].join(" "),
+      tags: ["remedy", "herbal", ...remedy.ailments, ...plantNames],
+    });
+  }
+
+  for (const game of spokenGames) {
+    docs.push({
+      id: `game-${game.id}`,
+      title: game.title,
+      kind: "game",
+      domain: "morale",
+      severity: "routine",
+      href: `#/games/spoken/${game.id}`,
+      summary: game.players,
+      text: `${game.players} ${game.rules.join(" ")} ${game.example}`,
+      tags: ["game", "spoken", "morale", "children"],
+    });
+  }
+
+  for (const game of cardGames) {
+    docs.push({
+      id: `game-${game.id}`,
+      title: game.title,
+      kind: "game",
+      domain: "morale",
+      severity: "routine",
+      href: `#/games/cards/${game.id}`,
+      summary: game.setup,
+      text: `${game.players} ${game.setup} ${game.rules.join(" ")} ${game.scoring}`,
+      tags: ["game", "cards", "morale"],
+    });
+  }
+
+  for (const game of boardGames) {
+    docs.push({
+      id: `game-${game.id}`,
+      title: game.title,
+      kind: "game",
+      domain: "morale",
+      severity: "routine",
+      href: `#/games/boards/${game.id}`,
+      summary: game.rules[0] ?? game.title,
+      text: game.rules.join(" "),
+      tags: ["game", "board", "paper", "morale"],
+    });
+  }
+
+  for (const riddle of riddles) {
+    docs.push({
+      id: `riddle-${riddle.id}`,
+      title: riddle.question,
+      kind: "game",
+      domain: "morale",
+      severity: "routine",
+      href: "#/games/riddles",
+      summary: riddle.kind,
+      text: `${riddle.question} ${riddle.answer}`,
+      tags: ["riddle", riddle.kind, "puzzle", "morale"],
     });
   }
 
@@ -358,6 +449,8 @@ export const corpusStats = {
   playbooks: playbooks.length,
   protocols: protocols.length,
   plants: plants.length,
+  remedies: remedies.length,
+  games: spokenGames.length + cardGames.length + boardGames.length + riddles.length,
   fungi: fungi.length,
   coast: coastSpecies.length,
   freshwater: freshwaterSpecies.length,

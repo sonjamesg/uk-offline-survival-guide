@@ -518,5 +518,285 @@
     "license": "Public domain",
     "licenseUrl": "",
     "bytes": 79572
+  },
+  "marshmallow": {
+    "id": "marshmallow",
+    "file": "/images/plants/marshmallow.webp",
+    "sourceTitle": "Althaea_officinalis_-_K\u00f6hler\u2013s_Medizinal-Pflanzen-008.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Althaea_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-008.jpg",
+    "artist": "Franz Eugen K\u00f6hler, K\u00f6hler's Medizinal-Pflanzen",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 27976
+  },
+  "valerian": {
+    "id": "valerian",
+    "file": "/images/plants/valerian.webp",
+    "sourceTitle": "Valeriana_officinalis_inflorescence_-_Niitv\u00e4lja.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg",
+    "artist": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 39796
+  },
+  "feverfew": {
+    "id": "feverfew",
+    "file": "/images/plants/feverfew.webp",
+    "sourceTitle": "Feverfew.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Feverfew.jpg",
+    "artist": "Vsion",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "bytes": 63028
+  },
+  "lemon-balm": {
+    "id": "lemon-balm",
+    "file": "/images/plants/lemon-balm.webp",
+    "sourceTitle": "Lemon_balm_plant.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lemon_balm_plant.jpg",
+    "artist": "Amitchell125",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 242092
+  },
+  "mugwort": {
+    "id": "mugwort",
+    "file": "/images/plants/mugwort.webp",
+    "sourceTitle": "Artemisia_vulgaris_lower_side_of_leaf.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_vulgaris_lower_side_of_leaf.jpg",
+    "artist": "Prahlad balaji",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 16034
+  },
+  "selfheal": {
+    "id": "selfheal",
+    "file": "/images/plants/selfheal.webp",
+    "sourceTitle": "Prunella_vulgaris_-_harilik_k\u00e4bihein.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prunella_vulgaris_-_harilik_k%C3%A4bihein.jpg",
+    "artist": "Ivar Leidus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 28338
+  },
+  "eyebright": {
+    "id": "eyebright",
+    "file": "/images/plants/eyebright.webp",
+    "sourceTitle": "Augentrost.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augentrost.jpg",
+    "artist": "Rotatebot",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 47276
+  },
+  "sweet-cicely": {
+    "id": "sweet-cicely",
+    "file": "/images/plants/sweet-cicely.webp",
+    "sourceTitle": "Apiaceae_-_Myrrhis_odorata.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apiaceae_-_Myrrhis_odorata.JPG",
+    "artist": "Hectonichus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 70030
+  },
+  "crab-apple": {
+    "id": "crab-apple",
+    "file": "/images/plants/crab-apple.webp",
+    "sourceTitle": "Malus_sylvestris_(villeple)_epler.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malus_sylvestris_(villeple)_epler.jpg",
+    "artist": "Per Arvid \u00c5sen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 76084
+  },
+  "heather": {
+    "id": "heather",
+    "file": "/images/plants/heather.webp",
+    "sourceTitle": "Flowers_of_Calluna_vulgaris_(Besenheiede).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flowers_of_Calluna_vulgaris_(Besenheiede).jpg",
+    "artist": "Domski3",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 96240
+  },
+  "kelp-oarweed": {
+    "id": "kelp-oarweed",
+    "file": "/images/plants/kelp-oarweed.webp",
+    "sourceTitle": "Laminaria.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laminaria.jpg",
+    "artist": "Stemonitis",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "bytes": 112660
+  },
+  "water-mint": {
+    "id": "water-mint",
+    "file": "/images/plants/water-mint.webp",
+    "sourceTitle": "Mentha_aquatica_-_Michael_Hansen_-_105134598.jpeg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mentha_aquatica_-_Michael_Hansen_-_105134598.jpeg",
+    "artist": "Michael Hansen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "bytes": 49904
+  },
+  "chamomile": {
+    "id": "chamomile",
+    "file": "/images/plants/chamomile.webp",
+    "sourceTitle": "Matricaria_February_2008-1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matricaria_February_2008-1.jpg",
+    "artist": "Alvesgaspar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 49254
+  },
+  "wild-strawberry": {
+    "id": "wild-strawberry",
+    "file": "/images/plants/wild-strawberry.webp",
+    "sourceTitle": "Illustration_Fragaria_vesca0.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Fragaria_vesca0.jpg",
+    "artist": "Topjabot",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 125684
+  },
+  "lime-linden": {
+    "id": "lime-linden",
+    "file": "/images/plants/lime-linden.webp",
+    "sourceTitle": "Tilia-cordata2.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tilia-cordata2.JPG",
+    "artist": "JoJan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 33316
+  },
+  "rosebay-willowherb": {
+    "id": "rosebay-willowherb",
+    "file": "/images/plants/rosebay-willowherb.webp",
+    "sourceTitle": "Maitohorsma_(Epilobium_angustifolium).JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maitohorsma_(Epilobium_angustifolium).JPG",
+    "artist": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 90512
+  },
+  "common-hogweed": {
+    "id": "common-hogweed",
+    "file": "/images/plants/common-hogweed.webp",
+    "sourceTitle": "Heracleum_sphondylium_Berenklauw.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heracleum_sphondylium_Berenklauw.jpg",
+    "artist": "Rasbak",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 265250
+  },
+  "cow-parsley": {
+    "id": "cow-parsley",
+    "file": "/images/plants/cow-parsley.webp",
+    "sourceTitle": "Anthriscus_sylvestris_TK_2021-05-16_2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthriscus_sylvestris_TK_2021-05-16_2.jpg",
+    "artist": "T. Kebert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 61500
+  },
+  "wild-carrot": {
+    "id": "wild-carrot",
+    "file": "/images/plants/wild-carrot.webp",
+    "sourceTitle": "Daucus_carota_Aberystwyth_2024_Far.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Daucus_carota_Aberystwyth_2024_Far.jpg",
+    "artist": "Kieran Roy Powell",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "bytes": 172726
+  },
+  "horseradish": {
+    "id": "horseradish",
+    "file": "/images/plants/horseradish.webp",
+    "sourceTitle": "Armoracia_rusticana.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Armoracia_rusticana.jpg",
+    "artist": "Pethan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 119786
+  },
+  "charlock": {
+    "id": "charlock",
+    "file": "/images/plants/charlock.webp",
+    "sourceTitle": "Brassicaceae_-_Sinapis_arvensis_(3).JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brassicaceae_-_Sinapis_arvensis_(3).JPG",
+    "artist": "Hectonichus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 38374
+  },
+  "bog-myrtle": {
+    "id": "bog-myrtle",
+    "file": "/images/plants/bog-myrtle.webp",
+    "sourceTitle": "Gagelstrauch(Myrica_gale)female.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gagelstrauch(Myrica_gale)female.JPG",
+    "artist": "Hajotthu",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "bytes": 43846
+  },
+  "juniper": {
+    "id": "juniper",
+    "file": "/images/plants/juniper.webp",
+    "sourceTitle": "Jeneverbes.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeneverbes.jpg",
+    "artist": "Rasbak at Dutch Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 143458
+  },
+  "wild-cherry": {
+    "id": "wild-cherry",
+    "file": "/images/plants/wild-cherry.webp",
+    "sourceTitle": "Prunus_avium_fruit.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prunus_avium_fruit.jpg",
+    "artist": "MPF",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "bytes": 122278
+  },
+  "sea-kale": {
+    "id": "sea-kale",
+    "file": "/images/plants/sea-kale.webp",
+    "sourceTitle": "Crambe_Maritima_Estonia.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crambe_Maritima_Estonia.jpg",
+    "artist": "Siim at et.wikipedia",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "bytes": 64526
+  },
+  "marsh-samphire": {
+    "id": "marsh-samphire",
+    "file": "/images/plants/marsh-samphire.webp",
+    "sourceTitle": "Salicornia_europaea_MS_0802.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salicornia_europaea_MS_0802.JPG",
+    "artist": "Marco Schmidt [1]",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "bytes": 77362
+  },
+  "primrose": {
+    "id": "primrose",
+    "file": "/images/plants/primrose.webp",
+    "sourceTitle": "Prole\u0107no_cve\u0107e_3.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prole%C4%87no_cve%C4%87e_3.JPG",
+    "artist": "No machine-readable author provided. Pokrajac assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 56720
+  },
+  "wood-avens": {
+    "id": "wood-avens",
+    "file": "/images/plants/wood-avens.webp",
+    "sourceTitle": "(MHNT)_Geum_urbanum_-_Habit.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(MHNT)_Geum_urbanum_-_Habit.jpg",
+    "artist": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 28346
   }
 }

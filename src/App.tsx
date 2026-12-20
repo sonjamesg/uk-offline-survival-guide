@@ -19,6 +19,9 @@ import { ChecklistTool, MorseTool, WaterTool, WizardTool } from "./components/To
 import { ConvertTool, CprTool, RationTool, SunTool } from "./components/FieldTools";
 import { FamilyCardPage } from "./components/FamilyCard";
 import { HomesteadHub, HygieneHub, ScenariosHub, SecurityHub, WinterHub } from "./components/BibleHubs";
+import { RadioHub, SurvivalPackHub } from "./components/V5Hubs";
+import { RemediesLibrary } from "./components/Remedies";
+import { BoardGamesPage, CardGamesPage, GamesHub, RiddlesPage, SpokenGamesPage } from "./components/Games";
 import { KnotGuide } from "./components/Knots";
 import { toggleBookmark, VaultPage } from "./components/Vault";
 import { PlantDetail, PlantLibrary } from "./components/Plants";
@@ -211,7 +214,7 @@ function OfflineBadge({ onSaveToPhone }: { onSaveToPhone: () => void }) {
         <span className="badge ok">cache</span>
       </div>
       <p>
-        {corpusStats.guides} guides · {corpusStats.medical} medical entries · {corpusStats.medicines} medicine groups · {corpusStats.plants} plants · {corpusStats.fungi} fungi · {corpusStats.coast} coastal species · {corpusStats.freshwater} freshwater species · {corpusStats.manuals} manuals
+        {corpusStats.guides} guides · {corpusStats.medical} medical entries · {corpusStats.medicines} medicine groups · {corpusStats.plants} plants · {corpusStats.remedies} remedies · {corpusStats.fungi} fungi · {corpusStats.coast} coastal species · {corpusStats.freshwater} freshwater species · {corpusStats.manuals} manuals
       </p>
       <p className="mono">{storage}</p>
       <div className="toolbar">
@@ -273,6 +276,8 @@ function SearchModal({
             <option value="coast">Coast & freshwater</option>
             <option value="medical">Medical</option>
             <option value="medicine">Medicines</option>
+            <option value="remedy">Remedies</option>
+            <option value="game">Games</option>
             <option value="manual">Manuals</option>
               <option value="encyclopedia">Wikipedia</option>
               <option value="tool">Tools</option>
@@ -364,7 +369,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const focused =
+      (parts[0] === "remedies" && parts[1]) ||
+      (parts[0] === "games" && parts[2]);
+    if (!focused) window.scrollTo(0, 0);
   }, [path]);
 
   const nav = [
@@ -379,6 +387,10 @@ export default function App() {
     ["#/security", "Security"],
     ["#/scenarios", "Scenarios"],
     ["#/guide/offgrid-comms", "Comms"],
+    ["#/radio", "Radio"],
+    ["#/survival", "Survival Pack"],
+    ["#/remedies", "Remedies"],
+    ["#/games", "Games"],
     ["#/guide/offgrid-power-devices", "Power"],
     ["#/cooking", "Cooking"],
     ["#/growing", "Growing"],
@@ -409,6 +421,10 @@ export default function App() {
             <div className="toolbar">
               <a className="solid-btn" href="#/map">Tactical map</a>
               <a className="ghost-btn" href="#/guide/offgrid-comms">Off-grid comms</a>
+              <a className="ghost-btn" href="#/radio">FM & AM radio</a>
+              <a className="ghost-btn" href="#/survival">Survival pack</a>
+              <a className="ghost-btn" href="#/remedies">Herbal remedies</a>
+              <a className="ghost-btn" href="#/games">Games & morale</a>
               <a className="ghost-btn" href="#/guide/offgrid-power-devices">Off-grid power</a>
               <button className="ghost-btn" onClick={() => setInstallOpen(true)}>Save to Phone</button>
               <a className="ghost-btn" href="#/medical">Medical library</a>
@@ -492,6 +508,22 @@ export default function App() {
           <a className="card" href="#/plants">
             <h3>UK Plant Library</h3>
             <p>Photographs, benefits, seasons, and deadly lookalikes.</p>
+          </a>
+          <a className="card" href="#/survival">
+            <h3>All-Scenarios Survival Pack</h3>
+            <p>Childbirth, dental care, animals, vehicles, water, food, weather, and morale.</p>
+          </a>
+          <a className="card" href="#/radio">
+            <h3>FM, AM & Long-Wave Radio</h3>
+            <p>Repair a set, build a crystal radio, and boost reception.</p>
+          </a>
+          <a className="card" href="#/remedies">
+            <h3>Natural & Herbal Remedies</h3>
+            <p>Preparation ratios, ailment lookup, cautions, and red flags.</p>
+          </a>
+          <a className="card" href="#/games">
+            <h3>Entertainment & Games</h3>
+            <p>Spoken games, card rules, drawable boards, and riddles. Reference only.</p>
           </a>
           <a className="card" href="#/fungi">
             <h3>UK Mushroom Library</h3>
@@ -586,6 +618,15 @@ export default function App() {
             <a className="solid-btn" href="#/medical">Open medical library</a>
             <a className="ghost-btn" href="#/medicines">Medicines when supply stops</a>
             <a className="ghost-btn" href="#/guide/insulin-no-supply">Insulin with no supply</a>
+            <a className="ghost-btn" href="#/guide/emergency-childbirth">Emergency childbirth</a>
+            <a className="ghost-btn" href="#/remedies">Herbal remedies</a>
+          </div>
+        )}
+        {domain === "navigation" && (
+          <div className="toolbar">
+            <a className="solid-btn" href="#/radio">FM and AM radio</a>
+            <a className="ghost-btn" href="#/guide/zero-gps-navigation">Zero-GPS navigation</a>
+            <a className="ghost-btn" href="#/guide/uk-weather-forecasting">Weather without internet</a>
           </div>
         )}
         <div className="card-grid">
@@ -719,6 +760,14 @@ export default function App() {
   else if (parts[0] === "security") page = <SecurityHub />;
   else if (parts[0] === "homestead") page = <HomesteadHub />;
   else if (parts[0] === "scenarios") page = <ScenariosHub region={region} />;
+  else if (parts[0] === "survival") page = <SurvivalPackHub region={region} />;
+  else if (parts[0] === "radio") page = <RadioHub region={region} />;
+  else if (parts[0] === "remedies") page = <RemediesLibrary focusId={parts[1]} />;
+  else if (parts[0] === "games" && parts[1] === "spoken") page = <SpokenGamesPage focusId={parts[2]} />;
+  else if (parts[0] === "games" && parts[1] === "cards") page = <CardGamesPage focusId={parts[2]} />;
+  else if (parts[0] === "games" && parts[1] === "boards") page = <BoardGamesPage focusId={parts[2]} />;
+  else if (parts[0] === "games" && parts[1] === "riddles") page = <RiddlesPage />;
+  else if (parts[0] === "games") page = <GamesHub />;
   else if (parts[0] === "family-card") page = <FamilyCardPage />;
   else if (parts[0] === "tools" && parts[1] === "water") page = <WaterTool />;
   else if (parts[0] === "tools" && parts[1] === "morse") page = <MorseTool />;

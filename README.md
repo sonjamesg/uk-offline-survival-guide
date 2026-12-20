@@ -33,6 +33,10 @@ npm run dev
 - A Save to Phone install card for iPhone and Android, with persistent offline storage
 - A coastal and regional hub with photographed fish and shellfish, fishing rigs, baits, tides, and preservation, including Newquay detail
 - Sanitation, winter heat, home security, barter, inland fishing, livestock, field repairs, and extreme-scenario guides
+- Deep survival guides for emergency childbirth, dental care, animal first aid, vehicle salvage, long-term water, food preservation, seed saving, weather, navigation, 12V electrics, and morale
+- FM and AM radio repair, a zero-power crystal radio, and signal-boosting aerials
+- A UK and Ireland herbal remedies compendium, searchable by ailment and plant
+- An entertainment reference with spoken games, card rules, drawable boards, and riddles
 - An inland freshwater library with photographed trout, perch, pike, carp, roach, eel, and signal crayfish
 - A UK mushroom library with deadly lookalikes and side-by-side comparisons
 - Zero-power cooking, clay and pit ovens, improvised grills, treeless Cornwall fuels, and fast Cornish survival crops

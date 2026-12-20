@@ -74,7 +74,7 @@ export function PlantLibrary() {
       <p className="kicker">UK wild food and hazards</p>
       <h1>UK Wild Plant Library</h1>
       <p className="lede">
-        Illustrated greens, herbs, berries, coastal plants, seaweeds, and deadly lookalikes for Britain.
+        Illustrated greens, herbs, berries, trees, coastal plants, seaweeds, and deadly lookalikes for Britain and Ireland.
         Identify the plant and the dangerous lookalike before eating anything. Photographs are bundled for offline use.
       </p>
       <div className="plant-filters panel">

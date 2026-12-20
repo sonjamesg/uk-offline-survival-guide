@@ -1,6 +1,8 @@
 import type { PlantEntry } from "./types";
 
-export const plants: PlantEntry[] = [
+import { extraPlants } from "./plants-extra";
+
+const basePlants: PlantEntry[] = [
   {
     id: "stinging-nettle",
     commonName: "Stinging nettle",
@@ -1149,6 +1151,8 @@ export const plants: PlantEntry[] = [
     warning: "Same amatoxin danger as death cap. Never eat a white woodland mushroom unless an expert has identified it.",
   },
 ];
+
+export const plants: PlantEntry[] = [...basePlants, ...extraPlants];
 
 export function plantImagePath(id: string): string {
   return `/images/plants/${id}.webp`;

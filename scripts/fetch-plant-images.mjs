@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const plantsPath = path.join(root, "src/data/plants.ts");
+const extraPlantsPath = path.join(root, "src/data/plants-extra.ts");
 const outDir = path.join(root, "public/images/plants");
 const metaPath = path.join(root, "src/data/plant-images.json");
 const cacheDir = path.join(root, ".cache/plant-images");
@@ -173,11 +174,15 @@ async function resolveImage(plant) {
 async function main() {
   await mkdir(outDir, { recursive: true });
   await mkdir(cacheDir, { recursive: true });
-  const plants = parsePlants(await readFile(plantsPath, "utf8"));
-  if (plants.length < 45) {
-    throw new Error(`Expected at least 45 plants, found ${plants.length}`);
+  const plants = [
+    ...parsePlants(await readFile(plantsPath, "utf8")),
+    ...parsePlants(await readFile(extraPlantsPath, "utf8")),
+  ];
+  if (plants.length < 75) {
+    throw new Error(`Expected at least 75 plants, found ${plants.length}`);
   }
 
+  const previous = JSON.parse(await readFile(metaPath, "utf8").catch(() => "{}"));
   const metadata = {};
   const failures = [];
 
@@ -185,6 +190,11 @@ async function main() {
     const dest = path.join(outDir, `${plant.id}.webp`);
     try {
       const existing = await stat(dest).catch(() => null);
+      if (existing && existing.size >= 2000 && previous[plant.id]) {
+        metadata[plant.id] = { ...previous[plant.id], bytes: existing.size };
+        console.log(`keep ${plant.id} ${existing.size}`);
+        continue;
+      }
       const image = await resolveImage(plant);
       const rawPath = path.join(cacheDir, `${plant.id}.src`);
       if (!existing || existing.size < 2000) {
@@ -206,8 +216,14 @@ async function main() {
       };
       console.log(`ok ${plant.id} ${saved.size} ${image.license}`);
     } catch (error) {
-      failures.push(`${plant.id}: ${error.message}`);
-      console.error(`fail ${plant.id}: ${error.message}`);
+      const existing = await stat(dest).catch(() => null);
+      if (existing && existing.size >= 2000 && previous[plant.id]) {
+        metadata[plant.id] = { ...previous[plant.id], bytes: existing.size };
+        console.error(`keep-after-fail ${plant.id}: ${error.message}`);
+      } else {
+        failures.push(`${plant.id}: ${error.message}`);
+        console.error(`fail ${plant.id}: ${error.message}`);
+      }
     }
     await sleep(250);
   }
