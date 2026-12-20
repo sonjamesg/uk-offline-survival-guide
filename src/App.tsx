@@ -43,6 +43,8 @@ import { formatOfflineStorage, readHonestOfflineStorage } from "./lib/offlineSta
 import { loadJson } from "./lib/storage";
 import { BleedingActions } from "./components/EmergencyActions";
 import { EmergencyHelpBanner } from "./components/EmergencyHelp";
+import { GridDownToggle, SignalHelp } from "./components/GridDownCare";
+import { useGridDown } from "./lib/gridDownMode";
 import type { SearchDoc } from "./data/types";
 import type { VaultData } from "./components/Vault";
 
@@ -90,23 +92,22 @@ function Callout({ kind, title, text }: { kind: CalloutKind; title: string; text
 
 function ArticleView({ article, banner }: { article: Article; banner?: ReactNode }) {
   const href = window.location.hash;
-  return (
-    <article className="article">
-      {banner}
-      <div className="meta">
-        <span className={`badge ${article.severity}`}>{article.severity}</span>
-        <span>{article.domain}</span>
-        <span>{article.minutes} min</span>
-      </div>
-      <h1>{article.title}</h1>
-      <p className="lede">{article.summary}</p>
-      <div className="toolbar">
-        <button className="ghost-btn" onClick={() => toggleBookmark(href)}>Bookmark</button>
-        <button className="ghost-btn" onClick={() => window.print()}>Print</button>
-      </div>
-      {article.sections.map((section) => (
-        <section className="section" key={section.heading}>
-          <h2>{section.heading}</h2>
+  const [gridDown] = useGridDown();
+  const protocol = article.kind === "protocol";
+  const noAmbulance = protocol
+    ? article.sections.filter((section) => section.heading.startsWith("No ambulance"))
+    : [];
+  const ordinary = protocol
+    ? article.sections.filter((section) => !section.heading.startsWith("No ambulance"))
+    : article.sections;
+  const sections = protocol && gridDown
+    ? ordinary
+    : protocol
+      ? [ordinary[0], ...noAmbulance, ...ordinary.slice(1)].filter((section): section is Article["sections"][number] => Boolean(section))
+      : article.sections;
+  const renderSection = (section: Article["sections"][number]) => (
+        <section className={`section${section.heading.startsWith("No ambulance") ? " grid-down-care" : ""}`} key={section.heading}>
+          <h2>{section.heading.startsWith("No ambulance") ? "No Signal / No Ambulance Coming" : section.heading}</h2>
           {section.body?.map((para) => <p key={para}>{para}</p>)}
           {section.callouts?.map((callout) => (
             <Callout key={callout.title + callout.text} {...callout} />
@@ -153,7 +154,25 @@ function ArticleView({ article, banner }: { article: Article; banner?: ReactNode
           )}
           {section.diagram && <FieldDiagram id={section.diagram} />}
         </section>
-      ))}
+  );
+  return (
+    <article className="article">
+      {protocol && <GridDownToggle />}
+      {gridDown && protocol ? noAmbulance.map(renderSection) : null}
+      {gridDown && protocol ? null : banner}
+      {gridDown && protocol && banner ? <SignalHelp>{banner}</SignalHelp> : null}
+      <div className="meta">
+        <span className={`badge ${article.severity}`}>{article.severity}</span>
+        <span>{article.domain}</span>
+        <span>{article.minutes} min</span>
+      </div>
+      <h1>{article.title}</h1>
+      <p className="lede">{article.summary}</p>
+      <div className="toolbar">
+        <button className="ghost-btn" onClick={() => toggleBookmark(href)}>Bookmark</button>
+        <button className="ghost-btn" onClick={() => window.print()}>Print</button>
+      </div>
+      {sections.map((section) => renderSection(section))}
       {article.related.length > 0 && (
         <section className="section">
           <h2>Related</h2>
@@ -353,13 +372,23 @@ function SearchModal({
 }
 
 const ACT_FIRST: Record<string, string> = {
-  "act-severe-bleeding": "Press hard on the wound and call 999.",
-  "act-cpr-choking": "Call 999, then start compressions if they are not breathing normally.",
-  "act-cold-heat": "Get them out of wind, wet, or heat and call for help if they worsen.",
-  "act-fallout": "Get inside, stay inside, and stay tuned for official advice.",
-  "act-water": "Make the water safe before anyone drinks it.",
-  "act-storm-quake": "Move people away from floodwater, glass, and falling hazards.",
+  "act-severe-bleeding": "Press hard on the wound. Call 999 if you have signal. If not, pack the wound and use a wide tourniquet.",
+  "act-cpr-choking": "Start compressions if they are not breathing normally. Call 999 if you have signal. If not, keep going until signs of life or you cannot continue.",
+  "act-cold-heat": "Get them out of wind, wet, or heat. Call for help if you have signal. If not, rewarm or cool them and keep watching.",
+  "act-fallout": "Get inside, stay inside, and stay tuned for official advice. If there is no signal, stay shielded and treat injuries with hands-on care.",
+  "act-water": "Make the water safe before anyone drinks it. If phones are dead, treat diarrhoea with oral rehydration.",
+  "act-storm-quake": "Move people away from floodwater, glass, and falling hazards. If no rescue is coming, start hands-on first aid.",
 };
+
+const ACT_GRID: Array<[string, string, string]> = [
+  ["#/medical/heart-attack", "Heart attack", "Sit them semi-upright. Aspirin only if they are conscious, not allergic, and you do not suspect stroke or bleeding."],
+  ["#/medical/stroke", "Stroke", "Protect the airway. Do not give aspirin, food, or drink. Note the time symptoms started."],
+  ["#/medical/burns-scalds", "Burns", "Cool under clean water for 20 minutes. Keep the rest of the body warm."],
+  ["#/medical/shock", "Shock", "Lay them flat, raise the legs if injuries allow, and keep them warm."],
+  ["#/medical/anaphylaxis", "Anaphylaxis", "Use their adrenaline injector if they have one. Sit them up if breathing is hardest; lie them flat if they are faint."],
+  ["#/medical/sepsis", "Sepsis", "Clean the source, give oral rehydration if they can swallow, and log pulse and breathing every 30 minutes."],
+  ["#/guide/prolonged-field-care", "Prolonged care", "Pulse, breathing, AVPU, urine, oral rehydration, wound saline, and an improvised stretcher."],
+];
 
 const SEASON_LINKS: Record<number, Array<[string, string]>> = {
   1: [["#/winter", "Winter without power"], ["#/medical/carbon-monoxide", "Carbon monoxide"], ["#/medical/hypothermia", "Hypothermia"], ["#/guide/uk-emergency-help", "999 / Rescue"]],
@@ -446,14 +475,20 @@ function ActNowHub() {
   const vault = loadJson<Partial<VaultData>>("vault", {});
   const rally = vault.rallyPoints?.trim();
   const channel = vault.pmrChannel?.trim();
+  const [gridDown] = useGridDown();
   return (
     <div>
       <h1>Act Now</h1>
+      <GridDownToggle />
       <section className="panel first-minute">
         <p className="kicker">First 60 seconds</p>
         <ol className="steps">
           <li>Make the scene safe, then deal with the life threat in front of you.</li>
-          <li>Call 999 or 112 and give the location first.</li>
+          {gridDown ? (
+            <li>No signal. Start the hands-on care on the card that matches the emergency. Call 999 or 112 only if a signal returns.</li>
+          ) : (
+            <li>Call 999 or 112 and give the location first. If phones are dead, switch to no-signal mode and start hands-on care.</li>
+          )}
           <li>Send someone for a kit, radio, or defibrillator if one is nearby.</li>
         </ol>
         <p>
@@ -461,11 +496,19 @@ function ActNowHub() {
           {" · "}
           PMR446: <strong>{channel || "No channel saved yet"}</strong>
         </p>
-        <div className="toolbar">
-          <a className="solid-btn" href="tel:999">Call 999</a>
-          <a className="ghost-btn" href="#/guide/uk-emergency-help">999 / Rescue</a>
-          <a className="ghost-btn" href="#/vault">Open Field Vault</a>
-        </div>
+        <SignalHelp>
+          <div className="toolbar">
+            <a className="solid-btn" href="tel:999">Call 999</a>
+            <a className="ghost-btn" href="#/guide/uk-emergency-help">999 / Rescue</a>
+            <a className="ghost-btn" href="#/vault">Open Field Vault</a>
+          </div>
+        </SignalHelp>
+        {gridDown && (
+          <div className="toolbar">
+            <a className="ghost-btn" href="#/vault">Open Field Vault</a>
+            <a className="ghost-btn" href="#/guide/prolonged-field-care">Prolonged field care</a>
+          </div>
+        )}
       </section>
       <div className="card-grid">
         {protocols.map((article) => (
@@ -475,12 +518,27 @@ function ActNowHub() {
             <p className="first-action">{ACT_FIRST[article.id] ?? article.summary}</p>
           </a>
         ))}
-        <a className="card" href="#/guide/uk-emergency-help">
-          <div className="meta"><span className="badge critical">critical</span></div>
-          <h3>999 / Rescue</h3>
-          <p className="first-action">Call 999 or 112. Give location, then say what happened.</p>
-        </a>
+        {ACT_GRID.map(([href, title, action]) => (
+          <a key={href} className="card" href={href}>
+            <div className="meta"><span className="badge critical">critical</span></div>
+            <h3>{title}</h3>
+            <p className="first-action">{action}</p>
+          </a>
+        ))}
+        {!gridDown && (
+          <a className="card" href="#/guide/uk-emergency-help">
+            <div className="meta"><span className="badge critical">critical</span></div>
+            <h3>999 / Rescue</h3>
+            <p className="first-action">Call 999 or 112. Give location, then say what happened.</p>
+          </a>
+        )}
       </div>
+      {gridDown && (
+        <details className="grid-down-secondary">
+          <summary>If a signal returns: 999 / Rescue</summary>
+          <p><a href="#/guide/uk-emergency-help">Open the 999 and rescue guide</a></p>
+        </details>
+      )}
     </div>
   );
 }
@@ -866,6 +924,7 @@ export default function App() {
         {domain === "medicine" && (
           <div className="toolbar">
             <a className="solid-btn" href="#/medical">Open medical library</a>
+            <a className="ghost-btn" href="#/guide/prolonged-field-care">Prolonged field care</a>
             <a className="ghost-btn" href="#/medicines">Medicines when supply stops</a>
             <a className="ghost-btn" href="#/guide/insulin-no-supply">Insulin with no supply</a>
             <a className="ghost-btn" href="#/guide/emergency-childbirth">Emergency childbirth</a>

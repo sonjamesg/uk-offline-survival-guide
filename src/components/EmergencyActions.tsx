@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { gridLabel } from "../lib/geo";
 import { markTourniquetNow, readTourniquetAt } from "../lib/tourniquet";
 import { assetUrl } from "../lib/assetUrl";
+import { useGridDown } from "../lib/gridDownMode";
 
 export function CallButton({ href, label, detail }: { href: string; label: string; detail: string }) {
   return (
@@ -48,17 +49,29 @@ export function TourniquetStartButton() {
 }
 
 export function BleedingActions({ photo = false }: { photo?: boolean }) {
+  const [gridDown] = useGridDown();
   return (
     <section className="emergency-first">
       <div className="callout critical">
-        <strong>GET HELP</strong>
-        Call 999 or 112 now for life-threatening bleeding. Keep pressing while the call connects.
+        <strong>{gridDown ? "HANDS-ON CARE" : "GET HELP"}</strong>
+        {gridDown
+          ? "No signal. Press hard on the wound now. Call 999 or 112 only if a signal returns."
+          : "Call 999 or 112 now for life-threatening bleeding. Keep pressing while the call connects."}
       </div>
       <div className="emergency-actions">
-        <CallButton href="tel:999" label="Call 999" detail="Ambulance" />
-        <CallButton href="tel:112" label="Call 112" detail="Emergency" />
+        {!gridDown && <CallButton href="tel:999" label="Call 999" detail="Ambulance" />}
+        {!gridDown && <CallButton href="tel:112" label="Call 112" detail="Emergency" />}
         <TourniquetStartButton />
       </div>
+      {gridDown && (
+        <details className="grid-down-secondary">
+          <summary>If a signal returns: call 999 or 112</summary>
+          <div className="emergency-actions">
+            <CallButton href="tel:999" label="Call 999" detail="Ambulance" />
+            <CallButton href="tel:112" label="Call 112" detail="Emergency" />
+          </div>
+        </details>
+      )}
       {photo && (
         <figure className="pressure-photo">
           <img src={assetUrl("/images/medical/direct-pressure.webp")} alt="Firm direct pressure on a bleeding wound" />

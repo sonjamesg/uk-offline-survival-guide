@@ -66,6 +66,27 @@ export const protocols: Article[] = [
           "Evacuate urgently. Tourniquet time matters, but uncontrolled bleeding matters more.",
         ],
       },
+      {
+        heading: "No ambulance coming",
+        body: [
+          "If phones are dead, keep treating. Call 999 or 112 only if a signal returns. Uncontrolled bleeding still kills in minutes.",
+        ],
+        steps: [
+          "Keep hard direct pressure on the bleeding point. If blood soaks through, add more cloth on top. Do not lift the first dressing.",
+          "Pack a deep limb, groin, or armpit wound with gauze or clean cloth down to the bleeding point, then hold pressure.",
+          "If a limb still pumps blood, apply a tourniquet at least 4 cm wide, 5–8 cm above the wound and not on a joint. Tighten until bleeding stops. Never use wire, cord, or a thin string.",
+          "Write the exact time. Do not loosen the tourniquet if no surgical care is available. Leave it uncovered.",
+          "Lay the casualty flat, raise the legs about 30 cm if injuries allow, and cover the whole body including the head. Cold blood clots poorly.",
+          "Every 15–30 minutes write pulse, breaths, AVPU, skin colour, and whether the dressing is soaking through. Give nothing by mouth if they are drowsy or may need surgery.",
+        ],
+        callouts: [
+          {
+            kind: "critical",
+            title: "DO NOT",
+            text: "Do not loosen a field tourniquet to restore circulation. Do not pack a chest, abdomen, or head wound the way you pack a limb. Do not pull out an embedded object.",
+          },
+        ],
+      },
     ],
   },
   {
@@ -123,6 +144,28 @@ export const protocols: Article[] = [
           "Infant: 5 back blows face-down along your forearm, then 5 chest thrusts with two fingers on the breastbone. Never abdominal thrusts on an infant.",
         ],
       },
+      {
+        heading: "No ambulance coming",
+        body: [
+          "If there is no phone signal and no defibrillator, CPR is still the care. Call 999 or 112 only if a signal returns.",
+        ],
+        steps: [
+          "If they are unresponsive and not breathing normally, start compressions now. Occasional gasps are not breathing.",
+          "If no AED exists, continue compressions. Hands-only CPR is better than waiting for equipment that is not coming.",
+          "Swap rescuers about every 2 minutes if more than one person can help. Keep interruptions to a few seconds.",
+          "Continue if the person shows signs of life, if the cause may reverse, or while a rescuer can still do effective compressions. Drowning, lightning, and hypothermia deserve longer efforts.",
+          "If you are alone, exhausted, and there is still no sign of life after prolonged efforts, stopping is a human limit. Stay with the person. Do not start CPR if injuries are obviously incompatible with life.",
+          "If breathing returns, open the airway, use the recovery position, keep them warm, and watch breathing. Be ready to restart CPR.",
+          "Choking: keep alternating 5 back blows and 5 thrusts until the object clears or they collapse, then start CPR. Look in the mouth only for an object you can see.",
+        ],
+        callouts: [
+          {
+            kind: "warning",
+            title: "WHEN HELP CANNOT COME",
+            text: "Do not stop because an ambulance is not coming. Do not delay compressions to search for a pulse. Do not leave a person who has started breathing again.",
+          },
+        ],
+      },
     ],
   },
   {
@@ -175,6 +218,20 @@ export const protocols: Article[] = [
             title: "FIELD TIP",
             text: "Heat exhaustion usually improves with rest, shade, and fluids within about 30 minutes. If it does not, or mental status changes, treat as heatstroke.",
           },
+        ],
+      },
+      {
+        heading: "No ambulance coming",
+        body: [
+          "If no rescue is coming, the treatment is still shelter, drying, insulation, or aggressive cooling. Call 999 or 112 only if a signal returns.",
+        ],
+        steps: [
+          "Hypothermia: get them out of wind and wet, replace wet clothes, insulate from the ground, and warm the trunk. Handle a severe casualty gently. Keep them horizontal if they are confused or no longer shivering.",
+          "If a cold casualty is fully alert and can swallow, give warm sweet drinks. If drowsy, give nothing by mouth. Do not use a hot bath or rub the limbs.",
+          "If a cold person is not breathing normally, start CPR and continue longer than usual. Do not assume death until they are warm and still unresponsive, unless injuries cannot be survived.",
+          "Heatstroke: cool first. Drench and fan, or immerse in cool water if safe. Ice packs to neck, armpits, and groin help. Stop immersion when thinking improves and the skin is no longer burning hot.",
+          "Give drinks only if they are fully alert. Confusion means nothing by mouth.",
+          "Log alertness, shivering or sweating, pulse, and breathing every 15–30 minutes. Keep watching for hours after they seem better.",
         ],
       },
     ],
@@ -241,6 +298,20 @@ export const protocols: Article[] = [
           },
         ],
       },
+      {
+        heading: "No ambulance coming",
+        body: [
+          "In heavy fallout, going outside to seek help can kill. Treat injuries inside the shelter. Call 999 or 112 only if a signal returns and it is safe to use it.",
+        ],
+        steps: [
+          "Stay shielded. The first hours carry the highest dose rate. A short trip outside in heavy fallout is more dangerous than delaying a journey.",
+          "Control severe bleeding with pressure, packing, or a wide tourniquet. Open the airway and start CPR if someone is not breathing normally.",
+          "Keep casualties warm. Shelter floors are cold, and injured people become hypothermic quickly.",
+          "Give oral rehydration only to people who are fully alert and can swallow. Use clean stored water.",
+          "Log pulse, breathing, alertness, and bleeding. Watch for vomiting and confusion, which can also follow a high radiation dose.",
+          "Leave shelter only for a life-saving move that cannot wait, and keep the time outside as short as possible.",
+        ],
+      },
     ],
   },
   {
@@ -300,6 +371,20 @@ export const protocols: Article[] = [
           },
         ],
       },
+      {
+        heading: "No ambulance coming",
+        body: [
+          "If phones are dead, unsafe water still causes diarrhoea, dehydration, and death. Treat the water, then treat fluid loss.",
+        ],
+        steps: [
+          "Do not drink untreated floodwater, and do not give it to a casualty.",
+          "If someone has diarrhoea or vomiting and can swallow, give oral rehydration in small sips: 1 litre clean water, 6 level teaspoons sugar, and ½ level teaspoon salt.",
+          "If they vomit, wait 10 minutes and restart with teaspoon sips. Keep giving fluid after each loose stool.",
+          "A drowsy, confused, or collapsed person needs the recovery position if breathing, warmth, and watching. Give nothing by mouth until they are fully alert.",
+          "Log urine colour and how often they pass urine. Dark urine or no urine for many hours means dehydration is worsening.",
+          "Call 999 or 112 only if a signal returns and the person is confused, collapsed, or a baby is floppy.",
+        ],
+      },
     ],
   },
   {
@@ -346,6 +431,20 @@ export const protocols: Article[] = [
           "Flash flood: move to higher ground immediately. Do not walk or drive through moving water. About 15 cm (6 inches) of fast water can knock an adult down; about 30–60 cm (1–2 feet) can float many vehicles.",
           "Thunderstorm: if you hear thunder, go indoors or into a hard-topped vehicle. Avoid lone trees, open ridges, and water.",
           "After any of these events, stay clear of downed lines, damaged structures, and contaminated floodwater.",
+        ],
+      },
+      {
+        heading: "No ambulance coming",
+        body: [
+          "After a storm, flood, or quake, rescue may be delayed for hours. Start first aid where you are. Call 999 or 112 only if a signal returns.",
+        ],
+        steps: [
+          "Make the scene as safe as you can, then treat life threats: severe bleeding, blocked airway, and people who are not breathing normally.",
+          "Do not move a person with a suspected spinal injury unless fire, flood, or collapse will kill them. If you must move them, log-roll as a unit and keep the head in line.",
+          "Keep injured people off cold wet ground and cover them. Hypothermia starts quickly after immersion or shock.",
+          "Sit a breathless casualty upright. Lay a shocked casualty flat and raise the legs if injuries allow.",
+          "Stay out of floodwater. If someone was immersed, get them dry, warm, and watched even if they seem recovered.",
+          "Log pulse, breathing, and alertness. Carry a casualty on a door or blanket stretcher only when staying put is more dangerous.",
         ],
       },
     ],

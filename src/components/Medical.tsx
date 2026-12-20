@@ -12,6 +12,9 @@ import { FilterBar } from "./FilterBar";
 import { BleedingActions } from "./EmergencyActions";
 import { assetUrl } from "../lib/assetUrl";
 import { CprTool } from "./FieldTools";
+import { GRID_DOWN, gridDownCare } from "../data/gridDown";
+import { useGridDown } from "../lib/gridDownMode";
+import { GridDownPanel, GridDownToggle, SignalHelp } from "./GridDownCare";
 
 const photos = medicalImages as Record<string, SpeciesImageMeta>;
 
@@ -47,6 +50,7 @@ export function MedicalLibrary() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<MedicalCategory | "">("");
   const [severity, setSeverity] = useState<Severity | "">("");
+  const [gridDown] = useGridDown();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -54,7 +58,11 @@ export function MedicalLibrary() {
       if (category && item.category !== category) return false;
       if (severity && item.severity !== severity) return false;
       if (!q) return true;
-      return `${item.name} ${item.summary} ${item.lookFor.join(" ")} ${item.whatToDo.join(" ")} ${item.callHelp}`
+      const care = GRID_DOWN[item.id];
+      const careText = care
+        ? `${care.position.join(" ")} ${care.handsOn.join(" ")} ${care.monitor.join(" ")} ${care.doNot.join(" ")} ${care.move.join(" ")}`
+        : "";
+      return `${item.name} ${item.summary} ${item.lookFor.join(" ")} ${item.whatToDo.join(" ")} ${item.callHelp} ${careText}`
         .toLowerCase()
         .includes(q);
     });
@@ -64,13 +72,24 @@ export function MedicalLibrary() {
     <div>
       <p className="kicker">UK first aid and illness</p>
       <h1>Medical Library</h1>
-      <p className="lede lede-short">Call 999 or 112 if life is at risk. First-aid self-help, not a substitute for professional care.</p>
+      <p className="lede lede-short">Call 999 or 112 if you have signal and life is at risk. If phones are dead, open a condition and use the grid-down care.</p>
+      <GridDownToggle />
+      <p><a className="ghost-btn" href="#/guide/prolonged-field-care">Prolonged field care and vital signs</a></p>
       <div className="toolbar medical-shortcuts compact-shortcuts">
         {emergencyShortcuts.slice(0, 4).map(([id, label]) => (
           <a key={id} className="ghost-btn" href={`#/medical/${id}`}>{label}</a>
         ))}
-        <a className="solid-btn" href="tel:999">Call 999</a>
+        {!gridDown && <a className="solid-btn" href="tel:999">Call 999</a>}
       </div>
+      {gridDown && (
+        <details className="grid-down-secondary">
+          <summary>If a signal returns: call 999 or 112</summary>
+          <div className="toolbar">
+            <a className="solid-btn" href="tel:999">Call 999</a>
+            <a className="ghost-btn" href="tel:112">Call 112</a>
+          </div>
+        </details>
+      )}
       <FilterBar
         query={query}
         onQuery={setQuery}
@@ -117,6 +136,7 @@ export function MedicalLibrary() {
 export function MedicalDetail({ id }: { id: string }) {
   const item = findMedicalEntry(id);
   const { zoom, setZoom } = useLightbox();
+  const [gridDown] = useGridDown();
   if (!item) return <p>Medical entry not found. <a href="#/medical">Return to the medical library</a>.</p>;
   const meta = photos[item.id];
   const related = item.relatedGuide ? findArticle(item.relatedGuide) : undefined;
@@ -130,20 +150,24 @@ export function MedicalDetail({ id }: { id: string }) {
   const nearby = medicalLibrary
     .filter((entry) => entry.category === item.category && entry.id !== item.id)
     .slice(0, 4);
+  const care = gridDownCare(item.id);
+  const help = item.id === "severe-bleeding" ? <BleedingActions photo /> : (
+    <div className="callout critical">
+      <strong>GET HELP</strong>
+      {item.callHelp} If you have any signal, call 999 or 112.
+      <div className="toolbar">
+        <a className="solid-btn" href="tel:999">Call 999</a>
+        <a className="ghost-btn" href="tel:112">Call 112</a>
+      </div>
+    </div>
+  );
 
   return (
     <article className="article plant-detail">
       <p className="kicker"><a href="#/medical">Medical library</a></p>
-      {item.id === "severe-bleeding" ? <BleedingActions photo /> : (
-        <div className="callout critical">
-          <strong>GET HELP</strong>
-          {item.callHelp}
-          <div className="toolbar">
-            <a className="solid-btn" href="tel:999">Call 999</a>
-            <a className="ghost-btn" href="tel:112">Call 112</a>
-          </div>
-        </div>
-      )}
+      <GridDownToggle />
+      {gridDown && care && <GridDownPanel care={care} name={item.name} />}
+      <SignalHelp>{help}</SignalHelp>
       {item.id === "cpr" && <CprTool compact />}
       <div className="meta">
         <span className={`badge ${severityClass(item.severity)}`}>{item.severity}</span>
@@ -151,6 +175,7 @@ export function MedicalDetail({ id }: { id: string }) {
       </div>
       <h1>{item.name}</h1>
       <p className="lede">{item.summary}</p>
+      {!gridDown && care && <GridDownPanel care={care} name={item.name} />}
       <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph for ${item.name}`}>
         <img className="plant-hero-photo" src={item.id === "severe-bleeding" ? assetUrl("/images/medical/direct-pressure.webp") : medicalImagePath(item.id)} alt={item.id === "severe-bleeding" ? "Direct pressure on a bleeding wound" : item.name} />
         <span>Tap to enlarge</span>

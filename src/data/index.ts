@@ -34,6 +34,8 @@ import { v6Guides, v6Sections } from "./v6";
 import { remedies, ailmentLabel } from "./remedies";
 import { boardGames, cardGames, riddles, spokenGames } from "./games";
 import { medicalLibrary } from "./medical";
+import { GRID_DOWN } from "./gridDown";
+import { prolongedCareGuide } from "./prolongedCare";
 import medicalImages from "./medical-images.json";
 import { medicineLibrary } from "./medicines";
 import medicineImages from "./medicine-images.json";
@@ -67,6 +69,7 @@ export const guides: Article[] = [
   ...v5Guides,
   ...radioGuides,
   ...v6Guides,
+  prolongedCareGuide,
 ];
 
 export const allArticles: Article[] = [...protocols, ...guides, ...playbooks];
@@ -256,8 +259,17 @@ export function buildSearchDocs(): SearchDoc[] {
         ...entry.lookFor,
         ...entry.whatToDo,
         ...entry.doNot,
+        ...(GRID_DOWN[entry.id]
+          ? [
+              ...GRID_DOWN[entry.id].position,
+              ...GRID_DOWN[entry.id].handsOn,
+              ...GRID_DOWN[entry.id].monitor,
+              ...GRID_DOWN[entry.id].doNot,
+              ...GRID_DOWN[entry.id].move,
+            ]
+          : []),
       ].join(" "),
-      tags: [entry.category, entry.severity, "medical", "first aid", "illness", "injury", "uk"],
+      tags: [entry.category, entry.severity, "medical", "first aid", "illness", "injury", "uk", "grid down", "no ambulance"],
     });
   }
 

@@ -1986,6 +1986,49 @@ button.map-sheet-toggle, .map-sheet-head, .map-mobile-ui { display: none; }
   .home-chip-groups .solid-btn { flex: 1 1 calc(50% - 0.4rem); }
 }
 
+.grid-down-toggle {
+  margin: 0.8rem 0 1rem;
+  max-width: 100%;
+}
+.grid-down-toggle.on {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--paper));
+}
+.grid-down-toggle .solid-btn,
+.grid-down-toggle .ghost-btn {
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+}
+.grid-down-care {
+  border: 1px solid var(--danger);
+  border-left-width: 4px;
+  background: color-mix(in srgb, var(--danger) 8%, var(--bg-2));
+  padding: 0.9rem 1rem 1rem;
+  margin: 0.8rem 0 1.1rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.grid-down-care h2 {
+  font-size: 1.2rem;
+  margin: 0.2rem 0 0.5rem;
+}
+.grid-down-care h3 {
+  font-size: 1rem;
+  margin: 0.9rem 0 0.35rem;
+}
+.grid-down-secondary {
+  margin: 0.7rem 0 1rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  max-width: 100%;
+}
+.grid-down-secondary summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
 @media print {
   .drawer-root, .update-toast { display: none !important; }
 }
