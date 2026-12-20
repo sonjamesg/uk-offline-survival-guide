@@ -37,6 +37,76 @@ import { ImporterPanel } from "./components/Importer";
 import { listImportedDocs, type ImportedDoc } from "./lib/imports";
 import type { SearchDoc } from "./data/types";
 
+const MENU_GROUPS = [
+  {
+    title: "Emergency & Medical",
+    links: [
+      ["#/act", "Act Now"],
+      ["#/medical", "Medical"],
+      ["#/medicines", "Medicines"],
+      ["#/hygiene", "Hygiene"],
+      ["#/guide/uk-emergency-help", "999 / Rescue"],
+    ],
+  },
+  {
+    title: "Foraging & Food",
+    links: [
+      ["#/plants", "Plants"],
+      ["#/fungi", "Fungi"],
+      ["#/coast", "Coast"],
+      ["#/freshwater", "Freshwater"],
+      ["#/cooking", "Cooking"],
+      ["#/growing", "Growing"],
+      ["#/storage", "Food storage"],
+    ],
+  },
+  {
+    title: "Off-Grid, Radio & Shelter",
+    links: [
+      ["#/map", "Tactical map"],
+      ["#/guide/offgrid-comms", "Comms"],
+      ["#/radio", "Radio"],
+      ["#/guide/offgrid-power-devices", "Power"],
+      ["#/survival", "Survival pack"],
+      ["#/winter", "Winter"],
+      ["#/security", "Security"],
+      ["#/scenarios", "Scenarios"],
+      ["#/coastal", "Coast & region"],
+    ],
+  },
+  {
+    title: "Essentials & Games",
+    links: [
+      ["#/essentials", "Essentials"],
+      ["#/encyclopedia", "Encyclopedia"],
+      ["#/remedies", "Remedies"],
+      ["#/games", "Games"],
+      ["#/playbooks", "Playbooks"],
+      ["#/library", "Library"],
+    ],
+  },
+  {
+    title: "Tools & Vault",
+    links: [
+      ["#/tools", "Tools"],
+      ["#/checklists", "Checklists"],
+      ["#/vault", "Vault"],
+      ["#/family-card", "Family card"],
+    ],
+  },
+] as const;
+
+function NavIcon({ name }: { name: "home" | "act" | "map" | "guides" | "tools" | "search" | "menu" }) {
+  const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (name === "home") return <svg {...common}><path d="M4 11.5 12 4l8 7.5" /><path d="M7 10.5V20h10v-9.5" /></svg>;
+  if (name === "act") return <svg {...common}><path d="M12 3v4" /><path d="M12 17v4" /><path d="M3 12h4" /><path d="M17 12h4" /><circle cx="12" cy="12" r="3.2" /></svg>;
+  if (name === "map") return <svg {...common}><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2Z" /><path d="M9 4v14" /><path d="M15 6v14" /></svg>;
+  if (name === "guides") return <svg {...common}><path d="M5 5h9a3 3 0 0 1 3 3v11H8a3 3 0 0 0-3 3V5Z" /><path d="M8 5v14" /></svg>;
+  if (name === "tools") return <svg {...common}><path d="M14.5 6.5a3.5 3.5 0 0 0-4.7 4.2L4 16.5 7.5 20l5.8-5.8a3.5 3.5 0 0 0 4.2-4.7l-2.2 2.2-1.8-1.8 2-2Z" /></svg>;
+  if (name === "search") return <svg {...common}><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>;
+  return <svg {...common}><path d="M5 7h14" /><path d="M5 12h14" /><path d="M5 17h14" /></svg>;
+}
+
 const ACT_NOW = [
   ["#/protocol/act-severe-bleeding", "Bleeding"],
   ["#/protocol/act-cpr-choking", "CPR & Choking"],
@@ -379,6 +449,7 @@ export default function App() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setInstallOpen(false);
     const focused =
       (parts[0] === "remedies" && parts[1]) ||
       (parts[0] === "games" && parts[2]);
@@ -426,10 +497,11 @@ export default function App() {
             <div>
             <p className="kicker">Offline UK and Ireland field manual</p>
             <h1>UK Offline Survival Guide</h1>
-            <p className="lede">
+            <p className="lede lede-full">
               A self-contained guide to surviving in Britain and Ireland, with a tactical map, off-grid comms, a medical library, medicines guidance, and coastal, freshwater, plant, and fungi libraries. Once loaded, it works with the internet gone.
             </p>
-            <div className="toolbar">
+            <p className="lede lede-short">Britain and Ireland, offline.</p>
+            <div className="toolbar home-actions">
               <a className="solid-btn" href="#/map">Tactical map</a>
               <a className="ghost-btn" href="#/guide/offgrid-comms">Off-grid comms</a>
               <a className="ghost-btn" href="#/radio">FM & AM radio</a>
@@ -449,13 +521,20 @@ export default function App() {
             </div>
             </div>
           </div>
+          <div className="home-quick">
+            <a className="solid-btn" href="#/map">Map</a>
+            <a className="ghost-btn" href="#/medical">Medical</a>
+            <a className="ghost-btn" href="#/plants">Plants</a>
+            <a className="ghost-btn" href="#/tools/wizard">Situation</a>
+          </div>
+          <button className="home-save-banner" type="button" onClick={() => setInstallOpen(true)}>Save to Phone</button>
           <OfflineBadge onSaveToPhone={() => setInstallOpen(true)} />
         </section>
         <div className="uk-help">
-          <a href="#/guide/uk-emergency-help"><strong>{profile.emergency}</strong>Life-threatening emergency</a>
-          <a href="#/guide/uk-emergency-help"><strong>Urgent care</strong>{profile.urgent}</a>
-          <a href="#/guide/uk-emergency-help"><strong>Rescue</strong>{profile.rescue}</a>
-          <a href="#/playbook/flood"><strong>Floods</strong>{profile.flood}</a>
+          <a href="#/guide/uk-emergency-help"><strong>{profile.emergency}</strong><span>Life-threatening emergency</span></a>
+          <a href="#/guide/uk-emergency-help"><strong>Urgent care</strong><span>{profile.urgent}</span></a>
+          <a href="#/guide/uk-emergency-help"><strong>Rescue</strong><span>{profile.rescue}</span></a>
+          <a href="#/playbook/flood"><strong>Floods</strong><span>{profile.flood}</span></a>
         </div>
         <section className="panel region-panel">
           <h2>{profile.label}</h2>
@@ -731,7 +810,8 @@ export default function App() {
     page = (
       <div>
         <h1>Reference Library</h1>
-        <p className="lede">Public-domain and open-license manuals bundled for offline reading. US agency leaflets are kept out of the main UK library. Historical texts are labelled; use the UK guides for current British practice.</p>
+        <p className="lede lede-full">Public-domain and open-license manuals bundled for offline reading. US agency leaflets are kept out of the main UK library. Historical texts are labelled; use the UK guides for current British practice.</p>
+        <p className="lede lede-short">Public-domain and open-license manuals, stored for offline reading.</p>
         <ImporterPanel onChange={setImports} />
         <div className="card-grid">
           {library.map((volume) => (
@@ -844,7 +924,8 @@ export default function App() {
             <span>SURVIVAL-DB · BRITAIN & IRELAND</span>
           </div>
         </a>
-        <button className="search-launch" onClick={() => setSearchOpen(true)}>
+        <button className="search-launch" onClick={() => setSearchOpen(true)} aria-label="Search">
+          <NavIcon name="search" />
           <span className="search-full">Search the offline corpus</span>
           <span className="search-short">Search</span>
           <kbd>Ctrl K</kbd>
@@ -860,7 +941,10 @@ export default function App() {
             {theme === "tactical" ? "Tactical" : theme === "daylight" ? "Daylight" : "Night"}
           </button>
           <button className="ghost-btn save-launch" type="button" aria-label="Save to Phone" onClick={() => setInstallOpen(true)}>Save</button>
-          <button className="ghost-btn menu-launch" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>Menu</button>
+          <button className="ghost-btn menu-launch" type="button" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+            <NavIcon name="menu" />
+            <span className="menu-label">Menu</span>
+          </button>
           <a className="solid-btn act-launch" href="#/act">Act Now</a>
         </div>
       </header>
@@ -877,14 +961,19 @@ export default function App() {
             </select>
           </label>
           <div className="toolbar">
-            <button className="ghost-btn" type="button" onClick={() => setTheme("tactical")}>Tactical</button>
-            <button className="ghost-btn" type="button" onClick={() => setTheme("daylight")}>Daylight</button>
-            <button className="ghost-btn" type="button" onClick={() => setTheme("night")}>Night</button>
-            <button className="solid-btn" type="button" onClick={() => { setMenuOpen(false); setInstallOpen(true); }}>Save to Phone</button>
+            <button className={theme === "tactical" ? "solid-btn" : "ghost-btn"} type="button" onClick={() => setTheme("tactical")}>Tactical</button>
+            <button className={theme === "daylight" ? "solid-btn" : "ghost-btn"} type="button" onClick={() => setTheme("daylight")}>Daylight</button>
+            <button className={theme === "night" ? "solid-btn" : "ghost-btn"} type="button" onClick={() => setTheme("night")}>Night</button>
+            <button className="solid-btn save-menu-btn" type="button" onClick={() => { setMenuOpen(false); setInstallOpen(true); }}>Save to Phone</button>
           </div>
           <nav className="mobile-menu-nav">
-            {nav.map(([href, label]) => (
-              <a key={href} href={href}>{label}</a>
+            {MENU_GROUPS.map((group) => (
+              <section key={group.title} className="menu-group">
+                <h2>{group.title}</h2>
+                {group.links.map(([href, label]) => (
+                  <a key={href} href={href}>{label}</a>
+                ))}
+              </section>
             ))}
           </nav>
         </div>
@@ -913,12 +1002,11 @@ export default function App() {
         {" "}Corpus: {allArticles.length} articles, {library.length} library volumes.
       </footer>
       <nav className="bottom-nav">
-        <a href="#/" className={parts.length === 0 ? "active" : ""}>Home</a>
-        <a href="#/map" className={parts[0] === "map" ? "active" : ""}>Map</a>
-        <a href="#/medical" className={parts[0] === "medical" || parts[0] === "medicines" ? "active" : ""}>Medical</a>
-        <a href="#/coastal" className={parts[0] === "coastal" || parts[0] === "cornwall" || parts[0] === "coast" || parts[0] === "freshwater" ? "active" : ""}>Coast</a>
-        <a href="#/act">Act</a>
-        <a href="#/tools">Tools</a>
+        <a href="#/" className={parts.length === 0 ? "active" : ""}><NavIcon name="home" /><span>Home</span></a>
+        <a href="#/act" className={parts[0] === "act" || parts[0] === "protocol" ? "active" : ""}><NavIcon name="act" /><span>Act Now</span></a>
+        <a href="#/map" className={parts[0] === "map" ? "active" : ""}><NavIcon name="map" /><span>Map</span></a>
+        <button type="button" className={menuOpen ? "active" : ""} onClick={() => setMenuOpen(true)}><NavIcon name="guides" /><span>Guides</span></button>
+        <a href="#/tools" className={parts[0] === "tools" || parts[0] === "checklists" || parts[0] === "vault" || parts[0] === "family-card" ? "active" : ""}><NavIcon name="tools" /><span>Tools</span></a>
       </nav>
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} docs={docs} />
       <SaveToPhoneModal open={installOpen} onClose={() => setInstallOpen(false)} />

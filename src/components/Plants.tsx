@@ -73,10 +73,11 @@ export function PlantLibrary() {
     <div>
       <p className="kicker">UK wild food and hazards</p>
       <h1>UK Wild Plant Library</h1>
-      <p className="lede">
+      <p className="lede lede-full">
         Illustrated greens, herbs, berries, trees, coastal plants, seaweeds, and deadly lookalikes for Britain and Ireland.
         Identify the plant and the dangerous lookalike before eating anything. Photographs are bundled for offline use.
       </p>
+      <p className="lede lede-short">Identify the plant and the deadly lookalike before eating anything.</p>
       <div className="plant-filters panel">
         <input
           type="search"

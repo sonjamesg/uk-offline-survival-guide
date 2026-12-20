@@ -14,11 +14,12 @@ export function EssentialsHub({ region, sectionId }: { region: RegionId; section
     <div>
       <p className="kicker">Fifty essential topics</p>
       <h1>{section ? section.title : "UK & Ireland Survival Encyclopedia"}</h1>
-      <p className="lede">
+      <p className="lede lede-full">
         {section
           ? section.blurb
           : "Craft, food, fieldcraft, medical care, and reference tables. These pages add depth beside the earlier guides. They do not replace them."}
       </p>
+      <p className="lede lede-short">{section ? section.blurb : "Craft, food, fieldcraft, and reference tables for Britain and Ireland."}</p>
       <section className="panel region-panel">
         <h2>{profile.label}</h2>
         <p>{profile.climate}</p>
@@ -26,9 +27,12 @@ export function EssentialsHub({ region, sectionId }: { region: RegionId; section
         <p><strong>Rescue:</strong> {profile.rescue}</p>
       </section>
       <div className="filters">
-        <a className="ghost-btn" href="#/essentials">All sections</a>
+        <a className="ghost-btn" href="#/essentials"><span className="chip-full">All sections</span><span className="chip-short">All</span></a>
         {v6Sections.map((item) => (
-          <a key={item.id} className="ghost-btn" href={`#/essentials/${item.id}`}>{item.title}</a>
+          <a key={item.id} className="ghost-btn" href={`#/essentials/${item.id}`}>
+            <span className="chip-full">{item.title}</span>
+            <span className="chip-short">{item.id === "craft" ? "Craft" : item.id === "food" ? "Food" : item.id === "field" ? "Wildlife" : item.id === "medical" ? "Medical" : "Reference"}</span>
+          </a>
         ))}
       </div>
       {!section && (

@@ -60,14 +60,15 @@ export function MedicalLibrary() {
     <div>
       <p className="kicker">UK first aid and illness</p>
       <h1>Medical Library</h1>
-      <p className="lede">
+      <p className="lede lede-full">
         Photographed help for injury and illness: what to look for, what you can do, what not to do, and when to call 999 or NHS 111.
         Photographs are bundled for offline use. This is first-aid self-help, not a substitute for professional care.
       </p>
+      <p className="lede lede-short">First-aid self-help. Call 999 or 112 if life is at risk. Not a substitute for professional care.</p>
       <div className="callout critical">
         <strong>LIFE-THREATENING EMERGENCY</strong>
-        Call 999 or 112 for severe bleeding, not breathing, choking, chest pain, stroke signs, anaphylaxis, or a person who is collapsing.
-        Use NHS 111 for urgent advice that is not immediately life-threatening.
+        <span className="lede-full">Call 999 or 112 for severe bleeding, not breathing, choking, chest pain, stroke signs, anaphylaxis, or a person who is collapsing. Use NHS 111 for urgent advice that is not immediately life-threatening.</span>
+        <span className="lede-short">Call 999 or 112 now. Use NHS 111 if it is not immediately life-threatening.</span>
       </div>
       <div className="toolbar medical-shortcuts">
         {emergencyShortcuts.map(([id, label]) => (

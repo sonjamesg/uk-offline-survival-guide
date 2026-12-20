@@ -32,22 +32,14 @@ export function RemediesLibrary({ focusId }: { focusId?: string }) {
     <div>
       <p className="kicker">UK herbs, with limits</p>
       <h1>Natural & Herbal Remedies</h1>
-      <p className="lede">
+      <p className="lede lede-full">
         Preparation ratios and ailment lookups for common British and Irish plants. These are traditional self-help notes, not a substitute for medicine, a midwife, or emergency care.
       </p>
+      <p className="lede lede-short">Traditional self-help notes. Not a substitute for medicine or emergency care.</p>
       <div className="callout critical">
         <strong>CRITICAL WARNING</strong>
-        Herbs do not replace insulin, antibiotics, inhalers, or emergency treatment. If someone is struggling to breathe, bleeding heavily, confused, or getting worse, call 999 or 112.
-      </div>
-      <h2>Preparation methods</h2>
-      <div className="card-grid">
-        {remedyMethods.map((method) => (
-          <article className="card" key={method.id}>
-            <h3>{method.title}</h3>
-            <p>{method.ratio}</p>
-            <ul className="bullets">{method.steps.map((step) => <li key={step}>{step}</li>)}</ul>
-          </article>
-        ))}
+        <span className="lede-full">Herbs do not replace insulin, antibiotics, inhalers, or emergency treatment. If someone is struggling to breathe, bleeding heavily, confused, or getting worse, call 999 or 112.</span>
+        <span className="lede-short">Herbs do not replace emergency treatment. Call 999 or 112 if someone is getting worse.</span>
       </div>
       <h2>Ailment and plant lookup</h2>
       <div className="plant-filters panel">
@@ -64,7 +56,17 @@ export function RemediesLibrary({ focusId }: { focusId?: string }) {
         </div>
         <p className="mono">{filtered.length} of {remedies.length} remedies</p>
       </div>
-      <div className="card-grid">
+      <h2>Preparation methods</h2>
+      <div className="card-grid method-grid">
+        {remedyMethods.map((method) => (
+          <article className="card" key={method.id}>
+            <h3>{method.title}</h3>
+            <p>{method.ratio}</p>
+            <ul className="bullets">{method.steps.map((step) => <li key={step}>{step}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <div className="card-grid remedy-results">
         {filtered.map((item) => (
           <article className="panel" key={item.id} id={item.id}>
             <h3>{item.name}</h3>

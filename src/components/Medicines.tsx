@@ -44,15 +44,17 @@ export function MedicinesLibrary() {
     <div>
       <p className="kicker">No-supply pharmaceuticals</p>
       <h1>Medicines When Supply Stops</h1>
-      <p className="lede">
+      <p className="lede lede-full">
         What people who depend on insulin, steroids, inhalers, heart medicines, and other pharmaceuticals can actually do if the pharmacy is gone.
         Photographs are bundled for offline use. This is preparedness guidance, not a substitute for a prescriber or pharmacist.
       </p>
+      <p className="lede lede-short">Preparedness guidance if the pharmacy is gone. Not a substitute for a prescriber.</p>
       <div className="callout critical">
         <strong>NO HOMEMADE INSULIN</strong>
-        There is no food, herb, or kitchen process that replaces insulin in type 1 diabetes. Missing insulin can cause ketoacidosis within hours.
+        <span className="lede-full">There is no food, herb, or kitchen process that replaces insulin in type 1 diabetes. Missing insulin can cause ketoacidosis within hours.</span>
+        <span className="lede-short">Nothing replaces insulin. Missing it can cause ketoacidosis within hours.</span>
       </div>
-      <div className="toolbar">
+      <div className="toolbar chip-strip">
         <a className="ghost-btn" href="#/guide/medicines-no-supply">When medicines run out</a>
         <a className="ghost-btn" href="#/guide/insulin-no-supply">Insulin when there is no supply</a>
         <a className="ghost-btn" href="#/guide/critical-medicines">Medicines you must not stop</a>

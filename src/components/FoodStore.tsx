@@ -70,7 +70,7 @@ export function FoodStoreList() {
         </div>
         <p className="mono">{filtered.length} of {storageFoods.length} foods</p>
       </div>
-      <div className="card-grid">
+      <div className="card-grid food-grid">
         {filtered.map((food) => (
           <article key={food.id} className="card storage-card">
             <div className="meta"><span>{storageCategoryLabel[food.category]}</span></div>

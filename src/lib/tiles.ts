@@ -46,10 +46,10 @@ function tileInCover(z: number, x: number, y: number) {
   });
 }
 
-export const MAP_STYLES: Array<{ id: MapStyle; label: string }> = [
-  { id: "topo", label: "All-Terrain Topo" },
-  { id: "streets", label: "Roads & Streets" },
-  { id: "satellite", label: "Satellite / Terrain Hybrid" },
+export const MAP_STYLES: Array<{ id: MapStyle; label: string; short: string }> = [
+  { id: "topo", label: "All-Terrain Topo", short: "Topo" },
+  { id: "streets", label: "Roads & Streets", short: "Roads" },
+  { id: "satellite", label: "Satellite / Terrain Hybrid", short: "Satellite" },
 ];
 
 export const OFFLINE_AREAS: Array<{ name: string; lat: number; lon: number }> = [

@@ -152,13 +152,15 @@ function InstallBody() {
       <p>
         Persistent storage: {state.persisted == null ? "unknown" : state.persisted ? "granted" : "not granted yet"}
       </p>
-      <p>
+      <p className="lede-full">
         Android and iPhone browsers usually grant persistent storage only after the app is added to the Home Screen. “Not granted yet” before that is normal. The service worker cache, including the cached size and item count above, is already what keeps the guide available offline.
       </p>
+      <p className="lede-short">“Not granted yet” is normal until the app is on the Home Screen. The offline cache is already active.</p>
       {state.installNote && <p className="install-feedback">{state.installNote}</p>}
-      <p className="disclaimer">
+      <p className="disclaimer lede-full">
         Locking storage asks the phone not to evict the cached guides when space runs low. It does not upload anything.
       </p>
+      <p className="disclaimer lede-short">Locking storage keeps the offline cache on this phone. Nothing is uploaded.</p>
     </div>
   );
 }

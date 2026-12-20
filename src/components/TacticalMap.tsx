@@ -323,7 +323,7 @@ export function TacticalMap({ region }: { region: RegionId }) {
       <p className="lede">
         Topographic terrain, roads, footpaths, and contours for Britain and Ireland. A bundled overview works offline. Download a local terrain pack for street, lane, and footpath detail.
       </p>
-      <div className="map-toolbar">
+      <div className="map-toolbar map-jump">
         <label>
           Jump to
           <input list="map-places" value={jump} onChange={(event) => setJump(event.target.value)} placeholder="Town or region" />
@@ -346,17 +346,19 @@ export function TacticalMap({ region }: { region: RegionId }) {
       <div className="map-style-switch" role="group" aria-label="Map style">
         {MAP_STYLES.map((item) => (
           <button key={item.id} className={style === item.id ? "solid-btn" : "ghost-btn"} onClick={() => { setStyle(item.id); setPackStyle(item.id); }}>
-            {item.label}
+            <span className="style-full">{item.label}</span>
+            <span className="style-short">{item.short}</span>
           </button>
         ))}
         <button className={trueColour ? "solid-btn" : "ghost-btn"} onClick={() => setTrueColour((value) => !value)}>
-          {trueColour ? "True Colour Map" : "Night Filter"}
+          <span className="style-full">{trueColour ? "True Colour Map" : "Night Filter"}</span>
+          <span className="style-short">{trueColour ? "Colour" : "Night"}</span>
         </button>
       </div>
       <p className="map-hint">Drag to pan. Pinch or use + and − to zoom from the whole of Britain and Ireland down to streets, lanes, and footpaths. Drop pin, then tap the map.</p>
       <div className="map-layout">
         <div className={`map-stage ${trueColour ? "true-colour" : "dim-map"}`}>
-          <div className="map-readout mono">
+          <div className={`map-readout mono ${cursor || measure.length ? "" : "idle"}`}>
             {cursor ? `${formatCoord(cursor.lat, cursor.lon)} · ${gridLabel(cursor.lat, cursor.lon)}` : "Move across the map for latitude, longitude, and grid reference."}
             <br />
             {measureText}
@@ -473,7 +475,7 @@ export function TacticalMap({ region }: { region: RegionId }) {
       <section className="panel" id="terrain-pack">
         <h2>Download Offline Terrain Pack</h2>
         <p>While online, save high-detail terrain, roads, and footpaths for an area onto this device. Offline, the bundled UK and Ireland overview still draws, and cached tiles fill in streets and contours. Missing close-up tiles are magnified from the nearest cached terrain tile.</p>
-        <div className="map-toolbar">
+        <div className="map-toolbar map-pack-toolbar">
           <label>Find a town
             <input
               list="terrain-areas"
