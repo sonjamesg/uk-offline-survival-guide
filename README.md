@@ -7,7 +7,7 @@ Offline-first survival encyclopedia, scenario playbook, wild-plant library, and 
 ```bash
 npm install
 npm run fetch-plants   # refresh bundled Wikimedia plant photographs
-npm run fetch-species  # refresh bundled fungi, coast, medical, and medicine photographs
+npm run fetch-species  # refresh bundled fungi, coast, freshwater, medical, and medicine photographs
 npm run fetch-tiles    # refresh the bundled UK and Ireland zoom 5–8 terrain overview
 npm run ingest         # refresh the bundled public-domain / open-license library
 npm run build
@@ -32,12 +32,14 @@ npm run dev
 - An off-grid power guide for UK solar, power banks, LiFePO4 stations, and long-battery devices
 - A Save to Phone install card for iPhone and Android, with persistent offline storage
 - A coastal and regional hub with photographed fish and shellfish, fishing rigs, baits, tides, and preservation, including Newquay detail
+- Sanitation, winter heat, home security, barter, inland fishing, livestock, field repairs, and extreme-scenario guides
+- An inland freshwater library with photographed trout, perch, pike, carp, roach, eel, and signal crayfish
 - A UK mushroom library with deadly lookalikes and side-by-side comparisons
 - Zero-power cooking, clay and pit ovens, improvised grills, treeless Cornwall fuels, and fast Cornish survival crops
 - DIY field tools, flint and scrap blades, hafted axes, and sharpening without a shop stone
 - Long-term food storage, Mylar packing, home canning, UK bulk buying, seawater distillation, and Cornish sea salt
 - Theme-aware SVG field diagrams for ovens, tools, solar charging, stoves, rigs, filters, shelters, first aid, house water, and 12V solar
-- Interactive tools: water calculator, Morse signaler, knot guide, checklists, decision wizard, field vault
+- Interactive tools: water calculator, Morse signaler, knot guide, ration calculator, sun and tide estimator, CPR metronome, unit and grid converter, checklists, decision wizard, field vault, and a printable family emergency card
 - A local reference library ingested at build time from Project Gutenberg, Internet Archive public-domain scans, Wikipedia, and Wikibooks
 - An offline importer for your own PDF, TXT, and Markdown manuals
 

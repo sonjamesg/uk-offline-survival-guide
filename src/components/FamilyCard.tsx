@@ -1,0 +1,86 @@
+import { useEffect, useState } from "react";
+import { loadJson } from "../lib/storage";
+import { loadPins } from "../lib/pins";
+import { gridLabel } from "../lib/geo";
+import type { VaultData } from "./Vault";
+
+const emptyVault: VaultData = {
+  notes: "",
+  rallyPoints: "",
+  radio: "",
+  bookmarks: [],
+  familyContacts: "",
+  medicalIds: "",
+  pmrChannel: "",
+  checkIn: "",
+  gridRefs: "",
+};
+
+export function FamilyCardPage() {
+  const [vault, setVault] = useState<VaultData>(() => ({ ...emptyVault, ...loadJson("vault", emptyVault) }));
+  const [pinLines, setPinLines] = useState<string[]>([]);
+
+  useEffect(() => {
+    setVault({ ...emptyVault, ...loadJson("vault", emptyVault) });
+    loadPins()
+      .then((pins) => {
+        setPinLines(
+          pins.slice(0, 8).map((pin) => `${pin.title || "Pin"}: ${pin.grid || gridLabel(pin.lat, pin.lon)}`),
+        );
+      })
+      .catch(() => setPinLines([]));
+  }, []);
+
+  return (
+    <div className="family-card-page">
+      <div className="no-print">
+        <p className="kicker">Paper backup</p>
+        <h1>Family Emergency Card</h1>
+        <p className="lede">
+          This sheet prints in black and white from the details saved in the Field Vault and the tactical map. Fill the vault first, then print. Keep a copy where a dead battery cannot hide it.
+        </p>
+        <div className="toolbar">
+          <button className="solid-btn" onClick={() => window.print()}>Print 1-page family card</button>
+          <a className="ghost-btn" href="#/vault">Edit vault details</a>
+        </div>
+      </div>
+      <article className="family-card">
+        <header>
+          <h1>UK Offline Survival Guide — Family Emergency Card</h1>
+          <p>Printed {new Date().toLocaleDateString("en-GB")}. Keep with the household. Emergency: 999 or 112.</p>
+        </header>
+        <section>
+          <h2>Family contacts</h2>
+          <p>{vault.familyContacts || "Add names, phone numbers, and meeting contacts in the Field Vault."}</p>
+        </section>
+        <section>
+          <h2>Blood types, allergies, medicines</h2>
+          <p>{vault.medicalIds || "Add blood types, allergies, and regular medicines in the Field Vault."}</p>
+        </section>
+        <section>
+          <h2>Rally points</h2>
+          <p>{vault.rallyPoints || "Add a home rally point and a fallback rally point in the Field Vault."}</p>
+        </section>
+        <section>
+          <h2>Radio check-in</h2>
+          <p><strong>PMR446 channel:</strong> {vault.pmrChannel || "Not set"}</p>
+          <p><strong>3-3-3 schedule:</strong> {vault.checkIn || "Not set. Example: channel 3, 3 minutes past each hour, 3 tries."}</p>
+          <p><strong>Other radio notes:</strong> {vault.radio || "None saved."}</p>
+        </section>
+        <section>
+          <h2>Key grid references</h2>
+          <p>{vault.gridRefs || "Add home, rally, and water grid references in the Field Vault."}</p>
+          {pinLines.length > 0 && (
+            <ul>
+              {pinLines.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+          )}
+        </section>
+        <section>
+          <h2>Household notes</h2>
+          <p>{vault.notes || "No extra notes saved."}</p>
+        </section>
+      </article>
+    </div>
+  );
+}

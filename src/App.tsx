@@ -16,13 +16,16 @@ import { loadTheme, saveTheme, type ThemeMode } from "./lib/storage";
 import { loadRegion, regionProfile, saveRegion, REGIONS, type RegionId } from "./lib/region";
 import { TacticalMap } from "./components/TacticalMap";
 import { ChecklistTool, MorseTool, WaterTool, WizardTool } from "./components/Tools";
+import { ConvertTool, CprTool, RationTool, SunTool } from "./components/FieldTools";
+import { FamilyCardPage } from "./components/FamilyCard";
+import { HomesteadHub, HygieneHub, ScenariosHub, SecurityHub, WinterHub } from "./components/BibleHubs";
 import { KnotGuide } from "./components/Knots";
 import { toggleBookmark, VaultPage } from "./components/Vault";
 import { PlantDetail, PlantLibrary } from "./components/Plants";
-import { CoastDetail, CoastLibrary, FungusDetail, FungiLibrary } from "./components/Species";
+import { CoastDetail, CoastLibrary, FreshwaterDetail, FreshwaterLibrary, FungusDetail, FungiLibrary } from "./components/Species";
 import { MedicalDetail, MedicalLibrary } from "./components/Medical";
 import { MedicineDetail, MedicinesLibrary } from "./components/Medicines";
-import { CookingHub, CornwallHub, GrowingHub } from "./components/Cornwall";
+import { CoastalHub, CookingHub, GrowingHub } from "./components/Coastal";
 import { FoodStoreList, StorageHub } from "./components/FoodStore";
 import { FieldDiagram } from "./components/Diagrams";
 import { SaveToPhoneCard, SaveToPhoneModal } from "./components/InstallApp";
@@ -208,7 +211,7 @@ function OfflineBadge({ onSaveToPhone }: { onSaveToPhone: () => void }) {
         <span className="badge ok">cache</span>
       </div>
       <p>
-        {corpusStats.guides} guides · {corpusStats.medical} medical entries · {corpusStats.medicines} medicine groups · {corpusStats.plants} plants · {corpusStats.fungi} fungi · {corpusStats.coast} coastal species · {corpusStats.manuals} manuals
+        {corpusStats.guides} guides · {corpusStats.medical} medical entries · {corpusStats.medicines} medicine groups · {corpusStats.plants} plants · {corpusStats.fungi} fungi · {corpusStats.coast} coastal species · {corpusStats.freshwater} freshwater species · {corpusStats.manuals} manuals
       </p>
       <p className="mono">{storage}</p>
       <div className="toolbar">
@@ -267,7 +270,7 @@ function SearchModal({
               <option value="playbook">Playbooks</option>
             <option value="plant">Plants</option>
             <option value="fungus">Fungi</option>
-            <option value="coast">Coast</option>
+            <option value="coast">Coast & freshwater</option>
             <option value="medical">Medical</option>
             <option value="medicine">Medicines</option>
             <option value="manual">Manuals</option>
@@ -370,6 +373,11 @@ export default function App() {
     ["#/medical", "Medical"],
     ["#/medicines", "Medicines"],
     ["#/coastal", "Coast"],
+    ["#/freshwater", "Freshwater"],
+    ["#/hygiene", "Hygiene"],
+    ["#/winter", "Winter"],
+    ["#/security", "Security"],
+    ["#/scenarios", "Scenarios"],
     ["#/guide/offgrid-comms", "Comms"],
     ["#/guide/offgrid-power-devices", "Power"],
     ["#/cooking", "Cooking"],
@@ -396,7 +404,7 @@ export default function App() {
             <p className="kicker">Offline UK and Ireland field manual</p>
             <h1>UK Offline Survival Guide</h1>
             <p className="lede">
-              A self-contained guide to surviving in Britain and Ireland, with a tactical map, off-grid comms, a medical library, medicines guidance, and coastal, plant, and fungi libraries. Once loaded, it works with the internet gone.
+              A self-contained guide to surviving in Britain and Ireland, with a tactical map, off-grid comms, a medical library, medicines guidance, and coastal, freshwater, plant, and fungi libraries. Once loaded, it works with the internet gone.
             </p>
             <div className="toolbar">
               <a className="solid-btn" href="#/map">Tactical map</a>
@@ -406,6 +414,9 @@ export default function App() {
               <a className="ghost-btn" href="#/medical">Medical library</a>
               <a className="ghost-btn" href="#/medicines">Medicines & insulin</a>
               <a className="ghost-btn" href="#/coastal">Coast & region</a>
+              <a className="ghost-btn" href="#/hygiene">Hygiene</a>
+              <a className="ghost-btn" href="#/winter">Winter</a>
+              <a className="ghost-btn" href="#/scenarios">Scenarios</a>
               <a className="ghost-btn" href="#/tools/wizard">What is your situation?</a>
             </div>
             </div>
@@ -488,7 +499,35 @@ export default function App() {
           </a>
           <a className="card" href="#/coast">
             <h3>Coastal Fish & Shellfish</h3>
-            <p>Fifteen photographed species with marks, bait, and season.</p>
+            <p>Photographed shore species with marks, bait, and season.</p>
+          </a>
+          <a className="card" href="#/freshwater">
+            <h3>Inland Fish & Crayfish</h3>
+            <p>Trout, perch, pike, carp, roach, eels, and signal crayfish.</p>
+          </a>
+          <a className="card" href="#/hygiene">
+            <h3>Sanitation & Hygiene</h3>
+            <p>Twin-bucket toilets, soap, laundry, care hygiene, and pest-proof stores.</p>
+          </a>
+          <a className="card" href="#/winter">
+            <h3>Winter Without Power</h3>
+            <p>One-room heat, carbon monoxide rules, and freeze protection.</p>
+          </a>
+          <a className="card" href="#/security">
+            <h3>Security & Barter</h3>
+            <p>Door hardening, light discipline, trade, and mutual aid.</p>
+          </a>
+          <a className="card" href="#/homestead">
+            <h3>Livestock & Field Repairs</h3>
+            <p>Hens, rabbits, pets, bicycles, boots, and field glues.</p>
+          </a>
+          <a className="card" href="#/scenarios">
+            <h3>Extreme Scenarios</h3>
+            <p>Fallout, chemical smoke, floods, heatwave, and bug-in or bug-out.</p>
+          </a>
+          <a className="card" href="#/family-card">
+            <h3>Family Emergency Card</h3>
+            <p>Print a one-page paper backup from the Field Vault.</p>
           </a>
           <a className="card" href="#/checklists">
             <h3>Checklists</h3>
@@ -517,7 +556,7 @@ export default function App() {
       </div>
     );
   } else if (parts[0] === "encyclopedia") {
-    const domain = parts[1];
+    const domain = parts[1] === "cornwall" ? "coastal" : parts[1];
     const list = domain ? guides.filter((article) => article.domain === domain) : guides;
     page = (
       <div>
@@ -651,6 +690,10 @@ export default function App() {
     page = <CoastDetail id={parts[1]} />;
   } else if (parts[0] === "coast") {
     page = <CoastLibrary />;
+  } else if (parts[0] === "freshwater" && parts[1]) {
+    page = <FreshwaterDetail id={parts[1]} />;
+  } else if (parts[0] === "freshwater") {
+    page = <FreshwaterLibrary />;
   } else if (parts[0] === "medical" && parts[1]) {
     page = <MedicalDetail id={parts[1]} />;
   } else if (parts[0] === "medical") {
@@ -662,7 +705,7 @@ export default function App() {
   } else if (parts[0] === "map") {
     page = <TacticalMap region={region} />;
   } else if (parts[0] === "coastal" || parts[0] === "cornwall") {
-    page = <CornwallHub region={region} />;
+    page = <CoastalHub region={region} />;
   } else if (parts[0] === "cooking") {
     page = <CookingHub />;
   } else if (parts[0] === "growing") {
@@ -671,10 +714,20 @@ export default function App() {
     page = <FoodStoreList />;
   } else if (parts[0] === "storage") {
     page = <StorageHub />;
-  } else if (parts[0] === "tools" && parts[1] === "water") page = <WaterTool />;
+  } else if (parts[0] === "hygiene") page = <HygieneHub />;
+  else if (parts[0] === "winter") page = <WinterHub region={region} />;
+  else if (parts[0] === "security") page = <SecurityHub />;
+  else if (parts[0] === "homestead") page = <HomesteadHub />;
+  else if (parts[0] === "scenarios") page = <ScenariosHub region={region} />;
+  else if (parts[0] === "family-card") page = <FamilyCardPage />;
+  else if (parts[0] === "tools" && parts[1] === "water") page = <WaterTool />;
   else if (parts[0] === "tools" && parts[1] === "morse") page = <MorseTool />;
   else if (parts[0] === "tools" && parts[1] === "knots") page = <KnotGuide />;
   else if (parts[0] === "tools" && parts[1] === "wizard") page = <WizardTool />;
+  else if (parts[0] === "tools" && parts[1] === "ration") page = <RationTool />;
+  else if (parts[0] === "tools" && parts[1] === "sun") page = <SunTool region={region} />;
+  else if (parts[0] === "tools" && parts[1] === "cpr") page = <CprTool />;
+  else if (parts[0] === "tools" && parts[1] === "convert") page = <ConvertTool />;
   else if (parts[0] === "tools") {
     page = (
       <div>
@@ -686,6 +739,11 @@ export default function App() {
           <a className="card" href="#/guide/field-tools-blades"><h3>Field tools & sharpening</h3><p>Flint, scrap blades, hafting, and honing without a stone.</p></a>
           <a className="card" href="#/tools/wizard"><h3>Decision wizard</h3><p>What is your situation right now?</p></a>
           <a className="card" href="#/checklists"><h3>Checklists</h3><p>Bags, stockpile, first aid.</p></a>
+          <a className="card" href="#/tools/ration"><h3>Ration calculator</h3><p>Staples, calories, and water for 7–365 days.</p></a>
+          <a className="card" href="#/tools/sun"><h3>Sun, moon & tides</h3><p>Sunrise, solar noon, daylight, and spring or neap tendency.</p></a>
+          <a className="card" href="#/tools/cpr"><h3>CPR & casualty timers</h3><p>110 BPM metronome, tourniquet time, and vitals log.</p></a>
+          <a className="card" href="#/tools/convert"><h3>Units & OS grid</h3><p>Metric conversions and 6- or 8-figure grid references.</p></a>
+          <a className="card" href="#/family-card"><h3>Family emergency card</h3><p>Print a one-page paper backup.</p></a>
           <a className="card" href="#/vault"><h3>Field vault</h3><p>Notes, radio, backup.</p></a>
         </div>
       </div>
@@ -748,7 +806,7 @@ export default function App() {
         <a href="#/" className={parts.length === 0 ? "active" : ""}>Home</a>
         <a href="#/map" className={parts[0] === "map" ? "active" : ""}>Map</a>
         <a href="#/medical" className={parts[0] === "medical" || parts[0] === "medicines" ? "active" : ""}>Medical</a>
-        <a href="#/coastal" className={parts[0] === "coastal" || parts[0] === "cornwall" || parts[0] === "coast" ? "active" : ""}>Coast</a>
+        <a href="#/coastal" className={parts[0] === "coastal" || parts[0] === "cornwall" || parts[0] === "coast" || parts[0] === "freshwater" ? "active" : ""}>Coast</a>
         <a href="#/act">Act</a>
         <a href="#/tools">Tools</a>
       </nav>

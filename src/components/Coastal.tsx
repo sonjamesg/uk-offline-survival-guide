@@ -1,10 +1,10 @@
-import { coastSpecies, cookingGuides, cornwallGuides, fungi, growingGuides } from "../data";
+import { coastSpecies, cookingGuides, coastalGuides, fungi, growingGuides } from "../data";
 import { coastImagePath } from "../data/coast";
 import { fungusImagePath } from "../data/fungi";
 import { regionProfile, type RegionId } from "../lib/region";
 import { FieldDiagram } from "./Diagrams";
 
-export function CornwallHub({ region }: { region: RegionId }) {
+export function CoastalHub({ region }: { region: RegionId }) {
   const profile = regionProfile(region);
   return (
     <div>
@@ -12,7 +12,7 @@ export function CornwallHub({ region }: { region: RegionId }) {
       <h1>Coastal & Regional Survival</h1>
       <p className="lede">
         Shorecraft for Britain and Ireland: fishing, baits, Atlantic tide and swell, fish preservation,
-        and photographed species. The detailed mark notes below come from Newquay and north Cornwall, and the same tide rules apply on other exposed coasts.
+        and photographed species for Britain and Ireland. Some mark notes use Newquay and north Cornwall as a worked example; the same tide rules apply on other exposed coasts.
       </p>
       <section className="panel region-panel">
         <h2>{profile.label}</h2>
@@ -26,7 +26,7 @@ export function CornwallHub({ region }: { region: RegionId }) {
         Check tide, swell, and an exit before you step onto a ledge or estuary flat. If someone is cut off or in the water, call 999 and ask for the Coastguard.
       </div>
       <div className="card-grid">
-        {cornwallGuides.map((article) => (
+        {coastalGuides.map((article) => (
           <a key={article.id} className="card" href={`#/guide/${article.id}`}>
             <div className="meta"><span className={`badge ${article.severity}`}>{article.severity}</span></div>
             <h3>{article.title}</h3>
@@ -35,7 +35,7 @@ export function CornwallHub({ region }: { region: RegionId }) {
         ))}
         <a className="card" href="#/coast">
           <h3>Fish & shellfish library</h3>
-          <p>{coastSpecies.length} photographed Cornish species with marks, bait, and season.</p>
+          <p>{coastSpecies.length} photographed coastal species with marks, bait, and season.</p>
         </a>
         <a className="card" href="#/guide/uk-coastal-foraging">
           <h3>Coastal plants & seaweed</h3>
@@ -43,7 +43,7 @@ export function CornwallHub({ region }: { region: RegionId }) {
         </a>
         <a className="card" href="#/guide/seawater-still-salt">
           <h3>Seawater stills & sea salt</h3>
-          <p>Distil drinking water and harvest Cornish sea salt. Do not drink seawater.</p>
+          <p>Distil drinking water and harvest sea salt. Do not drink seawater.</p>
         </a>
       </div>
       <h2>Species on this coast</h2>
@@ -129,6 +129,10 @@ export function GrowingHub({ region }: { region: RegionId }) {
       </div>
     </div>
   );
+}
+
+export function CornwallHub({ region }: { region: RegionId }) {
+  return <CoastalHub region={region} />;
 }
 
 export function FungiHubPreview() {

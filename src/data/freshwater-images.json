@@ -1,0 +1,72 @@
+{
+  "brown-trout": {
+    "id": "brown-trout",
+    "file": "/images/freshwater/brown-trout.webp",
+    "sourceTitle": "Brown_Trout_(Salmo_trutta)_(53678765394).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brown_Trout_(Salmo_trutta)_(53678765394).jpg",
+    "artist": "USFWS Mountain Prairie",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 18822
+  },
+  "perch": {
+    "id": "perch",
+    "file": "/images/freshwater/perch.webp",
+    "sourceTitle": "Perca_fluviatilis_-_Perche_commune_-_European_perch_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perca_fluviatilis_-_Perche_commune_-_European_perch_(cropped).jpg",
+    "artist": "Gilles San Martin",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "bytes": 63366
+  },
+  "pike": {
+    "id": "pike",
+    "file": "/images/freshwater/pike.webp",
+    "sourceTitle": "Esox_lucius_ZOO_1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esox_lucius_ZOO_1.jpg",
+    "artist": "Jik jik",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 88726
+  },
+  "carp": {
+    "id": "carp",
+    "file": "/images/freshwater/carp.webp",
+    "sourceTitle": "File:Common carp.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_carp.jpg",
+    "artist": "USFWS",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 26158
+  },
+  "roach": {
+    "id": "roach",
+    "file": "/images/freshwater/roach.webp",
+    "sourceTitle": "Rutilusrutilus38cm_2143x1060.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rutilusrutilus38cm_2143x1060.JPG",
+    "artist": "Viridiflavus",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "bytes": 67450
+  },
+  "european-eel": {
+    "id": "european-eel",
+    "file": "/images/freshwater/european-eel.webp",
+    "sourceTitle": "Anguilla_anguilla.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anguilla_anguilla.jpg",
+    "artist": "GerardM",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 30382
+  },
+  "signal-crayfish": {
+    "id": "signal-crayfish",
+    "file": "/images/freshwater/signal-crayfish.webp",
+    "sourceTitle": "File:Pacifastacus leniusculus 01 by-dpc.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pacifastacus_leniusculus_01_by-dpc.jpg",
+    "artist": "David Perez",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "bytes": 91532
+  }
+}

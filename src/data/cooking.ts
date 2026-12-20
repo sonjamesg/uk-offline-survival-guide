@@ -63,7 +63,7 @@ export const cookingGuides: Article[] = [
     id: "treeless-cornwall-fuel",
     kind: "guide",
     domain: "cooking",
-    title: "Stage 2 — Cooking When Gas Runs Out in Treeless Cornwall",
+    title: "Stage 2 — Cooking When Gas Runs Out on Treeless Coasts",
     summary:
       "Rocket stoves, gorse, driftwood, hedgerow fuel, hayboxes, and a cardboard solar oven for a county with little woodland.",
     severity: "high",

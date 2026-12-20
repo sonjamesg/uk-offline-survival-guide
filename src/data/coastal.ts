@@ -1,10 +1,10 @@
 import type { Article } from "./types";
 
-export const cornwallGuides: Article[] = [
+export const coastalGuides: Article[] = [
   {
     id: "cornish-sea-fishing",
     kind: "guide",
-    domain: "cornwall",
+    domain: "coastal",
     title: "How to Fish the North Cornish Coast",
     summary:
       "Improvised handlines, mackerel feathers, sliding floats off rock marks, and running ledgers for Newquay beaches and the Gannel.",
@@ -107,7 +107,7 @@ export const cornwallGuides: Article[] = [
   {
     id: "cornish-coastal-baits",
     kind: "guide",
-    domain: "cornwall",
+    domain: "coastal",
     title: "Free Cornish Coastal Baits",
     summary:
       "How to gather lugworm, ragworm, peeler crab, limpets, mussels, razorfish, mackerel strip, and sandeel without wrecking the shore.",
@@ -164,7 +164,7 @@ export const cornwallGuides: Article[] = [
   {
     id: "north-cornwall-tides",
     kind: "guide",
-    domain: "cornwall",
+    domain: "coastal",
     title: "North Cornwall Tide, Swell & Shellfish Safety",
     summary:
       "Spring ranges of 6–7 m and more, groundswell on rock ledges, cut-off coves, rip currents, and shellfish warnings after rain.",
@@ -224,7 +224,7 @@ export const cornwallGuides: Article[] = [
   {
     id: "fish-preservation",
     kind: "guide",
-    domain: "cornwall",
+    domain: "coastal",
     title: "Gutting, Filleting & Zero-Fridge Fish Preservation",
     summary:
       "Bleed and iki-jime, gut and fillet, then dry-salt, brine, wind-dry, or cold-smoke fish when there is no fridge.",
@@ -288,3 +288,6 @@ export const cornwallGuides: Article[] = [
     ],
   },
 ];
+
+/** @deprecated Use coastalGuides. Kept so older imports still resolve. */
+export const cornwallGuides = coastalGuides;

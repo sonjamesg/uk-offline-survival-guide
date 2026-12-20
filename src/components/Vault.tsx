@@ -9,6 +9,11 @@ export interface VaultData {
   rallyPoints: string;
   radio: string;
   bookmarks: string[];
+  familyContacts: string;
+  medicalIds: string;
+  pmrChannel: string;
+  checkIn: string;
+  gridRefs: string;
 }
 
 const emptyVault: VaultData = {
@@ -16,6 +21,11 @@ const emptyVault: VaultData = {
   rallyPoints: "",
   radio: "",
   bookmarks: [],
+  familyContacts: "",
+  medicalIds: "",
+  pmrChannel: "",
+  checkIn: "",
+  gridRefs: "",
 };
 
 export function safeBookmarkHref(href: string) {
@@ -104,14 +114,27 @@ export function VaultPage() {
       <p className="kicker">Personal</p>
       <h1>Field Notes & Offline Vault</h1>
       <p className="lede">Notes stay on this device. Export a backup before you change phones or clear storage.</p>
+      <div className="toolbar">
+        <a className="solid-btn" href="#/family-card">Print 1-page family emergency card</a>
+      </div>
       <div className="grid-2">
         <section className="panel">
           <h2>Notes</h2>
           <textarea value={vault.notes} onChange={(e) => setVault({ ...vault, notes: e.target.value })} />
+          <h2>Family contacts</h2>
+          <textarea value={vault.familyContacts} onChange={(e) => setVault({ ...vault, familyContacts: e.target.value })} placeholder="Names, phone numbers, who collects the children" />
+          <h2>Blood types, allergies, medicines</h2>
+          <textarea value={vault.medicalIds} onChange={(e) => setVault({ ...vault, medicalIds: e.target.value })} placeholder="Blood group, allergies, regular medicines" />
           <h2>Rally points</h2>
           <textarea value={vault.rallyPoints} onChange={(e) => setVault({ ...vault, rallyPoints: e.target.value })} />
+          <h2>Key grid references</h2>
+          <textarea value={vault.gridRefs} onChange={(e) => setVault({ ...vault, gridRefs: e.target.value })} placeholder="Home, rally point, water source" />
         </section>
         <section className="panel">
+          <h2>PMR446 channel</h2>
+          <input type="text" value={vault.pmrChannel} onChange={(e) => setVault({ ...vault, pmrChannel: e.target.value })} placeholder="e.g. channel 8" />
+          <h2>3-3-3 check-in schedule</h2>
+          <textarea value={vault.checkIn} onChange={(e) => setVault({ ...vault, checkIn: e.target.value })} placeholder="Channel, minutes past the hour, number of tries" />
           <h2>Local radio frequencies</h2>
           <textarea value={vault.radio} onChange={(e) => setVault({ ...vault, radio: e.target.value })} />
           <h2>Bookmarks</h2>

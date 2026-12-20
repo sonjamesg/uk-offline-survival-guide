@@ -39,6 +39,14 @@ const libraries = {
     minCount: 18,
     preferPhoto: true,
   },
+  freshwater: {
+    source: path.join(root, "src/data/freshwater.ts"),
+    outDir: path.join(root, "public/images/freshwater"),
+    metaPath: path.join(root, "src/data/freshwater-images.json"),
+    publicPrefix: "/images/freshwater",
+    minCount: 7,
+    preferPhoto: true,
+  },
 };
 
 const medicalQueries = {

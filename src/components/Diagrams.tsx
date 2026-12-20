@@ -33,6 +33,13 @@ const titles: Record<string, string> = {
   "bevel-angle": "Knife bevel at 15–20 degrees and axe bevel at 25–30 degrees",
   "mug-hone": "Honing a blade on the unglazed ring of a mug",
   "solar-chain": "Solar panel charging a power bank before the phone or laptop",
+  "twin-bucket": "Twin-bucket toilet: urine apart from covered solids",
+  "pit-latrine": "Slit-trench latrine sited downhill from water",
+  "tippy-tap": "Foot-operated tippy-tap handwashing station",
+  "room-tent": "Tent pitched inside one sealed room",
+  "door-bar": "Internal door bar and window track wedge",
+  "fallout-room": "Inner-room fallout shelter with mass on the outside walls",
+  "bike-puncture": "Bicycle puncture: find the hole, patch the tube, seat the tyre",
 };
 
 function Frame({ id, children }: { id: string; children: ReactNode }) {
@@ -659,6 +666,138 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={486} y={96}>Phone / laptop</Label>
         <Label x={40} y={292}>Panel to battery, then battery to the device.</Label>
         <Label x={40} y={322}>A cloud drops panel voltage and resets a direct USB-C charge.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "twin-bucket") {
+    return (
+      <Frame id={id}>
+        <rect x="70" y="78" width="200" height="200" rx="12" className="diagram-fill" />
+        <rect x="370" y="78" width="200" height="200" rx="12" className="diagram-accent-fill" />
+        <rect x="58" y="58" width="224" height="28" rx="6" className="diagram-stroke" />
+        <rect x="358" y="58" width="224" height="28" rx="6" className="diagram-stroke" />
+        <path d="M110 210 H230" className="diagram-accent" />
+        <path d="M410 150 H530 M410 180 H530 M410 210 H530" className="diagram-stroke" />
+        <Label x={170} y={48} anchor="middle">Urine</Label>
+        <Label x={470} y={48} anchor="middle">Solids</Label>
+        <Label x={170} y={250} anchor="middle">Lid on</Label>
+        <Label x={470} y={250} anchor="middle">Sawdust, ash or peat</Label>
+        <Label x={70} y={318}>Keep the buckets apart. Cover solids after every use.</Label>
+        <Label x={70} y={344}>Empty urine daily, well away from drinking water.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "pit-latrine") {
+    return (
+      <Frame id={id}>
+        <path d="M40 250 C140 210 220 230 320 180 C430 126 520 140 610 90" className="diagram-stroke" />
+        <path d="M470 70 C500 96 528 108 560 104" className="diagram-accent" />
+        <Label x={478} y={58}>Stream or well</Label>
+        <rect x="150" y="168" width="150" height="92" className="diagram-fill" />
+        <path d="M150 168 H300" className="diagram-accent" />
+        <path d="M168 196 H282 M168 220 H282" className="diagram-stroke" />
+        <Label x={156} y={156}>Slit trench, 60 cm</Label>
+        <Label x={318} y={214}>Soil cover</Label>
+        <path d="M300 250 H470" className="diagram-danger" />
+        <Label x={318} y={274}>30 m+ downhill</Label>
+        <Label x={48} y={318}>Never dig uphill of the water you drink.</Label>
+        <Label x={48} y={344}>Cover each use. Close the pit when waste is 30 cm from the top.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "tippy-tap") {
+    return (
+      <Frame id={id}>
+        <path d="M180 40 V300" className="diagram-stroke" />
+        <path d="M180 70 H340" className="diagram-stroke" />
+        <rect x="300" y="78" width="70" height="110" rx="10" className="diagram-accent-fill" />
+        <path d="M335 188 V230" className="diagram-accent" />
+        <path d="M250 250 H420" className="diagram-stroke" />
+        <path d="M180 250 H250" className="diagram-stroke" />
+        <path d="M250 250 L210 300" className="diagram-accent" />
+        <ellipse cx="335" cy="268" rx="54" ry="16" className="diagram-fill" />
+        <Label x={384} y={120}>Bottle of clean water</Label>
+        <Label x={384} y={214}>Water runs when tipped</Label>
+        <Label x={70} y={292}>Foot pedal</Label>
+        <Label x={400} y={300}>Catch basin</Label>
+        <Label x={70} y={338}>Soap hangs beside the tap, not in the mud.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "room-tent") {
+    return (
+      <Frame id={id}>
+        <rect x="48" y="48" width="544" height="250" className="diagram-stroke" />
+        <rect x="70" y="70" width="70" height="90" className="diagram-fill" />
+        <path d="M70 70 H140 M70 115 H140" className="diagram-stroke" />
+        <Label x={78} y={64}>Curtain</Label>
+        <path d="M210 250 L320 92 L430 250 Z" className="diagram-accent-fill" />
+        <path d="M292 250 V196 H348 V250" className="diagram-stroke" />
+        <rect x="250" y="258" width="140" height="18" className="diagram-fill" />
+        <Label x={320} y={84} anchor="middle">Tent or blanket shelter</Label>
+        <Label x={250} y={292}>Insulation under the bedding</Label>
+        <Label x={470} y={150}>Door shut</Label>
+        <path d="M500 168 V250" className="diagram-stroke" />
+        <Label x={64} y={328}>Heat one room. Seal draughts. Keep a small air gap in the tent.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "door-bar") {
+    return (
+      <Frame id={id}>
+        <rect x="80" y="40" width="220" height="270" className="diagram-stroke" />
+        <rect x="108" y="168" width="164" height="22" className="diagram-accent-fill" />
+        <rect x="96" y="156" width="22" height="46" className="diagram-fill" />
+        <rect x="262" y="156" width="22" height="46" className="diagram-fill" />
+        <circle cx="250" cy="140" r="8" className="diagram-fill" />
+        <Label x={118} y={132}>Bar in brackets</Label>
+        <Label x={118} y={250}>Hinge side bolted</Label>
+        <rect x="380" y="70" width="180" height="200" className="diagram-stroke" />
+        <rect x="392" y="82" width="156" height="80" className="diagram-fill" />
+        <rect x="400" y="168" width="140" height="16" className="diagram-accent-fill" />
+        <Label x={392} y={210}>Wedge in the track</Label>
+        <Label x={80} y={338}>Leave one escape route that opens from the inside.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "fallout-room") {
+    return (
+      <Frame id={id}>
+        <rect x="40" y="40" width="560" height="250" className="diagram-stroke" />
+        <rect x="40" y="40" width="560" height="28" className="diagram-fill" />
+        <rect x="40" y="40" width="36" height="250" className="diagram-fill" />
+        <rect x="564" y="40" width="36" height="250" className="diagram-fill" />
+        <rect x="200" y="110" width="240" height="140" className="diagram-accent-fill" />
+        <Label x={320} y={188} anchor="middle">Inner room</Label>
+        <Label x={250} y={32}>Fallout on the roof</Label>
+        <Label x={86} y={160}>Mass</Label>
+        <Label x={500} y={160}>Mass</Label>
+        <Label x={48} y={318}>Centre of the building, away from windows and the roof.</Label>
+        <Label x={48} y={344}>Stay 48–72 hours unless told to leave. Wash with soap and water.</Label>
+      </Frame>
+    );
+  }
+
+  if (id === "bike-puncture") {
+    return (
+      <Frame id={id}>
+        <circle cx="170" cy="170" r="92" className="diagram-stroke" />
+        <circle cx="170" cy="170" r="58" className="diagram-fill" />
+        <circle cx="170" cy="170" r="10" className="diagram-accent-fill" />
+        <path d="M248 118 L286 92" className="diagram-danger" />
+        <Label x={292} y={90}>Hole</Label>
+        <rect x="360" y="78" width="210" height="70" rx="8" className="diagram-fill" />
+        <Label x={376} y={120}>Patch on a roughened tube</Label>
+        <rect x="360" y="176" width="210" height="70" rx="8" className="diagram-accent-fill" />
+        <Label x={376} y={218}>Seat the bead, then inflate</Label>
+        <Label x={48} y={318}>Remove glass or thorn from the tyre before the new tube goes in.</Label>
+        <Label x={48} y={344}>A pinched tube punctures again on the first ride.</Label>
       </Frame>
     );
   }

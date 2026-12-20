@@ -14,7 +14,14 @@ import { playbooks } from "./playbooks";
 import { selfSufficiencyGuides } from "./selfsufficiency";
 import { checklists } from "./checklists";
 import { ukGuides } from "./uk";
-import { cornwallGuides } from "./cornwall";
+import { coastalGuides, cornwallGuides } from "./coastal";
+import { sanitationGuides } from "./sanitation";
+import { winterGuides } from "./winter";
+import { securityGuides } from "./security";
+import { homesteadGuides } from "./homestead";
+import { catastropheGuides } from "./catastrophe";
+import { freshwaterSpecies } from "./freshwater";
+import freshwaterImages from "./freshwater-images.json";
 import { cookingGuides } from "./cooking";
 import { growingGuides } from "./growing";
 import { storageGuides } from "./storage";
@@ -26,10 +33,11 @@ import medicalImages from "./medical-images.json";
 import { medicineLibrary } from "./medicines";
 import medicineImages from "./medicine-images.json";
 
-export { plants, fungi, coastSpecies, checklists, protocols, playbooks };
-export { plantImages, fungiImages, coastImages, medicalImages, medicineImages };
+export { plants, fungi, coastSpecies, freshwaterSpecies, checklists, protocols, playbooks };
+export { plantImages, fungiImages, coastImages, freshwaterImages, medicalImages, medicineImages };
 export { medicalLibrary, medicineLibrary };
-export { cornwallGuides, cookingGuides, growingGuides, storageGuides, storageFoods, seawaterGuides };
+export { coastalGuides, cornwallGuides, cookingGuides, growingGuides, storageGuides, storageFoods, seawaterGuides };
+export { sanitationGuides, winterGuides, securityGuides, homesteadGuides, catastropheGuides };
 
 export const guides: Article[] = [
   ...medicineGuides,
@@ -38,12 +46,17 @@ export const guides: Article[] = [
   ...foodNavGuides,
   ...selfSufficiencyGuides,
   ...ukGuides,
-  ...cornwallGuides,
+  ...coastalGuides,
   ...cookingGuides,
   ...growingGuides,
   ...storageGuides,
   ...seawaterGuides,
   ...commsGuides,
+  ...sanitationGuides,
+  ...winterGuides,
+  ...securityGuides,
+  ...homesteadGuides,
+  ...catastropheGuides,
 ];
 
 export const allArticles: Article[] = [...protocols, ...guides, ...playbooks];
@@ -56,7 +69,11 @@ export const domains = [
   { id: "food", title: "Food & Foraging", blurb: "UK wild plants, fungi, coast, and deadly lookalikes." },
   { id: "navigation", title: "Navigation & Signalling", blurb: "OS and Irish grids, rescue, off-grid radio, and being found." },
   { id: "selfsufficiency", title: "Self-Sufficiency", blurb: "Garden, portable solar, cordage, field tools, community." },
-  { id: "cornwall", title: "Coastal & Regional", blurb: "UK and Ireland coasts, tides, baits, and regional hazards." },
+  { id: "coastal", title: "Coastal & Regional", blurb: "UK and Ireland coasts, tides, baits, and regional hazards." },
+  { id: "sanitation", title: "Sanitation & Hygiene", blurb: "Twin-bucket toilets, soap, laundry, care hygiene, and pest-proof stores." },
+  { id: "winter", title: "Winter Without Power", blurb: "One-room heat, carbon monoxide rules, and freeze-proof plumbing." },
+  { id: "security", title: "Security & Barter", blurb: "Door hardening, light discipline, trade goods, and street mutual aid." },
+  { id: "scenarios", title: "Extreme Scenarios", blurb: "Fallout, chemical smoke, floods, heatwave, and bug-in or bug-out." },
   { id: "cooking", title: "Zero-Power Cooking", blurb: "Fuel, clay and pit ovens, rocket stoves, haybox, and cold food." },
   { id: "growing", title: "Survival Crops", blurb: "Fast calories, with notes for each UK and Irish region." },
   { id: "storage", title: "Food Storage", blurb: "Long-life staples, Mylar, canning, and UK bulk buying." },
@@ -168,7 +185,7 @@ export function buildSearchDocs(): SearchDoc[] {
       id: species.id,
       title: species.commonName,
       kind: "coast",
-      domain: "cornwall",
+      domain: "coastal",
       severity: "routine",
       href: `#/coast/${species.id}`,
       summary: `${species.scientificName}. ${species.marks}`,
@@ -185,6 +202,31 @@ export function buildSearchDocs(): SearchDoc[] {
         ...species.lookalikeNotes,
       ].join(" "),
       tags: [species.kind, "cornwall", "newquay", "fishing", "shellfish", "coast"],
+    });
+  }
+
+  for (const species of freshwaterSpecies) {
+    docs.push({
+      id: `freshwater-${species.id}`,
+      title: species.commonName,
+      kind: "coast",
+      domain: "food",
+      severity: species.id === "european-eel" || species.id === "signal-crayfish" ? "high" : "routine",
+      href: `#/freshwater/${species.id}`,
+      summary: `${species.scientificName}. ${species.marks}`,
+      text: [
+        species.scientificName,
+        species.habitat,
+        species.marks,
+        species.bait,
+        species.seasonNote,
+        species.legalSafety,
+        species.preparation,
+        species.warning,
+        ...species.identification,
+        ...species.lookalikeNotes,
+      ].join(" "),
+      tags: [species.kind, "freshwater", "fishing", "river", "canal", "uk", "ireland"],
     });
   }
 
@@ -267,6 +309,11 @@ export function buildSearchDocs(): SearchDoc[] {
     ["wizard-tool", "Scenario Decision Wizard", "#/tools/wizard", "what is your situation triage"],
     ["vault-tool", "Field Notes & Offline Vault", "#/vault", "notes rally radio backup"],
     ["map-tool", "UK & Ireland Tactical Map", "#/map", "offline map pins grid reference distance bearing"],
+    ["ration-tool", "Food & Water Ration Calculator", "#/tools/ration", "stockpile rice pasta oats beans litres kcal how long will my stock last"],
+    ["sun-tool", "Sun, Daylight, Moon & Tide Estimator", "#/tools/sun", "sunrise sunset solar noon daylight moon spring neap tide true south"],
+    ["cpr-tool", "CPR Metronome & Casualty Timers", "#/tools/cpr", "cpr 110 bpm tourniquet vitals avpu pulse breathing"],
+    ["convert-tool", "Field Units & OS Grid Converter", "#/tools/convert", "celsius fahrenheit miles gallons psi bar os grid irish grid"],
+    ["family-card", "Print 1-Page Family Emergency Card", "#/family-card", "print family contacts blood type allergies rally pmr446 3-3-3 grid"],
   ] as const;
 
   for (const [id, title, href, text] of tools) {
@@ -313,6 +360,7 @@ export const corpusStats = {
   plants: plants.length,
   fungi: fungi.length,
   coast: coastSpecies.length,
+  freshwater: freshwaterSpecies.length,
   medical: medicalLibrary.length,
   medicines: medicineLibrary.length,
   manuals: library.length,

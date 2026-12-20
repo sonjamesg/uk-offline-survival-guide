@@ -923,6 +923,23 @@ button.map-sheet-toggle, .map-sheet-head { display: none; }
   .hero-logo { width: 4.8rem; height: 4.8rem; }
 }
 
+.cpr-panel.beat { outline: 3px solid var(--accent); }
+.cpr-panel.breath { outline: 3px solid var(--danger); }
+.cpr-count { font-family: "IBM Plex Mono", monospace; font-size: 2rem; margin: 0.4rem 0; }
+.family-card { display: grid; gap: 0.8rem; }
+.family-card section { border: 1px solid var(--line); padding: 0.7rem 0.8rem; }
+.family-card h2 { margin-top: 0; font-size: 1rem; }
+.family-card p, .family-card li { white-space: pre-wrap; }
+
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .topbar, .sidenav, .bottom-nav, .act-strip, .footer, .no-print, .search-launch, .mode-btn { display: none !important; }
+  .layout, .main, .app-shell { display: block; padding: 0; margin: 0; }
+  .family-card, .family-card section { border-color: #000; background: #fff; color: #000; }
+  .family-card { break-inside: avoid; }
+  a { color: #000; text-decoration: none; }
+}
+
 @media (max-width: 640px) {
   .table-wrap { display: none; }
   .table-cards { display: block; }

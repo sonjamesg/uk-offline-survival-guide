@@ -5,7 +5,7 @@ export const growingGuides: Article[] = [
     id: "cornwall-fast-crops",
     kind: "guide",
     domain: "growing",
-    title: "Ultra-Fast & No-Cook Crops for Cornwall",
+    title: "Ultra-Fast & No-Cook Crops for Mild South-West Coasts",
     summary:
       "Sprouts, microgreens, radishes, salad leaves, spinach, sea beet, spring onions, and peas that crop quickly in a mild maritime garden.",
     severity: "routine",
@@ -50,7 +50,7 @@ export const growingGuides: Article[] = [
     id: "cornwall-staple-crops",
     kind: "guide",
     domain: "growing",
-    title: "High-Calorie & Year-Round Cornish Staples",
+    title: "High-Calorie & Year-Round Staples for Mild Coasts",
     summary:
       "Early potatoes, turnips, kohl rabi, beans, courgettes, kale, sprouting broccoli, and Jerusalem artichokes for calories through a Cornish year.",
     severity: "routine",
@@ -97,7 +97,7 @@ export const growingGuides: Article[] = [
     id: "cornwall-growing-tactics",
     kind: "guide",
     domain: "growing",
-    title: "Cornwall Growing Tactics",
+    title: "Growing Tactics for Wind, Salt Spray & Wet Coasts",
     summary:
       "Windbreaks, salt-spray protection, rainwater, container calorie planning, and seed saving without power.",
     severity: "routine",
