@@ -7,6 +7,7 @@ import {
   PIN_CATEGORIES,
   demoPins,
   loadPins,
+  parseImportedPins,
   pinExport,
   savePins,
   type PinCategory,
@@ -88,6 +89,7 @@ export function TacticalMap({ region }: { region: RegionId }) {
   const [detail, setDetail] = useState<DetailPreset>("contours");
   const [packStyle, setPackStyle] = useState<MapStyle>("topo");
   const [tileMessage, setTileMessage] = useState("");
+  const [pinImportMessage, setPinImportMessage] = useState("");
   const [progress, setProgress] = useState(0);
   const [downloading, setDownloading] = useState(false);
   const [stats, setStats] = useState({ count: 0, bytes: 0 });
@@ -614,14 +616,27 @@ export function TacticalMap({ region }: { region: RegionId }) {
                   const file = event.target.files?.[0];
                   if (!file) return;
                   file.text().then((text) => {
-                    const parsed = JSON.parse(text) as { pins?: TacticalPin[] };
-                    if (!parsed.pins) return;
-                    persist([...pins.filter((pin) => !parsed.pins?.some((item) => item.id === pin.id)), ...parsed.pins]);
+                    try {
+                      const parsed = parseImportedPins(JSON.parse(text));
+                      if (parsed.error) {
+                        setPinImportMessage(parsed.error);
+                        return;
+                      }
+                      persist([...pins.filter((pin) => !parsed.pins.some((item) => item.id === pin.id)), ...parsed.pins]);
+                      setPinImportMessage(
+                        parsed.skipped
+                          ? `Imported ${parsed.pins.length} pins. Skipped ${parsed.skipped} rows with bad coordinates, categories, or text.`
+                          : `Imported ${parsed.pins.length} pins.`,
+                      );
+                    } catch {
+                      setPinImportMessage("Could not read that pin file.");
+                    }
                   });
                 }}
               />
             </label>
           </div>
+          {pinImportMessage && <p>{pinImportMessage}</p>}
           <p className="disclaimer">Shareable export leaves out supply caches and demo pins. Keep cache locations on this device unless you mean to share them.</p>
         </aside>
       </div>

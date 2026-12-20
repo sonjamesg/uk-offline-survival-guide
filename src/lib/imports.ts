@@ -4,6 +4,7 @@ export interface ImportedDoc {
   kind: "pdf" | "txt" | "md";
   text: string;
   importedAt: string;
+  note?: string;
 }
 
 const DB_NAME = "survival-db-imports";
@@ -56,14 +57,17 @@ export async function deleteImportedDoc(id: string): Promise<void> {
   });
 }
 
-async function extractPdfText(file: File): Promise<string> {
+export const MAX_PDF_PAGES = 80;
+
+async function extractPdfText(file: File): Promise<{ text: string; pageCount: number; pagesRead: number; truncated: boolean }> {
   const pdfjs = await import("pdfjs-dist");
   const worker = await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
   pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
   const data = new Uint8Array(await file.arrayBuffer());
   const pdf = await pdfjs.getDocument({ data }).promise;
   const pages: string[] = [];
-  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+  const pagesRead = Math.min(pdf.numPages, MAX_PDF_PAGES);
+  for (let pageNumber = 1; pageNumber <= pagesRead; pageNumber += 1) {
     const page = await pdf.getPage(pageNumber);
     const content = await page.getTextContent();
     const text = content.items
@@ -73,16 +77,26 @@ async function extractPdfText(file: File): Promise<string> {
       .trim();
     if (text) pages.push(text);
   }
-  return pages.join("\n\n");
+  return {
+    text: pages.join("\n\n"),
+    pageCount: pdf.numPages,
+    pagesRead,
+    truncated: pdf.numPages > pagesRead,
+  };
 }
 
 export async function importLocalFile(file: File): Promise<ImportedDoc> {
   const lower = file.name.toLowerCase();
   let kind: ImportedDoc["kind"];
   let text = "";
+  let note: string | undefined;
   if (lower.endsWith(".pdf")) {
     kind = "pdf";
-    text = await extractPdfText(file);
+    const extracted = await extractPdfText(file);
+    text = extracted.text;
+    if (extracted.truncated) {
+      note = `This PDF has ${extracted.pageCount} pages. Only the first ${extracted.pagesRead} pages were imported, so a huge file cannot freeze the browser.`;
+    }
   } else if (lower.endsWith(".md") || lower.endsWith(".txt") || file.type.startsWith("text/")) {
     kind = lower.endsWith(".md") ? "md" : "txt";
     text = await file.text();
@@ -97,6 +111,7 @@ export async function importLocalFile(file: File): Promise<ImportedDoc> {
     kind,
     text: cleaned.slice(0, 400000),
     importedAt: new Date().toISOString(),
+    note,
   };
   await saveImportedDoc(doc);
   return doc;

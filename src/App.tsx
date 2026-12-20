@@ -844,13 +844,13 @@ export default function App() {
         <div className="card-grid">
           <a className="card" href="#/tools/water"><h3>Water calculator</h3><p>Bleach, boiling, hydration.</p></a>
           <a className="card" href="#/tools/morse"><h3>Morse signaler</h3><p>Translate, tone, and flash.</p></a>
-          <a className="card" href="#/tools/knots"><h3>Knots & lashings</h3><p>Step diagrams for essential knots.</p></a>
+          <a className="card" href="#/tools/knots"><h3>Knots & lashings</h3><p>Real rope photos and step-by-step pictures.</p></a>
           <a className="card" href="#/guide/field-tools-blades"><h3>Field tools & sharpening</h3><p>Flint, scrap blades, hafting, and honing without a stone.</p></a>
           <a className="card" href="#/tools/wizard"><h3>Decision wizard</h3><p>What is your situation right now?</p></a>
           <a className="card" href="#/checklists"><h3>Checklists</h3><p>Bags, stockpile, first aid.</p></a>
-          <a className="card" href="#/tools/ration"><h3>Ration calculator</h3><p>Staples, calories, and water for 7–365 days.</p></a>
+          <a className="card" href="#/tools/ration"><h3>Ration calculator</h3><p>Plan supplies, or see how long your stock will last.</p></a>
           <a className="card" href="#/tools/sun"><h3>Sun, moon & tides</h3><p>Sunrise, solar noon, daylight, and spring or neap tendency.</p></a>
-          <a className="card" href="#/tools/cpr"><h3>CPR & casualty timers</h3><p>110 BPM metronome, tourniquet time, and vitals log.</p></a>
+          <a className="card" href="#/tools/cpr"><h3>CPR & casualty timers</h3><p>100–120 BPM metronome, 30:2 or hands-only, tourniquet time, and vitals log.</p></a>
           <a className="card" href="#/tools/convert"><h3>Units & OS grid</h3><p>Metric conversions and 6- or 8-figure grid references.</p></a>
           <a className="card" href="#/family-card"><h3>Family emergency card</h3><p>Print a one-page paper backup.</p></a>
           <a className="card" href="#/vault"><h3>Field vault</h3><p>Notes, radio, backup.</p></a>

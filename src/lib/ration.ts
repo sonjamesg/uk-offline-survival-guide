@@ -1,115 +1,173 @@
-export interface RationInput {
+export type ConditionId = "normal" | "winter" | "heat";
+
+export interface HouseholdInput {
   adults: number;
   children: number;
   days: number;
+  condition: ConditionId;
 }
 
-export interface StapleLine {
-  name: string;
-  kg: number;
-  note: string;
-}
-
-export interface RationResult {
-  peopleEquivalent: number;
-  dailyKcal: number;
-  totalKcal: number;
-  drinkingLitres: number;
-  sanitationLitres: number;
-  staples: StapleLine[];
-}
-
-const ADULT_KCAL = 2200;
-const CHILD_KCAL = 1600;
-const ADULT_DRINK = 3;
-const CHILD_DRINK = 2;
-const SANITATION_PER_PERSON = 5;
-
-export function clampDays(days: number) {
-  if (!Number.isFinite(days)) return 7;
-  return Math.min(365, Math.max(7, Math.round(days)));
-}
-
-export function planRation(input: RationInput): RationResult {
-  const adults = Math.max(0, input.adults);
-  const children = Math.max(0, input.children);
-  const days = clampDays(input.days);
-  const dailyKcal = adults * ADULT_KCAL + children * CHILD_KCAL;
-  const adultDays = adults * days;
-  const childDays = children * days;
-  const stapleDays = adultDays + childDays * 0.75;
-  return {
-    peopleEquivalent: adults + children * 0.75,
-    dailyKcal,
-    totalKcal: dailyKcal * days,
-    drinkingLitres: Math.round((adults * ADULT_DRINK + children * CHILD_DRINK) * days * 10) / 10,
-    sanitationLitres: Math.round((adults + children) * SANITATION_PER_PERSON * days * 10) / 10,
-    staples: [
-      { name: "Rice or pasta", kg: roundKg(stapleDays * 0.4), note: "About 400 g per adult-day, dry weight" },
-      { name: "Oats", kg: roundKg(stapleDays * 0.08), note: "Porridge and baking" },
-      { name: "Dried beans or lentils", kg: roundKg(stapleDays * 0.08), note: "Protein; needs cooking water and fuel" },
-      { name: "Cooking oil", kg: roundKg(stapleDays * 0.03), note: "Calories that do not need much fuel" },
-      { name: "Salt", kg: roundKg(stapleDays * 0.01), note: "Food and preservation" },
-      { name: "Sugar", kg: roundKg(stapleDays * 0.02), note: "Calories and morale; not a substitute for meals" },
-    ],
-  };
-}
-
-export function daysFromStock(stock: {
-  riceKg: number;
-  oatsKg: number;
-  beansKg: number;
-  oilKg: number;
-  saltKg: number;
-  sugarKg: number;
-  waterLitres: number;
+export interface StockInput {
   adults: number;
   children: number;
-}) {
-  const plan = planRation({ adults: stock.adults, children: stock.children, days: 7 });
-  const perDay = planRation({ adults: stock.adults, children: stock.children, days: 7 });
-  const daily = {
-    rice: perDay.staples[0].kg / 7,
-    oats: perDay.staples[1].kg / 7,
-    beans: perDay.staples[2].kg / 7,
-    oil: perDay.staples[3].kg / 7,
-    salt: perDay.staples[4].kg / 7,
-    sugar: perDay.staples[5].kg / 7,
-    water: (perDay.drinkingLitres + perDay.sanitationLitres) / 7,
-  };
-  const limits = [
-    daily.rice > 0 ? stock.riceKg / daily.rice : Infinity,
-    daily.oats > 0 ? stock.oatsKg / daily.oats : Infinity,
-    daily.beans > 0 ? stock.beansKg / daily.beans : Infinity,
-    daily.oil > 0 ? stock.oilKg / daily.oil : Infinity,
-    daily.salt > 0 ? stock.saltKg / daily.salt : Infinity,
-    daily.sugar > 0 ? stock.sugarKg / daily.sugar : Infinity,
-    daily.water > 0 ? stock.waterLitres / daily.water : Infinity,
-  ].filter((value) => Number.isFinite(value));
-  const days = limits.length ? Math.min(...limits) : 0;
+  condition: ConditionId;
+  waterLitres: number;
+  stapleKg: number;
+  tins: number;
+  oilLitres: number;
+  extraKcal: number;
+}
+
+export const CONDITIONS: Record<ConditionId, { label: string; food: number; drink: number; hygiene: number }> = {
+  normal: { label: "Normal / Mild UK", food: 1, drink: 1, hygiene: 1 },
+  winter: { label: "Active / Cold UK Winter", food: 1.2, drink: 1.15, hygiene: 1 },
+  heat: { label: "Heavy Work / Heatwave", food: 1.25, drink: 1.5, hygiene: 1.1 },
+};
+
+export const RATES = {
+  adultKcal: 2200,
+  childKcal: 1600,
+  adultDrinkL: 3,
+  childDrinkL: 1.5,
+  adultHygieneL: 2,
+  childHygieneL: 1,
+  stapleKcalPerKg: 3600,
+  tinKcal: 350,
+  oilKcalPerLitre: 8000,
+  stretchShare: 0.75,
+  stapleShare: 0.7,
+  tinShare: 0.2,
+  oilShare: 0.1,
+} as const;
+
+export function clampCount(value: number, max = 30) {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(max, Math.max(0, Math.round(value)));
+}
+
+export function clampDays(value: number) {
+  if (!Number.isFinite(value)) return 1;
+  return Math.min(365, Math.max(1, Math.round(value)));
+}
+
+export function clampAmount(value: number, max = 100000) {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(max, Math.max(0, value));
+}
+
+export function isConditionId(value: string): value is ConditionId {
+  return value === "normal" || value === "winter" || value === "heat";
+}
+
+function conditionOf(value: ConditionId) {
+  return CONDITIONS[value] ?? CONDITIONS.normal;
+}
+
+export function planSupplies(input: HouseholdInput) {
+  const adults = clampCount(input.adults);
+  const children = clampCount(input.children);
+  const days = clampDays(input.days);
+  const condition = conditionOf(input.condition);
+  const adultDrink = RATES.adultDrinkL * condition.drink;
+  const childDrink = RATES.childDrinkL * condition.drink;
+  const adultHygiene = RATES.adultHygieneL * condition.hygiene;
+  const childHygiene = RATES.childHygieneL * condition.hygiene;
+  const adultKcal = RATES.adultKcal * condition.food;
+  const childKcal = RATES.childKcal * condition.food;
+  const drinkingLitresPerDay = adults * adultDrink + children * childDrink;
+  const hygieneLitresPerDay = adults * adultHygiene + children * childHygiene;
+  const waterLitresPerDay = drinkingLitresPerDay + hygieneLitresPerDay;
+  const kcalPerDay = adults * adultKcal + children * childKcal;
+  const drinkingLitres = drinkingLitresPerDay * days;
+  const hygieneLitres = hygieneLitresPerDay * days;
+  const waterLitres = waterLitresPerDay * days;
+  const totalKcal = kcalPerDay * days;
+  const stapleKcal = totalKcal * RATES.stapleShare;
+  const tinKcal = totalKcal * RATES.tinShare;
+  const oilKcal = totalKcal * RATES.oilShare;
   return {
-    days: Math.max(0, Math.floor(days * 10) / 10),
-    limiting: limitingName(stock, daily),
-    dailyKcal: plan.dailyKcal,
+    adults,
+    children,
+    days,
+    condition: input.condition in CONDITIONS ? input.condition : "normal",
+    conditionLabel: condition.label,
+    adultDrink,
+    childDrink,
+    adultHygiene,
+    childHygiene,
+    adultKcal,
+    childKcal,
+    drinkingLitresPerDay,
+    hygieneLitresPerDay,
+    waterLitresPerDay,
+    kcalPerDay,
+    drinkingLitres,
+    hygieneLitres,
+    waterLitres,
+    totalKcal,
+    stapleKcal,
+    tinKcal,
+    oilKcal,
+    stapleKg: stapleKcal / RATES.stapleKcalPerKg,
+    tins: tinKcal / RATES.tinKcal,
+    oilLitres: oilKcal / RATES.oilKcalPerLitre,
+    bottles5: waterLitres === 0 ? 0 : Math.ceil(waterLitres / 5),
+    jerrycans20: waterLitres === 0 ? 0 : Math.ceil(waterLitres / 20),
+    people: adults + children,
   };
 }
 
-function limitingName(
-  stock: { riceKg: number; oatsKg: number; beansKg: number; oilKg: number; saltKg: number; sugarKg: number; waterLitres: number },
-  daily: { rice: number; oats: number; beans: number; oil: number; salt: number; sugar: number; water: number },
-) {
-  const rows = [
-    ["rice or pasta", daily.rice > 0 ? stock.riceKg / daily.rice : Infinity],
-    ["oats", daily.oats > 0 ? stock.oatsKg / daily.oats : Infinity],
-    ["beans or lentils", daily.beans > 0 ? stock.beansKg / daily.beans : Infinity],
-    ["oil", daily.oil > 0 ? stock.oilKg / daily.oil : Infinity],
-    ["salt", daily.salt > 0 ? stock.saltKg / daily.salt : Infinity],
-    ["sugar", daily.sugar > 0 ? stock.sugarKg / daily.sugar : Infinity],
-    ["water", daily.water > 0 ? stock.waterLitres / daily.water : Infinity],
-  ] as const;
-  return rows.reduce((best, row) => (row[1] < best[1] ? row : best))[0];
+export function stockKcal(stock: Pick<StockInput, "stapleKg" | "tins" | "oilLitres" | "extraKcal">) {
+  return (
+    clampAmount(stock.stapleKg) * RATES.stapleKcalPerKg +
+    clampAmount(stock.tins) * RATES.tinKcal +
+    clampAmount(stock.oilLitres) * RATES.oilKcalPerLitre +
+    clampAmount(stock.extraKcal)
+  );
 }
 
-function roundKg(value: number) {
-  return Math.round(value * 10) / 10;
+export function checkStock(input: StockInput) {
+  const plan = planSupplies({ adults: input.adults, children: input.children, days: 1, condition: input.condition });
+  const waterLitres = clampAmount(input.waterLitres);
+  const foodKcal = stockKcal(input);
+  const waterDays = plan.waterLitresPerDay > 0 ? waterLitres / plan.waterLitresPerDay : 0;
+  const foodDays = plan.kcalPerDay > 0 ? foodKcal / plan.kcalPerDay : 0;
+  const stretchKcalPerDay = plan.kcalPerDay * RATES.stretchShare;
+  const stretchDays = stretchKcalPerDay > 0 ? foodKcal / stretchKcalPerDay : 0;
+  let bottleneck: "none" | "empty" | "water" | "food" | "both" = "none";
+  if (plan.people === 0) bottleneck = "none";
+  else if (waterLitres <= 0 && foodKcal <= 0) bottleneck = "empty";
+  else if (waterDays < foodDays) bottleneck = "water";
+  else if (foodDays < waterDays) bottleneck = "food";
+  else bottleneck = "both";
+  const limitingDays = plan.people === 0 ? 0 : Math.min(waterDays, foodDays);
+  const spreadAdultKcal = limitingDays > 0 && plan.adults + plan.children > 0
+    ? (foodKcal / limitingDays) * (plan.adultKcal / Math.max(plan.kcalPerDay, 1))
+    : 0;
+  const spreadChildKcal = limitingDays > 0 && plan.children > 0
+    ? (foodKcal / limitingDays) * (plan.childKcal / Math.max(plan.kcalPerDay, 1))
+    : 0;
+  return {
+    plan,
+    waterLitres,
+    foodKcal,
+    waterDays,
+    foodDays,
+    stretchDays,
+    stretchKcalPerDay,
+    bottleneck,
+    limitingDays,
+    stretchAdultKcal: plan.adultKcal * RATES.stretchShare,
+    stretchChildKcal: plan.childKcal * RATES.stretchShare,
+    spreadAdultKcal,
+    spreadChildKcal,
+    stapleKg: clampAmount(input.stapleKg),
+    tins: clampAmount(input.tins),
+    oilLitres: clampAmount(input.oilLitres),
+    extraKcal: clampAmount(input.extraKcal),
+  };
+}
+
+export function formatNumber(value: number, digits = 1) {
+  return value.toLocaleString("en-GB", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
 }

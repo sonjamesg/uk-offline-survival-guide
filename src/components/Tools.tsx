@@ -1,71 +1,96 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { bleachDose, boilMinutes, hydrationLitres, type BleachStrength } from "../lib/water";
-import { morseTimeline, morseToText, textToMorse } from "../lib/morse";
+import { bleachDose, boilMinutes, hydrationLitres, sodisHours, tabletPlan, type BleachStrength } from "../lib/water";
+import { MORSE, morseTimeline, morseToText, textToMorse } from "../lib/morse";
 import { checklists } from "../data/checklists";
 import { wizardNodes, wizardResults } from "../data/wizard";
 import { loadJson, saveJson } from "../lib/storage";
 
+function readNumber(value: string, fallback = 0) {
+  if (value.trim() === "") return fallback;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
 export function WaterTool() {
   const [litres, setLitres] = useState(4);
-  const [strength, setStrength] = useState<BleachStrength>(6);
+  const [strength, setStrength] = useState<BleachStrength>(5);
   const [cloudy, setCloudy] = useState(false);
+  const [veryCold, setVeryCold] = useState(false);
   const [altitude, setAltitude] = useState(200);
-  const [temp, setTemp] = useState(22);
+  const [temp, setTemp] = useState(15);
   const [exertion, setExertion] = useState<"rest" | "moderate" | "hard">("moderate");
-  const dose = bleachDose(litres, strength, cloudy);
+  const [sunny, setSunny] = useState(true);
+  const dose = bleachDose(litres, strength, cloudy, veryCold);
+  const tablets = tabletPlan(litres, cloudy);
 
   return (
     <div>
       <p className="kicker">Field tool</p>
       <h1>Water Purification & Hydration</h1>
-      <p className="lede">Exact bleach dosing, altitude boiling time, and a daily water estimate. Clarify cloudy water first.</p>
+      <p className="lede">Clear figures for bleach, tablets, boiling, and SODIS. Clarify cloudy water first. None of these methods remove fuel, salt, or chemical contamination.</p>
+      <section className="panel result-card">
+        <p className="kicker">Bleach to add</p>
+        <p className="result-figure">{dose.drops} drops</p>
+        <p>{dose.working}</p>
+        <p>{dose.millilitres} mL · wait {dose.waitMinutes} minutes · then check for a faint chlorine smell.</p>
+      </section>
       <div className="grid-2">
         <section className="panel">
           <h2>Bleach dose</h2>
           <div className="form-row">
             <label>
               Litres
-              <input type="number" min={0.25} step={0.25} value={litres} onChange={(e) => setLitres(Number(e.target.value))} />
+              <input type="number" min={0} step={0.25} value={litres} onChange={(event) => setLitres(Math.max(0, readNumber(event.target.value)))} />
             </label>
             <label>
               Bleach strength
-              <select value={strength} onChange={(e) => setStrength(Number(e.target.value) as BleachStrength)}>
-                <option value={5.25}>5.25%</option>
+              <select value={strength} onChange={(event) => setStrength(Number(event.target.value) as BleachStrength)}>
+                <option value={4.5}>4.5% UK thin bleach</option>
+                <option value={5}>5% household bleach</option>
                 <option value={6}>6%</option>
                 <option value={8.25}>8.25%</option>
+                <option value={1}>1% sterilising fluid</option>
               </select>
             </label>
             <label>
               Clarity
-              <select value={cloudy ? "cloudy" : "clear"} onChange={(e) => setCloudy(e.target.value === "cloudy")}>
+              <select value={cloudy ? "cloudy" : "clear"} onChange={(event) => setCloudy(event.target.value === "cloudy")}>
                 <option value="clear">Clear</option>
                 <option value="cloudy">Cloudy</option>
               </select>
             </label>
           </div>
-          <p className="mono">
-            {dose.drops} drops · {dose.millilitres} mL · {dose.teaspoons} tsp
-          </p>
+          <label className="check-inline">
+            <input type="checkbox" checked={veryCold} onChange={(event) => setVeryCold(event.target.checked)} />
+            Very cold water
+          </label>
           <p>{dose.note}</p>
+          <div className="calc-breakdown">
+            <h3>How this is calculated</h3>
+            <p>Clear water at 5–9% bleach: 2 drops per litre. Cloudy or very cold water doubles that. 1% fluid: 10 drops per litre. Weaker UK bleach is scaled up from the 6% figure and rounded up.</p>
+            <p>20 drops = 1 mL, so {dose.drops} drops = {dose.millilitres} mL.</p>
+          </div>
           <div className="callout warning">
             <strong>WARNING</strong>
-            Use regular unscented sodium hypochlorite only. Bleach does not remove fuel, salt, or fallout chemicals.
+            Use regular unscented sodium hypochlorite only. Never use scented, colour-safe, or thickened gel bleach. If there is no faint chlorine smell after 30 minutes, repeat the dose and wait another 15 minutes.
           </div>
         </section>
         <section className="panel">
-          <h2>Boiling & hydration</h2>
+          <h2>Tablets, boiling, SODIS</h2>
+          <p>Purification tablets: <strong>{tablets.tablets}</strong> for {tablets.litres} litre{tablets.litres === 1 ? "" : "s"} if the packet treats 1 litre each.</p>
+          <p>{tablets.note}</p>
           <div className="form-row">
             <label>
               Altitude (m)
-              <input type="number" value={altitude} onChange={(e) => setAltitude(Number(e.target.value))} />
+              <input type="number" value={altitude} onChange={(event) => setAltitude(readNumber(event.target.value))} />
             </label>
             <label>
               Air temp (°C)
-              <input type="number" value={temp} onChange={(e) => setTemp(Number(e.target.value))} />
+              <input type="number" value={temp} onChange={(event) => setTemp(readNumber(event.target.value, 15))} />
             </label>
             <label>
               Exertion
-              <select value={exertion} onChange={(e) => setExertion(e.target.value as typeof exertion)}>
+              <select value={exertion} onChange={(event) => setExertion(event.target.value as typeof exertion)}>
                 <option value="rest">Rest</option>
                 <option value="moderate">Moderate work</option>
                 <option value="hard">Hard work</option>
@@ -75,6 +100,14 @@ export function WaterTool() {
           <p>
             Rolling boil: <strong>{boilMinutes(altitude)} minute{boilMinutes(altitude) > 1 ? "s" : ""}</strong>
           </p>
+          <p>Britain and Ireland are below 2,000 m, including Ben Nevis at 1,345 m, so a 1-minute rolling boil is the local rule. Above 2,000 m, boil for 3 minutes.</p>
+          <p>
+            SODIS: clear PET bottle, clear water, <strong>{sodisHours(sunny)} hours</strong> {sunny ? "in bright sun" : "if the sky stays cloudy"}.
+          </p>
+          <button type="button" className={sunny ? "solid-btn" : "ghost-btn"} onClick={() => setSunny((value) => !value)}>
+            {sunny ? "Bright sun" : "Cloudy sky"}
+          </button>
+          <p>SODIS does not work for cloudy water. Boiling is the more reliable UK method when you have fuel.</p>
           <p>
             Estimated daily water: <strong>{hydrationLitres(temp, exertion)} litres</strong> per adult. This is a planning estimate, not a medical prescription.
           </p>
@@ -89,70 +122,104 @@ export function MorseTool() {
   const [morse, setMorse] = useState(textToMorse("SOS"));
   const [flashing, setFlashing] = useState(false);
   const [lit, setLit] = useState(false);
+  const [sound, setSound] = useState(true);
+  const [sending, setSending] = useState(false);
   const stopRef = useRef(false);
 
   useEffect(() => {
     setMorse(textToMorse(text));
   }, [text]);
 
-  async function play(visual: boolean) {
+  async function play(visual: boolean, loop: boolean, signal = morse) {
     stopRef.current = false;
-    const timeline = morseTimeline(morse, 90);
+    setSending(true);
+    const timeline = morseTimeline(signal || textToMorse("SOS"), 90);
     let audio: AudioContext | null = null;
-    if (!visual) audio = new AudioContext();
+    if (sound) audio = new AudioContext();
     if (visual) setFlashing(true);
-    for (const event of timeline) {
-      if (stopRef.current) break;
-      setLit(event.on);
-      if (audio && event.on) {
-        const osc = audio.createOscillator();
-        const gain = audio.createGain();
-        osc.frequency.value = 700;
-        gain.gain.value = 0.05;
-        osc.connect(gain);
-        gain.connect(audio.destination);
-        osc.start();
-        await new Promise((r) => setTimeout(r, event.ms));
-        osc.stop();
-      } else {
-        await new Promise((r) => setTimeout(r, event.ms));
+    do {
+      for (const event of timeline) {
+        if (stopRef.current) break;
+        setLit(event.on);
+        if (audio && event.on) {
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.frequency.value = 700;
+          gain.gain.value = 0.05;
+          osc.connect(gain);
+          gain.connect(audio.destination);
+          osc.start();
+          await new Promise((resolve) => setTimeout(resolve, event.ms));
+          osc.stop();
+        } else {
+          await new Promise((resolve) => setTimeout(resolve, event.ms));
+        }
       }
-    }
+      if (loop && !stopRef.current) await new Promise((resolve) => setTimeout(resolve, 630));
+    } while (loop && !stopRef.current);
     setLit(false);
     setFlashing(false);
+    setSending(false);
     await audio?.close();
+  }
+
+  function stopSignal() {
+    stopRef.current = true;
+    setFlashing(false);
+    setLit(false);
+    setSending(false);
   }
 
   return (
     <div>
       <p className="kicker">Field tool</p>
       <h1>Morse Code Translator & Signaler</h1>
+      <p className="lede">SOS is three dots, three dashes, three dots, sent as one continuous signal. Repeat it until someone answers.</p>
+      <button
+        type="button"
+        className={`sos-btn ${sending ? "live" : ""}`}
+        onClick={() => {
+          if (sending) stopSignal();
+          else {
+            setText("SOS");
+            void play(true, true, textToMorse("SOS"));
+          }
+        }}
+      >
+        {sending ? "Stop SOS" : "Start SOS"}
+      </button>
+      <div className="toolbar">
+        <button type="button" className={sound ? "solid-btn" : "ghost-btn"} onClick={() => setSound((value) => !value)}>
+          {sound ? "Sound on" : "Sound off"}
+        </button>
+        <button type="button" className="ghost-btn" onClick={() => void play(false, false)} disabled={sending}>Play tone</button>
+        <button type="button" className="ghost-btn" onClick={() => void play(true, false)} disabled={sending}>Flash once</button>
+      </div>
       <div className="grid-2">
         <section className="panel">
           <h2>Text</h2>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} />
+          <textarea value={text} onChange={(event) => setText(event.target.value)} />
           <h2>Morse</h2>
           <textarea
             value={morse}
-            onChange={(e) => {
-              setMorse(e.target.value);
-              setText(morseToText(e.target.value));
+            onChange={(event) => {
+              setMorse(event.target.value);
+              setText(morseToText(event.target.value));
             }}
           />
-          <div className="toolbar">
-            <button className="solid-btn" onClick={() => play(false)}>Play tone</button>
-            <button className="ghost-btn" onClick={() => play(true)}>Flash signal</button>
-            <button className="ghost-btn" onClick={() => { setText("SOS WE ARE HERE"); }}>SOS message</button>
-          </div>
         </section>
         <section className="panel">
-          <h2>Timing</h2>
-          <p>A dash is three dots long. SOS is sent as one continuous signal: ··· ——— ···</p>
-          <p>Use the full-screen flasher in darkness. Point the screen or a torch toward the searcher and repeat.</p>
+          <h2>Morse chart</h2>
+          <div className="morse-chart">
+            {Object.entries(MORSE).map(([letter, code]) => (
+              <span key={letter}><strong>{letter}</strong> {code}</span>
+            ))}
+          </div>
+          <p>A dash is three dots long. Leave a short gap between letters and a longer gap between words.</p>
         </section>
       </div>
       {flashing && (
-        <button className={`flash-screen ${lit ? "on" : ""}`} onClick={() => { stopRef.current = true; setFlashing(false); }}>
+        <button className={`flash-screen ${lit ? "on" : ""}`} onClick={stopSignal}>
           {lit ? "SIGNAL" : "DARK"} · tap to stop
         </button>
       )}

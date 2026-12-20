@@ -26,11 +26,13 @@ export function ImporterPanel({
     setBusy(true);
     setMessage("");
     try {
+      const notes: string[] = [];
       for (const file of Array.from(files)) {
-        await importLocalFile(file);
+        const doc = await importLocalFile(file);
+        if (doc.note) notes.push(doc.note);
       }
       await refresh();
-      setMessage("Imported and stored on this device for offline search.");
+      setMessage(["Imported and stored on this device for offline search.", ...notes].join(" "));
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Import failed.");
     } finally {
@@ -45,7 +47,7 @@ export function ImporterPanel({
       <h2>Import your own PDFs / manuals (offline)</h2>
       <p>
         Drop a local PDF, text, or Markdown file. Text is extracted in this browser and stored on the device.
-        Nothing is uploaded. Imported manuals then appear in offline search.
+        Nothing is uploaded. Imported manuals then appear in offline search. PDFs longer than 80 pages import the first 80 pages only.
       </p>
       <label
         className="dropzone"

@@ -1,0 +1,442 @@
+{
+  "bowline-hero": {
+    "src": "/images/knots/bowline-hero.webp",
+    "fileName": "Palstek.jpg",
+    "license": "Public domain",
+    "artist": "User Sebbe.wigmo on sv.wikipedia",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Palstek.jpg",
+    "size": "cached"
+  },
+  "bowline-1": {
+    "src": "/images/knots/bowline-1.webp",
+    "fileName": "As de guia 1.jpg",
+    "license": "CC BY-SA 2.5",
+    "artist": "Patricio.lorente",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:As_de_guia_1.jpg",
+    "size": "cached"
+  },
+  "bowline-2": {
+    "src": "/images/knots/bowline-2.webp",
+    "fileName": "As de guia 2.jpg",
+    "license": "CC BY-SA 2.5",
+    "artist": "Patricio.lorente",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:As_de_guia_2.jpg",
+    "size": "cached"
+  },
+  "bowline-3": {
+    "src": "/images/knots/bowline-3.webp",
+    "fileName": "As de guia 3.jpg",
+    "license": "CC BY-SA 2.5",
+    "artist": "Patricio.lorente",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:As_de_guia_3.jpg",
+    "size": "cached"
+  },
+  "bowline-4": {
+    "src": "/images/knots/bowline-4.webp",
+    "fileName": "As de guia 4.jpg",
+    "license": "CC BY-SA 2.5",
+    "artist": "Patricio.lorente",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:As_de_guia_4.jpg",
+    "size": "cached"
+  },
+  "bowline-5": {
+    "src": "/images/knots/bowline-5.webp",
+    "fileName": "As de guia 5.jpg",
+    "license": "CC BY-SA 2.5",
+    "artist": "No machine-readable author provided. Patricio.lorente assumed (based on copyright claims).",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:As_de_guia_5.jpg",
+    "size": "cached"
+  },
+  "clove-hero": {
+    "src": "/images/knots/clove-hero.webp",
+    "fileName": "Clove hitch on a pole.JPG",
+    "license": "Public domain",
+    "artist": "~~",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Clove_hitch_on_a_pole.JPG",
+    "size": "cached"
+  },
+  "clove-1": {
+    "src": "/images/knots/clove-1.webp",
+    "fileName": "Barb. Webeleinenstek 02.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb._Webeleinenstek_02.jpg",
+    "size": "1200 675"
+  },
+  "clove-2": {
+    "src": "/images/knots/clove-2.webp",
+    "fileName": "Clove hitch on a pole.JPG",
+    "license": "Public domain",
+    "artist": "~~",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Clove_hitch_on_a_pole.JPG",
+    "size": "1200 975"
+  },
+  "clove-3": {
+    "src": "/images/knots/clove-3.webp",
+    "fileName": "Clove Hitch - ABoK 11 - USCG.jpg",
+    "license": "CC0",
+    "artist": "USCG PTC Developer",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Clove_Hitch_-_ABoK_11_-_USCG.jpg",
+    "size": "1200 800"
+  },
+  "figure-eight-hero": {
+    "src": "/images/knots/figure-eight-hero.webp",
+    "fileName": "Barb. Endacht 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb._Endacht_01.jpg",
+    "size": "1200 675"
+  },
+  "figure-eight-1": {
+    "src": "/images/knots/figure-eight-1.webp",
+    "fileName": "Achterknoten kn\u00fcpfen 1.JPG",
+    "license": "Public domain",
+    "artist": "Markus B\u00e4rlocher",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Achterknoten_kn%C3%BCpfen_1.JPG",
+    "size": "1200 900"
+  },
+  "figure-eight-2": {
+    "src": "/images/knots/figure-eight-2.webp",
+    "fileName": "Achterknoten gesteckt.jpg",
+    "license": "Public domain",
+    "artist": "Markus B\u00e4rlocher",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Achterknoten_gesteckt.jpg",
+    "size": "1200 900"
+  },
+  "figure-eight-loop-hero": {
+    "src": "/images/knots/figure-eight-loop-hero.webp",
+    "fileName": "Angeseilt mit Achter.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Wagner Cxxx",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Angeseilt_mit_Achter.jpg",
+    "size": "900 1200"
+  },
+  "figure-eight-loop-1": {
+    "src": "/images/knots/figure-eight-loop-1.webp",
+    "fileName": "Achterknoten gesteckt 2.jpg",
+    "license": "Public domain",
+    "artist": "Markus B\u00e4rlocher",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Achterknoten_gesteckt_2.jpg",
+    "size": "1200 900"
+  },
+  "reef-hero": {
+    "src": "/images/knots/reef-hero.webp",
+    "fileName": "Barb. Kreuzknoten L\u00fcR R\u00fcL 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb._Kreuzknoten_L%C3%BCR_R%C3%BCL_01.jpg",
+    "size": "1200 688"
+  },
+  "reef-1": {
+    "src": "/images/knots/reef-1.webp",
+    "fileName": "Knot-square-ABoK 1204-USCG (cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "USCG PTC Developer",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Knot-square-ABoK_1204-USCG_(cropped).jpg",
+    "size": "1200 291"
+  },
+  "reef-2": {
+    "src": "/images/knots/reef-2.webp",
+    "fileName": "Barb. Kreuzknoten R\u00fcL L\u00fcR 02.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb._Kreuzknoten_R%C3%BCL_L%C3%BCR_02.jpg",
+    "size": "1200 684"
+  },
+  "sheet-hero": {
+    "src": "/images/knots/sheet-hero.webp",
+    "fileName": "Sheet bend.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Wikimedia Commons",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Sheet_bend.jpg",
+    "size": "1200 800"
+  },
+  "sheet-1": {
+    "src": "/images/knots/sheet-1.webp",
+    "fileName": "Barb. Schotstek 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb._Schotstek_01.jpg",
+    "size": "1200 675"
+  },
+  "sheet-2": {
+    "src": "/images/knots/sheet-2.webp",
+    "fileName": "Barb. Schotstek 04.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb._Schotstek_04.jpg",
+    "size": "1200 675"
+  },
+  "sheet-3": {
+    "src": "/images/knots/sheet-3.webp",
+    "fileName": "Barb. Schotstek 08.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb._Schotstek_08.jpg",
+    "size": "1200 675"
+  },
+  "sheet-4": {
+    "src": "/images/knots/sheet-4.webp",
+    "fileName": "Barb. Schotstek 13.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb._Schotstek_13.jpg",
+    "size": "697 1200"
+  },
+  "taut-hero": {
+    "src": "/images/knots/taut-hero.webp",
+    "fileName": "Taut Line Hitch Final.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Wikimedia Commons",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Taut_Line_Hitch_Final.jpg",
+    "size": "787 570"
+  },
+  "taut-1": {
+    "src": "/images/knots/taut-1.webp",
+    "fileName": "Taut Line Hitch HowTo.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Wikimedia Commons",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Taut_Line_Hitch_HowTo.jpg",
+    "size": "833 371"
+  },
+  "taut-2": {
+    "src": "/images/knots/taut-2.webp",
+    "fileName": "Hitch-taut line-ABoK 1799-USCG.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "USCG PTC Developer",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Hitch-taut_line-ABoK_1799-USCG.jpg",
+    "size": "1200 800"
+  },
+  "trucker-hero": {
+    "src": "/images/knots/trucker-hero.webp",
+    "fileName": "Barb.07 English Trucker's Hitch (Dolly Knot) 6.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb.07_English_Trucker%27s_Hitch_(Dolly_Knot)_6.jpg",
+    "size": "1200 1124"
+  },
+  "trucker-1": {
+    "src": "/images/knots/trucker-1.webp",
+    "fileName": "Barb.02 English Trucker's Hitch (Dolly Knot) 1.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb.02_English_Trucker%27s_Hitch_(Dolly_Knot)_1.jpg",
+    "size": "1200 737"
+  },
+  "trucker-2": {
+    "src": "/images/knots/trucker-2.webp",
+    "fileName": "Barb.03 English Trucker's Hitch (Dolly Knot) 2.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb.03_English_Trucker%27s_Hitch_(Dolly_Knot)_2.jpg",
+    "size": "797 1200"
+  },
+  "trucker-3": {
+    "src": "/images/knots/trucker-3.webp",
+    "fileName": "Barb.04 English Trucker's Hitch (Dolly Knot) 3.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb.04_English_Trucker%27s_Hitch_(Dolly_Knot)_3.jpg",
+    "size": "1200 708"
+  },
+  "trucker-4": {
+    "src": "/images/knots/trucker-4.webp",
+    "fileName": "Barb.05 English Trucker's Hitch (Dolly Knot) 4.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb.05_English_Trucker%27s_Hitch_(Dolly_Knot)_4.jpg",
+    "size": "1200 624"
+  },
+  "trucker-5": {
+    "src": "/images/knots/trucker-5.webp",
+    "fileName": "Barb.06 English Trucker's Hitch (Dolly Knot) 5.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb.06_English_Trucker%27s_Hitch_(Dolly_Knot)_5.jpg",
+    "size": "1200 936"
+  },
+  "prusik-hero": {
+    "src": "/images/knots/prusik-hero.webp",
+    "fileName": "Klettern prusikknoten 5von5.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Thomas Gehrlein",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Klettern_prusikknoten_5von5.jpg",
+    "size": "900 1200"
+  },
+  "prusik-1": {
+    "src": "/images/knots/prusik-1.webp",
+    "fileName": "Klettern prusikknoten 1von5.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Thomas Gehrlein",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Klettern_prusikknoten_1von5.jpg",
+    "size": "900 1200"
+  },
+  "prusik-2": {
+    "src": "/images/knots/prusik-2.webp",
+    "fileName": "Klettern prusikknoten 2von5.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Thomas Gehrlein",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Klettern_prusikknoten_2von5.jpg",
+    "size": "900 1200"
+  },
+  "prusik-3": {
+    "src": "/images/knots/prusik-3.webp",
+    "fileName": "Klettern prusikknoten 3von5.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Thomas Gehrlein",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Klettern_prusikknoten_3von5.jpg",
+    "size": "900 1200"
+  },
+  "prusik-4": {
+    "src": "/images/knots/prusik-4.webp",
+    "fileName": "Klettern prusikknoten 4von5.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Thomas Gehrlein",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Klettern_prusikknoten_4von5.jpg",
+    "size": "900 1200"
+  },
+  "timber-hero": {
+    "src": "/images/knots/timber-hero.webp",
+    "fileName": "KandilisaVeD\u00fclgerBaglari (timber hitch).JPG",
+    "license": "CC0",
+    "artist": "Cobanyastigi",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:KandilisaVeD%C3%BClgerBaglari_(timber_hitch).JPG",
+    "size": "960 463"
+  },
+  "timber-1": {
+    "src": "/images/knots/timber-1.webp",
+    "fileName": "Timber Hitch HowTo.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Wikimedia Commons",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Timber_Hitch_HowTo.jpg",
+    "size": "763 880"
+  },
+  "timber-2": {
+    "src": "/images/knots/timber-2.webp",
+    "fileName": "Timber Hitch Final.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Wikimedia Commons",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Timber_Hitch_Final.jpg",
+    "size": "407 698"
+  },
+  "timber-3": {
+    "src": "/images/knots/timber-3.webp",
+    "fileName": "Zimmermannsschlag.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Oliver Merkel , Merkel.Oliver@web.de",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Zimmermannsschlag.jpg",
+    "size": "781 586"
+  },
+  "round-hero": {
+    "src": "/images/knots/round-hero.webp",
+    "fileName": "Barb03.Round turn and 2 Half Hitches.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb03.Round_turn_and_2_Half_Hitches.jpg",
+    "size": "1036 1200"
+  },
+  "round-1": {
+    "src": "/images/knots/round-1.webp",
+    "fileName": "Barb01.Round turn and 2 Half Hitches.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb01.Round_turn_and_2_Half_Hitches.jpg",
+    "size": "1027 1200"
+  },
+  "round-2": {
+    "src": "/images/knots/round-2.webp",
+    "fileName": "Barb02.Round turn and 2 Half Hitches.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Der Barbar",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barb02.Round_turn_and_2_Half_Hitches.jpg",
+    "size": "1200 1174"
+  },
+  "square-lashing-hero": {
+    "src": "/images/knots/square-lashing-hero.webp",
+    "fileName": "Square Lashing.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "S.M.M.Musabbir Uddin",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Square_Lashing.jpg",
+    "size": "1200 900"
+  },
+  "square-lashing-1": {
+    "src": "/images/knots/square-lashing-1.webp",
+    "fileName": "Square lashing with piece of wood.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "Superchilum",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Square_lashing_with_piece_of_wood.JPG",
+    "size": "900 1200"
+  },
+  "diagonal-lashing-hero": {
+    "src": "/images/knots/diagonal-lashing-hero.webp",
+    "fileName": "Lashing diagonal.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Wikimedia Commons",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Lashing_diagonal.jpg",
+    "size": "320 1200"
+  },
+  "midship-hero": {
+    "src": "/images/knots/midship-hero.webp",
+    "fileName": "MidshipmansKnot Completed.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims).",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Completed.jpg",
+    "size": "972 592"
+  },
+  "midship-1": {
+    "src": "/images/knots/midship-1.webp",
+    "fileName": "MidshipmansKnot Step1.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims).",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Step1.jpg",
+    "size": "972 542"
+  },
+  "midship-2": {
+    "src": "/images/knots/midship-2.webp",
+    "fileName": "MidshipmansKnot Step2.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims).",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Step2.jpg",
+    "size": "972 774"
+  },
+  "midship-3": {
+    "src": "/images/knots/midship-3.webp",
+    "fileName": "MidshipmansKnot Step3.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims).",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Step3.jpg",
+    "size": "972 684"
+  },
+  "midship-4": {
+    "src": "/images/knots/midship-4.webp",
+    "fileName": "MidshipmansKnot Step4.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims).",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Step4.jpg",
+    "size": "972 684"
+  },
+  "midship-5": {
+    "src": "/images/knots/midship-5.webp",
+    "fileName": "MidshipmansKnot Step5.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims).",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Step5.jpg",
+    "size": "972 528"
+  },
+  "midship-loose": {
+    "src": "/images/knots/midship-loose.webp",
+    "fileName": "MidshipmansKnot Loose.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims).",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Loose.jpg",
+    "size": "972 485"
+  },
+  "figure-eight-loop-start": {
+    "src": "/images/knots/figure-eight-loop-start.webp",
+    "fileName": "Achterknoten kn\u00fcpfen 1.JPG",
+    "license": "Public domain",
+    "artist": "Markus B\u00e4rlocher",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Achterknoten_kn%C3%BCpfen_1.JPG",
+    "size": "1200 900"
+  }
+}

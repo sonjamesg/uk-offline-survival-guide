@@ -319,7 +319,7 @@ export function buildSearchDocs(): SearchDoc[] {
     ["wizard-tool", "Scenario Decision Wizard", "#/tools/wizard", "what is your situation triage"],
     ["vault-tool", "Field Notes & Offline Vault", "#/vault", "notes rally radio backup"],
     ["map-tool", "UK & Ireland Tactical Map", "#/map", "offline map pins grid reference distance bearing"],
-    ["ration-tool", "Food & Water Ration Calculator", "#/tools/ration", "stockpile rice pasta oats beans litres kcal how long will my stock last"],
+    ["ration-tool", "Food & Water Ration Calculator", "#/tools/ration", "stockpile rice pasta oats tins litres kcal how long will my stock last"],
     ["sun-tool", "Sun, Daylight, Moon & Tide Estimator", "#/tools/sun", "sunrise sunset solar noon daylight moon spring neap tide true south"],
     ["cpr-tool", "CPR Metronome & Casualty Timers", "#/tools/cpr", "cpr 110 bpm tourniquet vitals avpu pulse breathing"],
     ["convert-tool", "Field Units & OS Grid Converter", "#/tools/convert", "celsius fahrenheit miles gallons psi bar os grid irish grid"],

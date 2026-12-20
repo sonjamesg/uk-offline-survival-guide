@@ -103,6 +103,64 @@ export function demoPins(gridFor: (lat: number, lon: number) => string): Tactica
   }));
 }
 
+const PIN_STATUSES: PinStatus[] = ["Verified", "Unverified", "Seasonal", "Avoid"];
+const MAX_IMPORT_PINS = 400;
+
+function clip(value: unknown, max: number) {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+function isCategory(value: unknown): value is PinCategory {
+  return typeof value === "string" && PIN_CATEGORIES.some((item) => item.id === value);
+}
+
+function isStatus(value: unknown): value is PinStatus {
+  return typeof value === "string" && PIN_STATUSES.includes(value as PinStatus);
+}
+
+export function parseImportedPins(raw: unknown): { pins: TacticalPin[]; skipped: number; error?: string } {
+  if (!raw || typeof raw !== "object" || !Array.isArray((raw as { pins?: unknown }).pins)) {
+    return { pins: [], skipped: 0, error: "That file is not a Survival-DB pin export." };
+  }
+  const rows = (raw as { pins: unknown[] }).pins;
+  const pins: TacticalPin[] = [];
+  let skipped = 0;
+  const now = new Date().toISOString();
+  for (const row of rows.slice(0, MAX_IMPORT_PINS)) {
+    if (!row || typeof row !== "object") {
+      skipped += 1;
+      continue;
+    }
+    const item = row as Record<string, unknown>;
+    const lat = typeof item.lat === "number" ? item.lat : Number(item.lat);
+    const lon = typeof item.lon === "number" ? item.lon : Number(item.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+      skipped += 1;
+      continue;
+    }
+    if (!isCategory(item.category) || (item.status !== undefined && !isStatus(item.status))) {
+      skipped += 1;
+      continue;
+    }
+    const id = clip(item.id, 80) || `import-${pins.length + 1}-${Date.now()}`;
+    pins.push({
+      id,
+      title: clip(item.title, 80) || "Imported pin",
+      category: item.category,
+      notes: clip(item.notes, 500),
+      status: isStatus(item.status) ? item.status : "Unverified",
+      lat,
+      lon,
+      grid: clip(item.grid, 40),
+      createdAt: clip(item.createdAt, 40) || now,
+      updatedAt: clip(item.updatedAt, 40) || now,
+      demo: item.demo === true,
+    });
+  }
+  skipped += Math.max(0, rows.length - MAX_IMPORT_PINS);
+  return { pins, skipped };
+}
+
 export function pinExport(pins: TacticalPin[], shareableOnly: boolean) {
   const selected = shareableOnly ? pins.filter((pin) => SHAREABLE_CATEGORIES.includes(pin.category) && !pin.demo) : pins;
   return {
