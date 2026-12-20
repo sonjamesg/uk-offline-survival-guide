@@ -352,7 +352,7 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={280} y={70}>Loft cold-water tank</Label>
         <Label x={250} y={210}>Hot cylinder</Label>
         <Label x={80} y={330}>Mains stopcock</Label>
-        <Label x={300} y={330}>Gravity cold tap, often a bathroom basin</Label>
+        <Label x={250} y={330}>Gravity cold tap</Label>
       </Frame>
     );
   }
@@ -824,12 +824,12 @@ export function FieldDiagram({ id }: { id: string }) {
         <ellipse cx="180" cy="190" rx="110" ry="70" className="diagram-fill" />
         <circle cx="250" cy="168" r="28" className="diagram-accent-fill" />
         <path d="M300 150 C340 120 390 130 420 170" className="diagram-stroke" />
-        <Label x={70} y={120}>Support, do not pull</Label>
+        <Label x={48} y={88}>Support, do not pull</Label>
         <Label x={300} y={110}>Head crowning</Label>
-        <rect x="430" y="150" width="150" height="90" rx="12" className="diagram-fill" />
-        <circle cx="470" cy="188" r="16" className="diagram-accent-fill" />
-        <Label x={448} y={268}>Skin-to-skin, hat, dry cover</Label>
-        <Label x={48} y={328}>Call 999 or 112. Keep the room warm. Dry the baby at once.</Label>
+        <rect x="400" y="150" width="190" height="90" rx="12" className="diagram-fill" />
+        <circle cx="450" cy="188" r="16" className="diagram-accent-fill" />
+        <Label x={400} y={268}>Skin-to-skin, hat, cover</Label>
+        <Label x={48} y={328}>Call 999 or 112. Keep warm. Dry the baby.</Label>
       </Frame>
     );
   }
@@ -867,7 +867,7 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={310} y={210}>Covered tank</Label>
         <path d="M180 260 V290" className="diagram-muted" />
         <Label x={48} y={318}>Dump the dirty first rain. Treat stored water before drinking.</Label>
-        <Label x={360} y={80}>1 mm rain ≈ 1 litre per m²</Label>
+        <Label x={360} y={80}>1 mm rain = 1 litre / m²</Label>
       </Frame>
     );
   }
@@ -900,7 +900,7 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={312} y={48}>Vent</Label>
         <Label x={250} y={200} anchor="middle">Roots on straw</Label>
         <Label x={250} y={280} anchor="middle">Soil cover, drained base</Label>
-        <Label x={48} y={328}>Check the clamp. A wet heap rots. Keep potatoes away from apples.</Label>
+        <Label x={48} y={328}>A wet clamp rots. Keep potatoes away from apples.</Label>
       </Frame>
     );
   }
@@ -916,7 +916,7 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={50} y={210}>Altostratus</Label>
         <path d="M300 250 C300 170 360 140 420 160 C470 120 540 150 540 210 C560 250 500 280 420 270 C340 290 280 270 300 250 Z" className="diagram-accent-fill" />
         <Label x={360} y={310}>Cumulonimbus</Label>
-        <Label x={40} y={340}>Thickening high cloud often means rain within 12 to 24 hours.</Label>
+        <Label x={40} y={340}>Thickening high cloud: rain in 12 to 24 hours.</Label>
       </Frame>
     );
   }
@@ -931,9 +931,10 @@ export function FieldDiagram({ id }: { id: string }) {
         <circle cx="120" cy="210" r="6" className="diagram-fill" />
         <circle cx="340" cy="200" r="6" className="diagram-accent-fill" />
         <Label x={70} y={200}>First mark: west</Label>
-        <Label x={350} y={196}>Later mark: east</Label>
+        <Label x={360} y={196}>Later: east</Label>
         <Label x={230} y={80}>Stick</Label>
-        <Label x={48} y={320}>The line from first to second mark runs west to east. Noon shadow points north.</Label>
+        <Label x={48} y={312}>First mark to second mark runs west to east.</Label>
+        <Label x={48} y={340}>The noon shadow points north.</Label>
       </Frame>
     );
   }
@@ -954,7 +955,7 @@ export function FieldDiagram({ id }: { id: string }) {
         <circle cx="450" cy="58" r="8" className="diagram-tip-fill" />
         <Label x={470} y={54}>Polaris</Label>
         <Label x={120} y={300}>Plough pointers</Label>
-        <Label x={48} y={336}>Polaris sits almost due north. Orion’s belt is only a rough east–west check.</Label>
+        <Label x={48} y={336}>Polaris is almost due north.</Label>
       </Frame>
     );
   }
@@ -972,7 +973,7 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={80} y={300}>Close contours: steep</Label>
         <path d="M340 230 H520 M340 270 H520" className="diagram-muted" />
         <Label x={340} y={300}>Wide contours: gentle</Label>
-        <Label x={48} y={340}>Check the contour interval on the map margin. Irish sheets have their own legend.</Label>
+        <Label x={48} y={340}>Check the contour interval on the map margin.</Label>
       </Frame>
     );
   }
@@ -988,7 +989,7 @@ export function FieldDiagram({ id }: { id: string }) {
         <rect x="460" y="110" width="90" height="60" className="diagram-fill" />
         <path d="M410 140 H460" className="diagram-danger" />
         <Label x={320} y={50}>Series: 24V</Label>
-        <Label x={48} y={280}>Parallel adds capacity. Series adds voltage and can destroy 12V kit.</Label>
+        <Label x={48} y={280}>Parallel adds capacity. Series adds voltage.</Label>
         <Label x={48} y={312}>Fuse every positive feed close to the battery.</Label>
       </Frame>
     );
@@ -1017,12 +1018,12 @@ export function FieldDiagram({ id }: { id: string }) {
         <rect x="80" y="140" width="180" height="110" className="diagram-fill" />
         <path d="M160 140 V70" className="diagram-stroke" />
         <path d="M160 70 L190 40" className="diagram-danger" />
-        <Label x={200} y={48}>Snapped stub</Label>
-        <path d="M168 90 L280 40" className="diagram-accent" />
-        <Label x={290} y={48}>Copper wire or coat hanger</Label>
-        <rect x="360" y="150" width="180" height="80" className="diagram-stroke" />
-        <Label x={376} y={196}>Headphone lead as aerial</Label>
-        <Label x={48} y={320}>Clean battery crust first. Match any external pack to the radio voltage.</Label>
+        <Label x={200} y={36}>Snapped stub</Label>
+        <path d="M168 90 L280 70" className="diagram-accent" />
+        <Label x={290} y={64}>Wire or coat hanger</Label>
+        <rect x="360" y="150" width="230" height="80" className="diagram-stroke" />
+        <Label x={376} y={196}>Headphone lead aerial</Label>
+        <Label x={48} y={320}>Clean battery crust. Match the pack voltage.</Label>
       </Frame>
     );
   }
@@ -1033,15 +1034,16 @@ export function FieldDiagram({ id }: { id: string }) {
         <path d="M40 60 H160" className="diagram-accent" />
         <Label x={40} y={48}>Long aerial</Label>
         <rect x="160" y="90" width="40" height="140" className="diagram-fill" />
-        <Label x={150} y={250}>Coil</Label>
+        <Label x={108} y={168}>Coil</Label>
         <path d="M200 120 H260" className="diagram-stroke" />
         <path d="M260 110 L290 130 L260 150 Z" className="diagram-accent-fill" />
         <Label x={250} y={90}>Diode</Label>
-        <circle cx="360" cy="130" r="28" className="diagram-stroke" />
-        <Label x={330} y={180}>Earpiece</Label>
-        <path d="M180 230 V290 H40" className="diagram-stroke" />
-        <path d="M360 158 V290" className="diagram-stroke" />
-        <Label x={48} y={320}>Earth stake in damp ground. Receive only. Keep clear of power lines.</Label>
+        <circle cx="400" cy="130" r="28" className="diagram-stroke" />
+        <Label x={440} y={136}>Earpiece</Label>
+        <path d="M180 230 V280 H40" className="diagram-stroke" />
+        <path d="M400 158 V280" className="diagram-stroke" />
+        <Label x={48} y={312}>Earth stake in damp ground. Receive only.</Label>
+        <Label x={48} y={340}>Keep the aerial clear of power lines.</Label>
       </Frame>
     );
   }
@@ -1061,7 +1063,7 @@ export function FieldDiagram({ id }: { id: string }) {
         <rect x="470" y="110" width="90" height="50" className="diagram-accent-fill" />
         <Label x={478} y={140}>Battery</Label>
         <Label x={48} y={280}>Back off regeneration before the set squeals.</Label>
-        <Label x={48} y={312}>A salvaged pocket FM radio is usually better than a home-built set.</Label>
+        <Label x={48} y={312}>A pocket FM radio is usually better.</Label>
       </Frame>
     );
   }
@@ -1077,8 +1079,8 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={286} y={276}>Radio</Label>
         <Label x={120} y={140}>About 75 cm</Label>
         <Label x={420} y={140}>About 75 cm</Label>
-        <Label x={200} y={80}>Half-wave dipole, about 1.5 m tip to tip at 98 MHz</Label>
-        <Label x={48} y={330}>Hang it high and horizontal. Turn it until the station is clearest.</Label>
+        <Label x={320} y={48} anchor="middle">About 1.5 m tip to tip at 98 MHz</Label>
+        <Label x={48} y={330}>Hang high and horizontal. Turn to clear the station.</Label>
       </Frame>
     );
   }
@@ -1092,8 +1094,8 @@ export function FieldDiagram({ id }: { id: string }) {
         <path d="M340 160 A70 70 0 0 1 470 160" className="diagram-accent" />
         <path d="M460 148 L478 162 L456 170" className="diagram-accent" />
         <Label x={360} y={120}>Rotate the radio</Label>
-        <Label x={340} y={220}>Loudest broadside to the station</Label>
-        <Label x={48} y={300}>The quietest angle can null interference. Height still helps.</Label>
+        <Label x={340} y={220}>Loudest broadside on</Label>
+        <Label x={48} y={300}>The quietest angle can null noise.</Label>
       </Frame>
     );
   }

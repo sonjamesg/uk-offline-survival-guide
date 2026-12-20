@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   allArticles,
   buildSearchDocs,
@@ -238,6 +238,7 @@ function SearchModal({
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("");
   const [severity, setSeverity] = useState<Severity | "">("");
+  const inputRef = useRef<HTMLInputElement>(null);
   const hits = useMemo(
     () => searchCorpus(docs, query, { kind, severity }, 40),
     [docs, query, kind, severity],
@@ -245,6 +246,8 @@ function SearchModal({
 
   useEffect(() => {
     if (!open) return;
+    inputRef.current?.focus();
+    inputRef.current?.select();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -258,6 +261,7 @@ function SearchModal({
       <div className="modal" onClick={(event) => event.stopPropagation()}>
         <div className="search-box">
           <input
+            ref={inputRef}
             autoFocus
             type="search"
             value={query}
