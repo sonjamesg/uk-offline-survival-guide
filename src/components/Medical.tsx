@@ -8,6 +8,9 @@ import {
 } from "../data/medical";
 import { findArticle } from "../data";
 import type { MedicalCategory, MedicalEntry, Severity, SpeciesImageMeta } from "../data/types";
+import { FilterBar } from "./FilterBar";
+import { BleedingActions } from "./EmergencyActions";
+import { CprTool } from "./FieldTools";
 
 const photos = medicalImages as Record<string, SpeciesImageMeta>;
 
@@ -60,49 +63,37 @@ export function MedicalLibrary() {
     <div>
       <p className="kicker">UK first aid and illness</p>
       <h1>Medical Library</h1>
-      <p className="lede lede-full">
-        Photographed help for injury and illness: what to look for, what you can do, what not to do, and when to call 999 or NHS 111.
-        Photographs are bundled for offline use. This is first-aid self-help, not a substitute for professional care.
-      </p>
-      <p className="lede lede-short">First-aid self-help. Call 999 or 112 if life is at risk. Not a substitute for professional care.</p>
-      <div className="callout critical">
-        <strong>LIFE-THREATENING EMERGENCY</strong>
-        <span className="lede-full">Call 999 or 112 for severe bleeding, not breathing, choking, chest pain, stroke signs, anaphylaxis, or a person who is collapsing. Use NHS 111 for urgent advice that is not immediately life-threatening.</span>
-        <span className="lede-short">Call 999 or 112 now. Use NHS 111 if it is not immediately life-threatening.</span>
-      </div>
-      <div className="toolbar medical-shortcuts">
-        {emergencyShortcuts.map(([id, label]) => (
+      <p className="lede lede-short">Call 999 or 112 if life is at risk. First-aid self-help, not a substitute for professional care.</p>
+      <div className="toolbar medical-shortcuts compact-shortcuts">
+        {emergencyShortcuts.slice(0, 4).map(([id, label]) => (
           <a key={id} className="ghost-btn" href={`#/medical/${id}`}>{label}</a>
         ))}
+        <a className="solid-btn" href="tel:999">Call 999</a>
+      </div>
+      <FilterBar
+        query={query}
+        onQuery={setQuery}
+        placeholder="Search injury, illness, symptoms…"
+        countLabel={`${filtered.length} of ${medicalLibrary.length} conditions`}
+        activeCount={(category ? 1 : 0) + (severity ? 1 : 0)}
+      >
+        <select value={category} onChange={(event) => setCategory(event.target.value as MedicalCategory | "")}>
+          <option value="">Any situation</option>
+          <option value="injury">Injury</option>
+          <option value="emergency">Emergency</option>
+          <option value="illness">Illness</option>
+          <option value="environment">Cold, heat & exposure</option>
+          <option value="bite">Bites & stings</option>
+        </select>
+        <select value={severity} onChange={(event) => setSeverity(event.target.value as Severity | "")}>
+          <option value="">Any severity</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="routine">Routine</option>
+        </select>
         <a className="ghost-btn" href="#/guide/uk-emergency-help">999 / 111 guide</a>
-        <a className="ghost-btn" href="#/encyclopedia/medicine">Medicine guides</a>
         <a className="ghost-btn" href="#/medicines">Medicines when supply stops</a>
-      </div>
-      <div className="plant-filters panel">
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search injury, illness, symptoms…"
-        />
-        <div className="filters">
-          <select value={category} onChange={(event) => setCategory(event.target.value as MedicalCategory | "")}>
-            <option value="">Any situation</option>
-            <option value="injury">Injury</option>
-            <option value="emergency">Emergency</option>
-            <option value="illness">Illness</option>
-            <option value="environment">Cold, heat & exposure</option>
-            <option value="bite">Bites & stings</option>
-          </select>
-          <select value={severity} onChange={(event) => setSeverity(event.target.value as Severity | "")}>
-            <option value="">Any severity</option>
-            <option value="critical">Critical</option>
-            <option value="high">High</option>
-            <option value="routine">Routine</option>
-          </select>
-        </div>
-        <p className="mono">{filtered.length} of {medicalLibrary.length} conditions</p>
-      </div>
+      </FilterBar>
       <div className="plant-grid">
         {filtered.map((item) => (
           <a key={item.id} className="plant-card" href={`#/medical/${item.id}`}>
@@ -142,20 +133,27 @@ export function MedicalDetail({ id }: { id: string }) {
   return (
     <article className="article plant-detail">
       <p className="kicker"><a href="#/medical">Medical library</a></p>
-      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph for ${item.name}`}>
-        <img className="plant-hero-photo" src={medicalImagePath(item.id)} alt={item.name} />
-        <span>Tap to enlarge</span>
-      </button>
+      {item.id === "severe-bleeding" ? <BleedingActions photo /> : (
+        <div className="callout critical">
+          <strong>GET HELP</strong>
+          {item.callHelp}
+          <div className="toolbar">
+            <a className="solid-btn" href="tel:999">Call 999</a>
+            <a className="ghost-btn" href="tel:112">Call 112</a>
+          </div>
+        </div>
+      )}
+      {item.id === "cpr" && <CprTool compact />}
       <div className="meta">
         <span className={`badge ${severityClass(item.severity)}`}>{item.severity}</span>
         <span>{medicalCategoryLabel[item.category]}</span>
       </div>
       <h1>{item.name}</h1>
       <p className="lede">{item.summary}</p>
-      <div className="callout critical">
-        <strong>GET HELP</strong>
-        {item.callHelp}
-      </div>
+      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph for ${item.name}`}>
+        <img className="plant-hero-photo" src={item.id === "severe-bleeding" ? "/images/medical/direct-pressure.webp" : medicalImagePath(item.id)} alt={item.id === "severe-bleeding" ? "Direct pressure on a bleeding wound" : item.name} />
+        <span>Tap to enlarge</span>
+      </button>
       <h2>What to look for</h2>
       <ul className="bullets">{item.lookFor.map((point) => <li key={point}>{point}</li>)}</ul>
       <h2>What you can do</h2>
@@ -200,7 +198,7 @@ export function MedicalDetail({ id }: { id: string }) {
       </p>
       {zoom && (
         <div className="lightbox" onClick={() => setZoom(false)} role="dialog" aria-modal="true">
-          <img className="lightbox-photo" src={medicalImagePath(item.id)} alt={item.name} />
+          <img className="lightbox-photo" src={item.id === "severe-bleeding" ? "/images/medical/direct-pressure.webp" : medicalImagePath(item.id)} alt={item.id === "severe-bleeding" ? "Direct pressure on a bleeding wound" : item.name} />
           <button className="ghost-btn" onClick={() => setZoom(false)}>Close</button>
         </div>
       )}

@@ -7,6 +7,7 @@ import {
   medicineLibrary,
 } from "../data/medicines";
 import type { MedicineCategory, MedicineEntry, Severity, SpeciesImageMeta } from "../data/types";
+import { FilterBar } from "./FilterBar";
 
 const photos = medicineImages as Record<string, SpeciesImageMeta>;
 
@@ -44,47 +45,30 @@ export function MedicinesLibrary() {
     <div>
       <p className="kicker">No-supply pharmaceuticals</p>
       <h1>Medicines When Supply Stops</h1>
-      <p className="lede lede-full">
-        What people who depend on insulin, steroids, inhalers, heart medicines, and other pharmaceuticals can actually do if the pharmacy is gone.
-        Photographs are bundled for offline use. This is preparedness guidance, not a substitute for a prescriber or pharmacist.
-      </p>
-      <p className="lede lede-short">Preparedness guidance if the pharmacy is gone. Not a substitute for a prescriber.</p>
-      <div className="callout critical">
-        <strong>NO HOMEMADE INSULIN</strong>
-        <span className="lede-full">There is no food, herb, or kitchen process that replaces insulin in type 1 diabetes. Missing insulin can cause ketoacidosis within hours.</span>
-        <span className="lede-short">Nothing replaces insulin. Missing it can cause ketoacidosis within hours.</span>
-      </div>
-      <div className="toolbar chip-strip">
-        <a className="ghost-btn" href="#/guide/medicines-no-supply">When medicines run out</a>
+      <p className="lede lede-short">Nothing replaces insulin. Missing it can cause ketoacidosis within hours.</p>
+      <FilterBar
+        query={query}
+        onQuery={setQuery}
+        placeholder="Search insulin, steroids, inhalers…"
+        countLabel={`${filtered.length} of ${medicineLibrary.length} medicine groups`}
+        activeCount={(category ? 1 : 0) + (severity ? 1 : 0)}
+      >
+        <select value={category} onChange={(event) => setCategory(event.target.value as MedicineCategory | "")}>
+          <option value="">Any group</option>
+          <option value="critical">Cannot miss</option>
+          <option value="chronic">Long-term condition</option>
+          <option value="infection">Infection</option>
+          <option value="device">Device or storage</option>
+        </select>
+        <select value={severity} onChange={(event) => setSeverity(event.target.value as Severity | "")}>
+          <option value="">Any severity</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="routine">Routine</option>
+        </select>
         <a className="ghost-btn" href="#/guide/insulin-no-supply">Insulin when there is no supply</a>
-        <a className="ghost-btn" href="#/guide/critical-medicines">Medicines you must not stop</a>
-        <a className="ghost-btn" href="#/guide/uk-emergency-medicine-supply">UK emergency supply</a>
         <a className="ghost-btn" href="#/medical">Medical library</a>
-      </div>
-      <div className="plant-filters panel">
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search insulin, steroids, inhalers…"
-        />
-        <div className="filters">
-          <select value={category} onChange={(event) => setCategory(event.target.value as MedicineCategory | "")}>
-            <option value="">Any group</option>
-            <option value="critical">Cannot miss</option>
-            <option value="chronic">Long-term condition</option>
-            <option value="infection">Infection</option>
-            <option value="device">Device or storage</option>
-          </select>
-          <select value={severity} onChange={(event) => setSeverity(event.target.value as Severity | "")}>
-            <option value="">Any severity</option>
-            <option value="critical">Critical</option>
-            <option value="high">High</option>
-            <option value="routine">Routine</option>
-          </select>
-        </div>
-        <p className="mono">{filtered.length} of {medicineLibrary.length} medicine groups</p>
-      </div>
+      </FilterBar>
       <div className="plant-grid">
         {filtered.map((item) => (
           <a key={item.id} className="plant-card" href={`#/medicines/${item.id}`}>
@@ -116,20 +100,38 @@ export function MedicineDetail({ id }: { id: string }) {
   return (
     <article className="article plant-detail">
       <p className="kicker"><a href="#/medicines">Medicines library</a></p>
-      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph for ${item.name}`}>
-        <img className="plant-hero-photo" src={medicineImagePath(item.id)} alt={item.name} />
-        <span>Tap to enlarge</span>
-      </button>
+      <div className="callout critical">
+        <strong>GET HELP</strong>
+        {item.callHelp}
+        <div className="toolbar">
+          <a className="solid-btn" href="tel:999">Call 999</a>
+          <a className="ghost-btn" href="tel:111">NHS 111</a>
+          {item.id === "insulin" && <a className="ghost-btn" href="tel:03451232399">Diabetes UK 0345 123 2399</a>}
+        </div>
+      </div>
+      {item.id === "insulin" && (
+        <section className="panel">
+          <h2>Fridge failure and sick days</h2>
+          <ul className="bullets">
+            <li>Unopened insulin belongs at 2–8°C and must never freeze. In-use insulin is usually kept below about 25–28°C for up to 28 days.</li>
+            <li>If the fridge fails, keep the door shut. A closed fridge often holds cold for several hours. Move insulin to the coolest shaded place, away from sun, a car, or a heater.</li>
+            <li>A Frio-style evaporative wallet can keep insulin cool if you have one and water to reactivate it. Do not put insulin directly on ice or in a freezer.</li>
+            <li>Illness raises blood sugar. Do not stop basal insulin because food is short or the person is unwell. Follow the written sick-day plan and keep drinking if fully alert.</li>
+            <li>Vomiting, deep sighing breaths, fruity breath, abdominal pain, or confusion can be ketoacidosis. Call 999.</li>
+          </ul>
+          <p><a className="solid-btn" href="tel:03451232399">Call Diabetes UK 0345 123 2399</a></p>
+        </section>
+      )}
       <div className="meta">
         <span className={`badge ${item.severity}`}>{item.severity}</span>
         <span>{medicineCategoryLabel[item.category]}</span>
       </div>
       <h1>{item.name}</h1>
       <p className="lede">{item.summary}</p>
-      <div className="callout critical">
-        <strong>GET HELP</strong>
-        {item.callHelp}
-      </div>
+      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph for ${item.name}`}>
+        <img className="plant-hero-photo" src={medicineImagePath(item.id)} alt={item.name} />
+        <span>Tap to enlarge</span>
+      </button>
       <h2>What it does</h2>
       <p>{item.whatItDoes}</p>
       <h2>If the supply stops</h2>

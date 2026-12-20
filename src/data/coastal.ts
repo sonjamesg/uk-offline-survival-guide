@@ -5,9 +5,9 @@ export const coastalGuides: Article[] = [
     id: "cornish-sea-fishing",
     kind: "guide",
     domain: "coastal",
-    title: "How to Fish the North Cornish Coast",
+    title: "How to Fish UK & Irish Coasts",
     summary:
-      "Improvised handlines, mackerel feathers, sliding floats off rock marks, and running ledgers for Newquay beaches and the Gannel.",
+      "Improvised handlines, mackerel feathers, sliding floats off rock marks, and running ledgers for Atlantic, North Sea, Irish Sea, and Channel shores. Cornwall example: Newquay and the Gannel.",
     severity: "high",
     tags: ["fishing", "cornwall", "newquay", "handline", "feathers", "float", "ledger"],
     minutes: 14,
@@ -19,14 +19,14 @@ export const coastalGuides: Article[] = [
           "Tell someone your mark and return time. Fish with another person on rock ledges.",
           "Wear a lifejacket on rocks and harbour walls. A dry bag is not a buoyancy aid.",
           "Check tide, swell, and wind. A mark that is kind at low water can be cut off or swept two hours later.",
-          "Sea fishing in England does not need an Environment Agency rod licence, but minimum sizes, bass rules, and Cornwall IFCA byelaws still apply. Check current rules before you keep fish.",
+          "Sea fishing from the shore in England does not need an Environment Agency rod licence, but minimum sizes, bass rules, and local IFCA byelaws still apply. Scotland, Wales, Northern Ireland, and the Republic have their own rules. Check current rules before you keep fish.",
           "Take only what you will eat or preserve the same day.",
         ],
         callouts: [
           {
             kind: "critical",
             title: "CRITICAL WARNING",
-            text: "North Cornwall swell can throw a wave over a ledge that looked dry. If the sea is already wetting the rock behind you, leave.",
+            text: "Atlantic and Channel swell can throw a wave over a ledge that looked dry. If the sea is already wetting the rock behind you, leave.",
           },
         ],
       },
@@ -66,7 +66,7 @@ export const coastalGuides: Article[] = [
         diagram: "feather-rig",
       },
       {
-        heading: "Sliding float off Cornish rock marks",
+        heading: "Sliding float off rock marks",
         body: [
           "A sliding float lets you fish deeper water from a ledge than a fixed float allows. It is useful for wrasse, pollock near the kelp, and bass in the wash.",
         ],
@@ -94,12 +94,12 @@ export const coastalGuides: Article[] = [
         diagram: "running-ledger",
       },
       {
-        heading: "Newquay marks in plain language",
+        heading: "Marks in plain language",
         bullets: [
-          "Surf beaches such as Fistral and nearby strands: bass and flatfish, especially on the flood and at dusk. Watch dumping waves and rip currents.",
+          "Surf beaches: bass and flatfish, especially on the flood and at dusk. Watch dumping waves and rip currents. Cornwall example: Fistral.",
           "Harbour walls: mullet, mackerel in season, and night fishing for dogfish. Walls are slippery and busy.",
           "Rock marks and headlands: pollock, wrasse, and mackerel. These are the marks where swell and cut-off coves kill.",
-          "The Gannel and other estuaries: flounder, mullet, and bait. Mud and a flooding tide are the hazard.",
+          "Estuaries: flounder, mullet, and bait. Mud and a flooding tide are the hazard. Cornwall example: the Gannel.",
         ],
       },
     ],
@@ -108,7 +108,7 @@ export const coastalGuides: Article[] = [
     id: "cornish-coastal-baits",
     kind: "guide",
     domain: "coastal",
-    title: "Free Cornish Coastal Baits",
+    title: "Free Coastal Baits",
     summary:
       "How to gather lugworm, ragworm, peeler crab, limpets, mussels, razorfish, mackerel strip, and sandeel without wrecking the shore.",
     severity: "routine",
@@ -165,23 +165,23 @@ export const coastalGuides: Article[] = [
     id: "north-cornwall-tides",
     kind: "guide",
     domain: "coastal",
-    title: "North Cornwall Tide, Swell & Shellfish Safety",
+    title: "Tide, Swell & Shellfish Safety",
     summary:
-      "Spring ranges of 6–7 m and more, groundswell on rock ledges, cut-off coves, rip currents, and shellfish warnings after rain.",
+      "Large spring ranges, groundswell on rock ledges, cut-off coves, rip currents, and shellfish warnings after rain, from the Bristol Channel to the North Sea and Irish coasts.",
     severity: "critical",
     tags: ["tide", "swell", "rip current", "newquay", "shellfish", "cso", "cornwall"],
     minutes: 10,
     related: ["uk-coastal-foraging", "cornish-sea-fishing", "uk-emergency-help", "uk-terrain-hazards"],
     sections: [
       {
-        heading: "The Atlantic range",
+        heading: "Tidal range around Britain and Ireland",
         body: [
-          "North Cornwall has a large tidal range. Springs commonly run about 6–7 m and can be more on equinoctial tides. A rock that is a fishing seat at low water can be an island, then underwater, on the flood.",
+          "Many UK and Irish coasts have a large tidal range. North Cornwall springs commonly run about 6–7 m and can be more on equinoctial tides; the Bristol Channel is larger still, while much of the North Sea is smaller. A rock that is a fishing seat at low water can be an island, then underwater, on the flood.",
         ],
         bullets: [
           "Springs follow new and full moon. Neaps are smaller, but swell can still make a neap dangerous.",
           "The flood often covers flat sand and estuary channels faster than people walk.",
-          "Learn the tide times for Newquay before you leave the house, and add a margin for swell.",
+          "Learn the tide times for the mark you will fish before you leave the house, and add a margin for swell. Cornwall example: Newquay.",
         ],
         callouts: [
           {
@@ -265,7 +265,7 @@ export const coastalGuides: Article[] = [
           "Dry salt: split or fillet the fish, cover every surface with coarse salt, and leave it on a rack so liquid can drain. After 12–24 hours, brush off excess salt and dry in moving air.",
           "Brine: dissolve salt in clean water until a peeled potato just floats, about a saturated kitchen brine. Submerge fillets for a few hours to overnight, depending on thickness, then dry.",
           "Salt draws water and slows spoilage. It does not replace cleanliness, and it does not make rotten fish safe.",
-          "Keep salted fish covered from rain and insects. In damp Cornish air, finish it in a breeze or a gentle smoke.",
+          "Keep salted fish covered from rain and insects. In damp coastal air, finish it in a breeze or a gentle smoke.",
         ],
       },
       {

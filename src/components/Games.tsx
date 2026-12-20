@@ -141,9 +141,27 @@ function CheckerBoard({ kings }: { kings: boolean }) {
       cells.push(<rect key={`${row}-${col}`} x={160 + col * 40} y={20 + row * 40} width="40" height="40" className={dark ? "diagram-fill" : "diagram-stroke"} />);
     }
   }
+  const chessBack = ["♜", "♞", "♝", "♛", "♚", "♝", "♞", "♜"];
+  const pieces = kings ? (
+    <g className="diagram-label" fontSize="22">
+      {chessBack.map((piece, col) => (
+        <text key={`b${col}`} x={180 + col * 40} y={48} textAnchor="middle">{piece}</text>
+      ))}
+      {Array.from({ length: 8 }, (_, col) => (
+        <text key={`bp${col}`} x={180 + col * 40} y={88} textAnchor="middle">♟</text>
+      ))}
+      {Array.from({ length: 8 }, (_, col) => (
+        <text key={`wp${col}`} x={180 + col * 40} y={288} textAnchor="middle">♙</text>
+      ))}
+      {["♖", "♘", "♗", "♕", "♔", "♗", "♘", "♖"].map((piece, col) => (
+        <text key={`w${col}`} x={180 + col * 40} y={328} textAnchor="middle">{piece}</text>
+      ))}
+    </g>
+  ) : null;
   return (
     <g>
       {cells}
+      {pieces}
       <text x="320" y="350" textAnchor="middle" className="diagram-label">{kings ? "Chess: 8×8, white at the bottom" : "Draughts: play on the dark squares"}</text>
     </g>
   );

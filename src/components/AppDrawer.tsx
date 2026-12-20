@@ -1,4 +1,6 @@
 import { useEffect, useRef } from "react";
+import { REGIONS, type RegionId } from "../lib/region";
+import type { ThemeMode } from "../lib/storage";
 
 export type DrawerIconName =
   | "act"
@@ -14,7 +16,8 @@ export type DrawerIconName =
   | "vault"
   | "tools"
   | "settings"
-  | "save";
+  | "save"
+  | "search";
 
 export const DRAWER_GROUPS: Array<{
   title: string;
@@ -31,7 +34,7 @@ export const DRAWER_GROUPS: Array<{
   { title: "+50 Essentials", icon: "essentials", links: [["#/essentials", "Essentials"], ["#/encyclopedia", "Encyclopedia"]] },
   { title: "Reference Manuals", icon: "library", links: [["#/library", "Library"]] },
   { title: "Games Reference", icon: "games", links: [["#/games", "Games"]] },
-  { title: "Field Vault", icon: "vault", links: [["#/vault", "Vault"], ["#/checklists", "Checklists"], ["#/family-card", "Family card"]] },
+  { title: "Personal", icon: "vault", links: [["#/family-card", "Family card"], ["#/checklists", "Checklists"], ["#/vault", "Field Vault"]] },
   { title: "Tools", icon: "tools", links: [["#/tools", "Tools"]] },
 ];
 
@@ -50,17 +53,34 @@ function DrawerIcon({ name }: { name: DrawerIconName }) {
   if (name === "vault") return <svg {...common}><rect x="4" y="5" width="16" height="14" rx="2" /><circle cx="12" cy="12" r="3" /><path d="M12 12h3" /></svg>;
   if (name === "tools") return <svg {...common}><path d="M14.5 6.5a3.5 3.5 0 0 0-4.7 4.2L4 16.5 7.5 20l5.8-5.8a3.5 3.5 0 0 0 4.2-4.7l-2.2 2.2-1.8-1.8 2-2Z" /></svg>;
   if (name === "settings") return <svg {...common}><circle cx="12" cy="12" r="3" /><path d="M12 3v2.2M12 18.8V21M4.9 6.5l1.6 1.6M17.5 15.9l1.6 1.6M3 12h2.2M18.8 12H21M4.9 17.5l1.6-1.6M17.5 8.1l1.6-1.6" /></svg>;
+  if (name === "search") return <svg {...common}><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>;
   return <svg {...common}><path d="M12 4v10" /><path d="m8 10 4 4 4-4" /><path d="M5 19h14" /></svg>;
 }
+
+const THEME_LABEL: Record<ThemeMode, string> = {
+  tactical: "Tactical",
+  daylight: "Daylight",
+  night: "Night",
+};
 
 export function AppDrawer({
   open,
   onClose,
   onSaveToPhone,
+  region,
+  theme,
+  onRegion,
+  onTheme,
+  onSearch,
 }: {
   open: boolean;
   onClose: () => void;
   onSaveToPhone: () => void;
+  region: RegionId;
+  theme: ThemeMode;
+  onRegion: (region: RegionId) => void;
+  onTheme: (theme: ThemeMode) => void;
+  onSearch: () => void;
 }) {
   const startX = useRef<number | null>(null);
   const startY = useRef<number | null>(null);
@@ -78,6 +98,8 @@ export function AppDrawer({
       document.body.style.overflow = previous;
     };
   }, [open, onClose]);
+
+  const nextTheme: ThemeMode = theme === "tactical" ? "daylight" : theme === "daylight" ? "night" : "tactical";
 
   return (
     <div className={`drawer-root ${open ? "open" : ""}`} aria-hidden={!open}>
@@ -114,7 +136,15 @@ export function AppDrawer({
         <div className="drawer-quick">
           <a href="#/settings" onClick={onClose}><DrawerIcon name="settings" /><span>Settings</span></a>
           <button type="button" onClick={() => { onClose(); onSaveToPhone(); }}><DrawerIcon name="save" /><span>Save to Phone</span></button>
+          <button type="button" onClick={() => { onClose(); onSearch(); }}><DrawerIcon name="search" /><span>Search</span></button>
+          <button type="button" onClick={() => onTheme(nextTheme)}><span>Theme · {THEME_LABEL[theme]}</span></button>
         </div>
+        <label className="drawer-region">
+          <span>Region</span>
+          <select value={region} onChange={(event) => onRegion(event.target.value as RegionId)} aria-label="Region">
+            {REGIONS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
         <nav className="drawer-nav">
           {DRAWER_GROUPS.map((group) => (
             <section key={group.title} className="drawer-group">
@@ -125,10 +155,6 @@ export function AppDrawer({
             </section>
           ))}
         </nav>
-        <div className="drawer-foot">
-          <a href="#/settings" onClick={onClose}><DrawerIcon name="settings" /><span>Settings</span></a>
-          <button type="button" onClick={() => { onClose(); onSaveToPhone(); }}><DrawerIcon name="save" /><span>Save to Phone</span></button>
-        </div>
       </aside>
     </div>
   );

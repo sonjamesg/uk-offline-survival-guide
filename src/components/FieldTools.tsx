@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { loadJson, saveJson } from "../lib/storage";
+import { clearTourniquetTime, markTourniquetNow, readTourniquetAt } from "../lib/tourniquet";
 import {
   CONDITIONS,
   checkStock,
@@ -16,7 +17,6 @@ import { formatCoord, gridLabel, gridToLatLon, osGridReference } from "../lib/ge
 import { regionProfile, type RegionId } from "../lib/region";
 import {
   CPR_BPMS,
-  beatIntervalMs,
   startDriftFreeMetronome,
   type CprBpm,
   type CprMode,
@@ -347,7 +347,7 @@ interface VitalEntry {
   notes: string;
 }
 
-export function CprTool() {
+export function CprTool({ compact = false }: { compact?: boolean }) {
   const [running, setRunning] = useState(false);
   const [bpm, setBpm] = useState<CprBpm>(110);
   const [mode, setMode] = useState<CprMode>("hands");
@@ -356,7 +356,7 @@ export function CprTool() {
   const [cycleBeat, setCycleBeat] = useState(0);
   const [breathCue, setBreathCue] = useState(false);
   const [sound, setSound] = useState(false);
-  const [tourniquetAt, setTourniquetAt] = useState<number | null>(() => loadJson<number | null>("tourniquet-at", null));
+  const [tourniquetAt, setTourniquetAt] = useState<number | null>(() => readTourniquetAt());
   const [now, setNow] = useState(Date.now());
   const [vitals, setVitals] = useState<VitalEntry[]>(() => loadJson("vitals-log", []));
   const [draft, setDraft] = useState({ pulse: "", breathing: "", avpu: "A", notes: "" });
@@ -375,7 +375,7 @@ export function CprTool() {
 
   useEffect(() => {
     if (tourniquetAt) saveJson("tourniquet-at", tourniquetAt);
-    else localStorage.removeItem("survival-db:tourniquet-at");
+    else clearTourniquetTime();
   }, [tourniquetAt]);
 
   useEffect(() => {
@@ -450,26 +450,27 @@ export function CprTool() {
 
   return (
     <div className="cpr-tool">
-      <p className="kicker">Field tool</p>
-      <h1>CPR Metronome & Casualty Timers</h1>
-      <p className="lede">
-        Resuscitation Council UK 2025 adult guidance, used on UK courses from January 2026. This timer helps you keep the beat. It is not a substitute for a first-aid course.
-      </p>
-      <section className="panel">
-        <h2>What to do</h2>
-        <ol className="steps">
-          <li>Check it is safe, then check whether the person responds.</li>
-          <li>If they are unresponsive, call 999 immediately. Assess breathing while the call connects. Do not wait to confirm abnormal breathing before calling.</li>
-          <li>If they are unresponsive and not breathing normally, start chest compressions. Gasping or panting is not normal breathing.</li>
-          <li>Push in the centre of the chest, 5–6 cm deep on an adult, and let the chest come fully back up.</li>
-          <li>Keep the rate at 100–120 compressions a minute. That is about two pushes a second, the tempo of Stayin’ Alive. It feels brisk because that is the correct rate.</li>
-          <li>If you are trained and able, give 30 compressions then 2 rescue breaths. If you are untrained or unable to give breaths, do continuous hands-only compressions.</li>
-          <li>Send someone for an AED if one is nearby, and follow its prompts.</li>
-        </ol>
-        <p>The number of compressions in a cycle has not changed: trained rescuers still use 30 compressions and 2 breaths. The 2025 change is to call 999 for any unresponsive person before assessing breathing.</p>
-      </section>
-      <section className={`panel cpr-panel ${beat ? "beat" : ""} ${breathCue ? "breath" : ""}`}>
-        <h2>CPR metronome</h2>
+      {!compact && <p className="kicker">Field tool</p>}
+      {!compact && <h1>CPR Metronome & Casualty Timers</h1>}
+      {compact && <p className="kicker">CPR metronome</p>}
+      <section className={`panel cpr-panel cpr-start ${beat ? "beat" : ""} ${breathCue ? "breath" : ""}`}>
+        <div className="toolbar cpr-actions">
+          <button
+            className="solid-btn cpr-start-btn"
+            onClick={() => {
+              compressions.current = 0;
+              setCount(0);
+              setCycleBeat(0);
+              setBreathCue(false);
+              setRunning(true);
+              startMetronome(bpm);
+            }}
+          >
+            {running ? "Restart" : "Start"}
+          </button>
+          <button className="ghost-btn" onClick={stopCpr}>Stop</button>
+          <a className="solid-btn" href="tel:999">Call 999</a>
+        </div>
         <div className="day-pills" role="group" aria-label="Compression rate">
           {CPR_BPMS.map((value) => (
             <button
@@ -488,29 +489,26 @@ export function CprTool() {
         <div className="ration-tabs" role="group" aria-label="CPR mode">
           <button type="button" className={mode === "hands" ? "solid-btn" : "ghost-btn"} onClick={() => { setMode("hands"); setBreathCue(false); }}>Hands-only</button>
           <button type="button" className={mode === "cycle" ? "solid-btn" : "ghost-btn"} onClick={() => setMode("cycle")}>30:2 trained</button>
-        </div>
-        <p className="cpr-count">{breathCue ? "2 rescue breaths" : mode === "cycle" ? `${cycleBeat || 0} / 30` : `${count}`}</p>
-        <p>{formatNumber(beatIntervalMs(bpm), 2)} ms between beats at {bpm} BPM.</p>
-        <p>{running ? (breathCue ? "Give 2 rescue breaths, just enough to make the chest rise, then compressions resume." : "Compress hard and fast in the centre of the chest.") : "Start only if the person is unresponsive and not breathing normally."}</p>
-        <div className="toolbar cpr-actions">
-          <button
-            className="solid-btn"
-            onClick={() => {
-              compressions.current = 0;
-              setCount(0);
-              setCycleBeat(0);
-              setBreathCue(false);
-              setRunning(true);
-              startMetronome(bpm);
-            }}
-          >
-            {running ? "Restart" : "Start compressions"}
-          </button>
-          <button className="ghost-btn" onClick={stopCpr}>Stop</button>
           <button type="button" className={sound ? "solid-btn" : "ghost-btn"} onClick={() => setSound((value) => !value)}>
             {sound ? "Sound on" : "Sound off"}
           </button>
         </div>
+        <p className="cpr-count">{breathCue ? "2 rescue breaths" : mode === "cycle" ? `${cycleBeat || 0} / 30` : `${count}`}</p>
+        <p>{running ? (breathCue ? "Give 2 rescue breaths, just enough to make the chest rise, then compressions resume." : "Compress hard and fast in the centre of the chest.") : "Start only if the person is unresponsive and not breathing normally."}</p>
+      </section>
+      {!compact && <>
+      <section className="panel">
+        <h2>What to do</h2>
+        <ol className="steps">
+          <li>Check it is safe, then check whether the person responds.</li>
+          <li>If they are unresponsive, call 999 immediately. Assess breathing while the call connects. Do not wait to confirm abnormal breathing before calling.</li>
+          <li>If they are unresponsive and not breathing normally, start chest compressions. Gasping or panting is not normal breathing.</li>
+          <li>Push in the centre of the chest, 5–6 cm deep on an adult, and let the chest come fully back up.</li>
+          <li>Keep the rate at 100–120 compressions a minute. That is about two pushes a second, the tempo of Stayin’ Alive. It feels brisk because that is the correct rate.</li>
+          <li>If you are trained and able, give 30 compressions then 2 rescue breaths. If you are untrained or unable to give breaths, do continuous hands-only compressions.</li>
+          <li>Send someone for an AED if one is nearby, and follow its prompts.</li>
+        </ol>
+        <p>Resuscitation Council UK 2025 adult guidance. This timer helps you keep the beat. It is not a substitute for a first-aid course.</p>
       </section>
       <section className="panel">
         <h2>Tourniquet timer</h2>
@@ -523,8 +521,8 @@ export function CprTool() {
           <p>No tourniquet time recorded.</p>
         )}
         <div className="toolbar">
-          <button className="solid-btn" onClick={() => { const stamp = Date.now(); setTourniquetAt(stamp); setNow(stamp); }}>Mark tourniquet applied</button>
-          <button className="ghost-btn" onClick={() => setTourniquetAt(null)}>Clear time</button>
+          <button className="solid-btn" onClick={() => { const stamp = markTourniquetNow(); setTourniquetAt(stamp); setNow(stamp); }}>Start tourniquet timer</button>
+          <button className="ghost-btn" onClick={() => { clearTourniquetTime(); setTourniquetAt(null); }}>Clear time</button>
         </div>
         <p>Write the time on the casualty. Do not loosen a tourniquet once it is on. Get emergency help.</p>
       </section>
@@ -563,6 +561,7 @@ export function CprTool() {
           ))}
         </ul>
       </section>
+      </>}
     </div>
   );
 }

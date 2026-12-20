@@ -5,7 +5,7 @@ export const growingGuides: Article[] = [
     id: "cornwall-fast-crops",
     kind: "guide",
     domain: "growing",
-    title: "Ultra-Fast & No-Cook Crops for Mild South-West Coasts",
+    title: "Ultra-Fast & No-Cook Crops for Mild Coasts",
     summary:
       "Sprouts, microgreens, radishes, salad leaves, spinach, sea beet, spring onions, and peas that crop quickly in a mild maritime garden.",
     severity: "routine",
@@ -16,7 +16,7 @@ export const growingGuides: Article[] = [
       {
         heading: "Why fast crops matter here",
         body: [
-          "Cornwall’s mild, windy Zone 9a/9b climate lets hardy leaves grow for much of the year, but a survival garden still needs food that arrives in days and weeks, not next autumn. Start with crops you can eat raw if fuel is short.",
+          "Mild Atlantic and Irish Sea coasts can grow hardy leaves for much of the year, but a survival garden still needs food that arrives in days and weeks, not next autumn. Cornwall is one mild example. Start with crops you can eat raw if fuel is short.",
         ],
       },
       {
@@ -39,7 +39,7 @@ export const growingGuides: Article[] = [
         steps: [
           "Sow little and often. A 1 m strip of radish every two weeks beats one huge sowing that bolts.",
           "Use trays, buckets, or a sheltered bed. Wind shreds unprotected seedlings.",
-          "Keep compost damp, not sodden. Cornish rain helps, but pots still dry in a salt wind.",
+          "Keep compost damp, not sodden. Coastal rain helps, but pots still dry in a salt wind.",
           "Harvest outer leaves so the plant keeps growing.",
           "Sea beet can be gathered from the plant library rules if you are not growing it; cultivated perpetual spinach is the garden stand-in.",
         ],
@@ -52,7 +52,7 @@ export const growingGuides: Article[] = [
     domain: "growing",
     title: "High-Calorie & Year-Round Staples for Mild Coasts",
     summary:
-      "Early potatoes, turnips, kohl rabi, beans, courgettes, kale, sprouting broccoli, and Jerusalem artichokes for calories through a Cornish year.",
+      "Early potatoes, turnips, kohl rabi, beans, courgettes, kale, sprouting broccoli, and Jerusalem artichokes for calories through a mild coastal year.",
     severity: "routine",
     tags: ["potatoes", "kale", "beans", "artichokes", "cornwall", "calories"],
     minutes: 10,
@@ -61,13 +61,13 @@ export const growingGuides: Article[] = [
       {
         heading: "Calories first",
         table: {
-          headers: ["Crop", "Why it earns space", "Cornish note"],
+          headers: ["Crop", "Why it earns space", "Coastal note"],
           rows: [
-            ["Cornish early potatoes", "High calories per square metre", "Grow in ground, sacks, or buckets; earth up"],
+            ["Early potatoes", "High calories per square metre", "Grow in ground, sacks, or buckets; earth up"],
             ["Turnips and kohl rabi", "Roots and tops", "Fast enough for a hungry gap"],
             ["Runner and French beans", "Protein and repeated picking", "Need a windproof support"],
             ["Courgettes", "Heavy summer yield", "Pick small; plants hate cold wind"],
-            ["Kale and cavolo nero", "Winter leaves", "Stand through mild Cornish winters"],
+            ["Kale and cavolo nero", "Winter leaves", "Stand through mild coastal winters"],
             ["Purple sprouting broccoli", "Late winter and spring spears", "A hungry-gap crop"],
             ["Jerusalem artichokes", "Perennial tubers", "Almost zero maintenance once established"],
           ],
@@ -86,7 +86,7 @@ export const growingGuides: Article[] = [
       {
         heading: "Winter greens",
         bullets: [
-          "Kale, cavolo nero, and purple sprouting broccoli are the reliable outdoor winter crops on the Cornish coast.",
+          "Kale, cavolo nero, and purple sprouting broccoli are the reliable outdoor winter crops on mild British and Irish coasts.",
           "Net against pigeons. A hungry bird flock can strip a bed in a morning.",
           "Jerusalem artichokes spread. Give them a corner you can leave alone, and lift tubers as needed.",
         ],
@@ -111,13 +111,13 @@ export const growingGuides: Article[] = [
           "A solid wall makes wind swirl. A permeable windbreak of mesh, willow, or a hedge slows wind without the turbulence.",
           "Salt spray burns soft leaves. Grow the tender crops on the sheltered side of a fence, hedge, or building.",
           "After a gale, rinse salt from leaves with stored rainwater if the plants look scorched.",
-          "Stake beans and tall brassicas early. A Newquay wind will flatten an unstaked row.",
+          "Stake beans and tall brassicas early. A coastal gale will flatten an unstaked row. Cornwall example: Newquay.",
         ],
       },
       {
         heading: "Water and small spaces",
         bullets: [
-          "Cornwall is wet, then suddenly dry in a spring wind. Store roof water in covered butts.",
+          "Atlantic coasts are wet, then suddenly dry in a spring wind. Store roof water in covered butts.",
           "Mulch beds to hold moisture. Water pots in the morning.",
           "A small garden should prioritise potatoes, beans, and cut-and-come-again leaves over novelty crops.",
           "Buckets and sacks let a yard or balcony grow potatoes and salad. Drainage holes are essential.",

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { plants } from "../data";
+import { plantImagePath } from "../data/plants";
 import { ailmentLabel, remedies, remedyMethods, type AilmentId } from "../data/remedies";
+import { FilterBar } from "./FilterBar";
 
 export function RemediesLibrary({ focusId }: { focusId?: string }) {
   const [query, setQuery] = useState("");
@@ -32,29 +34,49 @@ export function RemediesLibrary({ focusId }: { focusId?: string }) {
     <div>
       <p className="kicker">UK herbs, with limits</p>
       <h1>Natural & Herbal Remedies</h1>
-      <p className="lede lede-full">
-        Preparation ratios and ailment lookups for common British and Irish plants. These are traditional self-help notes, not a substitute for medicine, a midwife, or emergency care.
-      </p>
-      <p className="lede lede-short">Traditional self-help notes. Not a substitute for medicine or emergency care.</p>
-      <div className="callout critical">
-        <strong>CRITICAL WARNING</strong>
-        <span className="lede-full">Herbs do not replace insulin, antibiotics, inhalers, or emergency treatment. If someone is struggling to breathe, bleeding heavily, confused, or getting worse, call 999 or 112.</span>
-        <span className="lede-short">Herbs do not replace emergency treatment. Call 999 or 112 if someone is getting worse.</span>
-      </div>
-      <h2>Ailment and plant lookup</h2>
-      <div className="plant-filters panel">
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search remedies, plants, ailments…" />
-        <div className="filters">
-          <select value={ailment} onChange={(event) => setAilment(event.target.value as AilmentId | "")}>
-            <option value="">Any ailment</option>
-            {Object.entries(ailmentLabel).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-          </select>
-          <select value={plantId} onChange={(event) => setPlantId(event.target.value)}>
-            <option value="">Any plant</option>
-            {plantOptions.map((plant) => <option key={plant.id} value={plant.id}>{plant.commonName}</option>)}
-          </select>
-        </div>
-        <p className="mono">{filtered.length} of {remedies.length} remedies</p>
+      <p className="lede lede-short">Traditional self-help notes. Herbs do not replace emergency treatment. Call 999 or 112 if someone is getting worse.</p>
+      <FilterBar
+        query={query}
+        onQuery={setQuery}
+        placeholder="Search remedies, plants, ailments…"
+        countLabel={`${filtered.length} of ${remedies.length} remedies`}
+        activeCount={(ailment ? 1 : 0) + (plantId ? 1 : 0)}
+      >
+        <select value={ailment} onChange={(event) => setAilment(event.target.value as AilmentId | "")}>
+          <option value="">Any ailment</option>
+          {Object.entries(ailmentLabel).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select>
+        <select value={plantId} onChange={(event) => setPlantId(event.target.value)}>
+          <option value="">Any plant</option>
+          {plantOptions.map((plant) => <option key={plant.id} value={plant.id}>{plant.commonName}</option>)}
+        </select>
+      </FilterBar>
+      <div className="plant-grid remedy-results">
+        {filtered.map((item) => {
+          const plant = plants.find((entry) => entry.id === item.plantIds[0]);
+          return (
+            <article className="plant-card remedy-card" key={item.id} id={item.id}>
+              {plant && <img className="plant-card-photo" src={plantImagePath(plant.id)} alt={plant.commonName} loading="lazy" />}
+              <div className="plant-card-body">
+                <h3>{item.name}</h3>
+                <p>{item.ailments.map((id) => ailmentLabel[id]).join(" · ")}</p>
+                <p>{item.preparation}</p>
+                <dl className="remedy-facts">
+                  <div><dt>Dose</dt><dd>{item.dose}</dd></div>
+                  <div><dt>Cautions</dt><dd>{item.cautions}</dd></div>
+                  <div><dt>Do not use if</dt><dd>{item.contraindications}</dd></div>
+                  <div className="remedy-flags"><dt>RED FLAGS</dt><dd>{item.redFlags}</dd></div>
+                </dl>
+                <p className="remedy-links">
+                  {item.plantIds.map((id) => {
+                    const linked = plants.find((entry) => entry.id === id);
+                    return linked ? <a key={id} className="ghost-btn" href={`#/plants/${id}`}>{linked.commonName}</a> : null;
+                  })}
+                </p>
+              </div>
+            </article>
+          );
+        })}
       </div>
       <h2>Preparation methods</h2>
       <div className="card-grid method-grid">
@@ -63,28 +85,6 @@ export function RemediesLibrary({ focusId }: { focusId?: string }) {
             <h3>{method.title}</h3>
             <p>{method.ratio}</p>
             <ul className="bullets">{method.steps.map((step) => <li key={step}>{step}</li>)}</ul>
-          </article>
-        ))}
-      </div>
-      <div className="card-grid remedy-results">
-        {filtered.map((item) => (
-          <article className="panel" key={item.id} id={item.id}>
-            <h3>{item.name}</h3>
-            <p>{item.ailments.map((id) => ailmentLabel[id]).join(" · ")}</p>
-            <p>{item.preparation}</p>
-            <p><strong>Dose:</strong> {item.dose}</p>
-            <p><strong>Cautions:</strong> {item.cautions}</p>
-            <p><strong>Do not use if:</strong> {item.contraindications}</p>
-            <div className="callout warning">
-              <strong>RED FLAGS</strong>
-              {item.redFlags}
-            </div>
-            <p>
-              {item.plantIds.map((id) => {
-                const plant = plants.find((entry) => entry.id === id);
-                return plant ? <a key={id} className="ghost-btn" href={`#/plants/${id}`}>{plant.commonName}</a> : null;
-              })}
-            </p>
           </article>
         ))}
       </div>

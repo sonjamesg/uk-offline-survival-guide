@@ -1879,6 +1879,113 @@ button.map-sheet-toggle, .map-sheet-head, .map-mobile-ui { display: none; }
   .settings-actions { grid-template-columns: 1fr 1fr; }
   .update-toast { left: auto; right: 16px; bottom: 16px; width: min(28rem, calc(100vw - 32px)); }
 }
+.filter-bar { margin: 0.7rem 0 0.9rem; }
+.filter-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+.filter-bar-row input { width: 100%; min-height: 44px; }
+.filter-bar-panel {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.filter-bar-panel select, .filter-bar-panel .ghost-btn, .filter-bar-panel .check-inline { width: 100%; }
+.lede-short { display: none; }
+.card-icon { display: block; font-size: 1.25rem; margin-bottom: 0.25rem; }
+.home-chip-groups { display: grid; gap: 0.7rem; margin-top: 0.8rem; }
+.home-topic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.status-grid a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  background: var(--bg-2);
+}
+.call-grid, .emergency-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0.7rem 0;
+}
+.call-btn {
+  display: grid;
+  gap: 0.15rem;
+  min-height: 64px;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--danger);
+  background: color-mix(in srgb, var(--danger) 16%, var(--bg-2));
+  color: inherit;
+  text-decoration: none;
+}
+.call-btn strong { font-size: 1.35rem; }
+.call-btn span { color: var(--muted); font-size: 0.82rem; }
+.emergency-first, .emergency-help { margin-bottom: 0.9rem; }
+.pressure-photo { margin: 0.7rem 0 0; }
+.pressure-photo img { width: 100%; max-height: 16rem; object-fit: cover; border: 1px solid var(--line); }
+.pressure-photo figcaption, .legal-note { color: var(--muted); font-size: 0.92rem; }
+.tourniquet-start { display: grid; gap: 0.35rem; align-content: start; }
+.cpr-start-btn { min-height: 52px; min-width: 7.5rem; font-size: 1.15rem; }
+.remedy-facts { display: grid; gap: 0.4rem; margin: 0.6rem 0; }
+.remedy-facts div { display: grid; gap: 0.1rem; }
+.remedy-facts dt { font-weight: 700; }
+.remedy-facts dd { margin: 0; color: var(--muted); }
+.remedy-flags dt, .remedy-flags dd { color: var(--danger); }
+.remedy-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.deadly-badge { border-width: 2px; font-weight: 700; letter-spacing: 0.06em; }
+.badge { white-space: normal; max-width: 100%; }
+.drawer-region {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0 12px 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.drawer-region select { width: 100%; min-height: 44px; }
+.drawer-quick { grid-template-columns: 1fr 1fr; }
+.field-diagram .diagram-label { font-size: 18px; }
+.location-box, .radio-first { margin-top: 0.7rem; }
+
+@media (min-width: 769px) {
+  .tactical-map .lede, .tactical-map .map-hint { display: none; }
+  .tactical-map h1 { font-size: 1.45rem; margin: 0.15rem 0 0.35rem; }
+  .tactical-map .map-toolbar, .tactical-map .map-style-switch { margin: 0.3rem 0; }
+  .leaflet-map { height: calc(100dvh - 13.5rem); }
+}
+
+@media (max-width: 1100px) {
+  .home-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .lede-short { display: block; }
+  .call-grid, .emergency-actions, .status-grid, .hub-grid { grid-template-columns: 1fr 1fr; }
+  .home-topic-grid { grid-template-columns: 1fr 1fr; }
+  .main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .plant-card .badge { white-space: normal; overflow: visible; text-overflow: unset; }
+  .filter-bar-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .home-actions { display: flex; }
+  .home-quick { display: none; }
+  .hero > .panel:not(.hero-brand) { display: block; }
+  .home-chip-groups .toolbar { margin: 0.3rem 0 0; }
+  .home-chip-groups .ghost-btn,
+  .home-chip-groups .solid-btn { flex: 1 1 calc(50% - 0.4rem); }
+}
+
 @media print {
   .drawer-root, .update-toast { display: none !important; }
 }

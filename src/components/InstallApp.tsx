@@ -6,11 +6,11 @@ import {
   isStandaloneDisplay,
   lockOfflineStorage,
   promptInstall,
-  readOfflineStorage,
   subscribeInstallPrompt,
 } from "../lib/installPrompt";
+import { formatOfflineStorage, readHonestOfflineStorage } from "../lib/offlineStatus";
 
-const PHOTO_COUNT = 164;
+const PHOTO_COUNT = 255;
 
 function appLink() {
   return `${window.location.origin}${window.location.pathname}`;
@@ -28,15 +28,9 @@ function useInstallState() {
   const stepsRef = useRef<HTMLDivElement>(null);
 
   async function refreshStorage() {
-    const snapshot = await readOfflineStorage();
+    const snapshot = await readHonestOfflineStorage();
     setPersisted(snapshot.persisted);
-    const size = snapshot.usageMb == null ? "cache size unknown" : `${snapshot.usageMb.toFixed(1)} MB cached`;
-    const lock = snapshot.persisted == null
-      ? "persistent storage status unknown"
-      : snapshot.persisted
-        ? "persistent storage granted"
-        : "persistent storage not granted yet";
-    setStorageNote(`${size} · ${snapshot.entries} cached items · ${lock}`);
+    setStorageNote(formatOfflineStorage(snapshot));
   }
 
   useEffect(() => {

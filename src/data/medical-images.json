@@ -64,7 +64,7 @@
     "file": "/images/medical/spinal-injury.webp",
     "sourceTitle": "Cervical_Spine_MRI_(T2W).jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cervical_Spine_MRI_(T2W).jpg",
-    "artist": "Андрей Королев 86",
+    "artist": "\u0410\u043d\u0434\u0440\u0435\u0439 \u041a\u043e\u0440\u043e\u043b\u0435\u0432 86",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "bytes": 9628
@@ -164,7 +164,7 @@
     "file": "/images/medical/stroke.webp",
     "sourceTitle": "File:Cerebral infarction.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cerebral_infarction.jpg",
-    "artist": "علاء",
+    "artist": "\u0639\u0644\u0627\u0621",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "bytes": 46368
@@ -272,12 +272,12 @@
   "carbon-monoxide": {
     "id": "carbon-monoxide",
     "file": "/images/medical/carbon-monoxide.webp",
-    "sourceTitle": "File:Carbon monoxide alarm.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carbon_monoxide_alarm.jpg",
-    "artist": "Santeri Viinamäki",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "bytes": 27582
+    "sourceTitle": "File:Kidde Carbon Monoxide Alarm (54751142273).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kidde_Carbon_Monoxide_Alarm_(54751142273).jpg",
+    "artist": "City of Detroit",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 36024
   },
   "tick-lyme": {
     "id": "tick-lyme",
@@ -648,5 +648,15 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "bytes": 18512
+  },
+  "direct-pressure": {
+    "id": "direct-pressure",
+    "file": "/images/medical/direct-pressure.webp",
+    "sourceTitle": "File:US Navy 061220-N-5758H-086 Hospital Corpsman 3rd Class Aloen Delapena, assigned to the 1st Medical Battalion, Camp Pendleton, applies clean bandages to a wound on the face of an Iraqi citizen.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:US_Navy_061220-N-5758H-086_Hospital_Corpsman_3rd_Class_Aloen_Delapena,_assigned_to_the_1st_Medical_Battalion,_Camp_Pendleton,_applies_clean_bandages_to_a_wound_on_the_face_of_an_Iraqi_citizen.jpg",
+    "artist": "U.S. Navy photo by Mass Communication Specialist Seaman Kenneth R. Hendrix",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "bytes": 116684
   }
 }

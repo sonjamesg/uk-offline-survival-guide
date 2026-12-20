@@ -127,8 +127,8 @@ export const storageGuides: Article[] = [
         ],
         bullets: [
           "Water-bath canning is for high-acid foods only, pH below 4.6: fruit, jams, pickles, and properly acidified tomatoes.",
-          "Pressure canning is mandatory for all low-acid foods: meat, Cornish fish, broths, beans, and plain vegetables.",
-          "A pressure canner must reach about 116°C, typically 10–15 PSI depending on the gauge, the recipe, and altitude. Follow the canner manual. Cornwall is near sea level, but the manual still rules.",
+          "Pressure canning is mandatory for all low-acid foods: meat, sea fish, broths, beans, and plain vegetables.",
+          "A pressure canner must reach about 116°C, typically 10–15 PSI depending on the gauge, the recipe, and altitude. Follow the canner manual. Most UK and Irish coasts are near sea level, but the manual still rules.",
           "Traditional Kilner clip jars with rubber rings are widely used for jams and fruit bottling. Many are not rated for pressure canning. Use jars and lids rated for the method you are using.",
         ],
         diagram: "canning-jars",
@@ -180,7 +180,7 @@ export const storageGuides: Article[] = [
           "Costco UK is useful for bulk rice, oats, tins, and oil if you can reach a warehouse and store the quantity.",
           "Booker and Makro supply catering packs. You usually need a trade account or a day pass, depending on the branch.",
           "UK bulk wholefood suppliers include BuyWholefoodsOnline, Suma Wholefoods, and Real Foods. Shipton Mill is a practical source for bulk flour and grains.",
-          "In Cornwall, local farm shops and mills can supply flour, oats, and sometimes whole grain. Ask what is milled locally and how fresh the flour is. Wholemeal flour is a short store.",
+          "Local farm shops and mills, including in Cornwall, can supply flour, oats, and sometimes whole grain. Ask what is milled locally and how fresh the flour is. Wholemeal flour is a short store.",
         ],
       },
       {

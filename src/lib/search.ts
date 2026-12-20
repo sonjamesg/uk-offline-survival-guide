@@ -60,6 +60,26 @@ function fuzzyTokenScore(queryToken: string, hayTokens: string[]): number {
   return best;
 }
 
+const EMPTY_PRIORITY = [
+  "act-severe-bleeding",
+  "medical-severe-bleeding",
+  "act-cpr-choking",
+  "medical-cpr",
+  "uk-emergency-help",
+  "act-water",
+  "map-tool",
+];
+
+function emptySearchScore(doc: SearchDoc): number {
+  const rank = EMPTY_PRIORITY.indexOf(doc.id);
+  if (rank >= 0) return 100 - rank;
+  if (doc.kind === "protocol") return 40;
+  if (doc.severity === "critical") return 30;
+  if (doc.kind === "medical" || doc.kind === "guide" || doc.kind === "playbook") return 16;
+  if (doc.kind === "game") return 1;
+  return 8;
+}
+
 function snippetFor(text: string, query: string): string {
   const clean = text.replace(/\s+/g, " ").trim();
   if (!clean) return "";
@@ -87,7 +107,7 @@ export function searchCorpus(
     if (filters.domain && doc.domain !== filters.domain) continue;
 
     if (!q) {
-      hits.push({ doc, score: 1, snippet: doc.summary });
+      hits.push({ doc, score: emptySearchScore(doc), snippet: doc.summary });
       continue;
     }
 

@@ -11,8 +11,8 @@ export function CoastalHub({ region }: { region: RegionId }) {
       <p className="kicker">Coasts, tides, and regional ground</p>
       <h1>Coastal & Regional Survival</h1>
       <p className="lede">
-        Shorecraft for Britain and Ireland: fishing, baits, Atlantic tide and swell, fish preservation,
-        and photographed species for Britain and Ireland. Some mark notes use Newquay and north Cornwall as a worked example; the same tide rules apply on other exposed coasts.
+        Shorecraft for the Atlantic, North Sea, Irish Sea, and Channel: fishing, baits, tide and swell, and fish preservation.
+        Cornwall and Newquay stay as a worked example. The same cut-off and swell rules apply from Kent to Donegal and the Scottish islands.
       </p>
       <section className="panel region-panel">
         <h2>{profile.label}</h2>
@@ -82,7 +82,7 @@ export function CookingHub() {
         <a className="solid-btn" href="#/guide/clay-pit-bbq">Clay ovens, pit ovens & BBQs</a>
         <a className="ghost-btn" href="#/guide/field-tools-blades">Field tools, blades & sharpening</a>
       </div>
-      <div className="card-grid">
+      <div className="card-grid hub-grid">
         {cookingGuides.map((article) => (
           <a key={article.id} className="card" href={`#/guide/${article.id}`}>
             <div className="meta"><span className={`badge ${article.severity}`}>{article.severity}</span></div>

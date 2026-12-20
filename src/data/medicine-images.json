@@ -44,7 +44,7 @@
     "file": "/images/medicines/heart-blood-pressure.webp",
     "sourceTitle": "File:Blood pressure cuff.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blood_pressure_cuff.jpg",
-    "artist": "Sistema d’Emergències Mèdiques (SEM)",
+    "artist": "Sistema d\u2019Emerg\u00e8ncies M\u00e8diques (SEM)",
     "license": "CC BY-SA 3.0 igo",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
     "bytes": 23324
@@ -52,12 +52,12 @@
   "anticoagulants": {
     "id": "anticoagulants",
     "file": "/images/medicines/anticoagulants.webp",
-    "sourceTitle": "File:Prescription drugs.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
-    "artist": "J. Troha (Photographer)",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "bytes": 43994
+    "sourceTitle": "File:Warfarintablets5-3-1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warfarintablets5-3-1.jpg",
+    "artist": "Gonegonegone",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "bytes": 29088
   },
   "asthma-inhalers": {
     "id": "asthma-inhalers",
@@ -72,52 +72,52 @@
   "thyroid-hormone": {
     "id": "thyroid-hormone",
     "file": "/images/medicines/thyroid-hormone.webp",
-    "sourceTitle": "File:Prescription drugs.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
-    "artist": "J. Troha (Photographer)",
+    "sourceTitle": "File:Levothyroxine 25mcg Tablets.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Levothyroxine_25mcg_Tablets.jpg",
+    "artist": "User:Ash",
     "license": "Public domain",
     "licenseUrl": "",
-    "bytes": 43994
+    "bytes": 151528
   },
   "transplant-immunosuppressants": {
     "id": "transplant-immunosuppressants",
     "file": "/images/medicines/transplant-immunosuppressants.webp",
-    "sourceTitle": "File:Prescription drugs.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
-    "artist": "J. Troha (Photographer)",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "bytes": 43994
+    "sourceTitle": "File:Equoral 50 mg cps.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Equoral_50_mg_cps.jpg",
+    "artist": "Tomino de WS",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 59350
   },
   "parkinsons-medicines": {
     "id": "parkinsons-medicines",
     "file": "/images/medicines/parkinsons-medicines.webp",
-    "sourceTitle": "File:Prescription drugs.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
-    "artist": "J. Troha (Photographer)",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "bytes": 43994
+    "sourceTitle": "Wellcome Collection levodopa tablets, Sue Snell",
+    "sourceUrl": "https://wellcomecollection.org/works/n0021598",
+    "artist": "Sue Snell / Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "bytes": 101900
   },
   "mental-health-medicines": {
     "id": "mental-health-medicines",
     "file": "/images/medicines/mental-health-medicines.webp",
-    "sourceTitle": "File:Prescription drugs.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
-    "artist": "J. Troha (Photographer)",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "bytes": 43994
+    "sourceTitle": "File:Citalopram.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citalopram.jpg",
+    "artist": "Andre Engels",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "bytes": 42532
   },
   "opioid-pain-medicines": {
     "id": "opioid-pain-medicines",
     "file": "/images/medicines/opioid-pain-medicines.webp",
-    "sourceTitle": "File:Prescription drugs.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prescription_drugs.jpg",
-    "artist": "J. Troha (Photographer)",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "bytes": 43994
+    "sourceTitle": "File:Co-codamol.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Co-codamol.JPG",
+    "artist": "ZngZng",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "bytes": 31300
   },
   "antibiotics-infection": {
     "id": "antibiotics-infection",

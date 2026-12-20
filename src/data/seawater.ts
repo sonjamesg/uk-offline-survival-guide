@@ -5,9 +5,9 @@ export const seawaterGuides: Article[] = [
     id: "seawater-still-salt",
     kind: "guide",
     domain: "water",
-    title: "DIY Seawater Distillation & Cornish Sea Salt",
+    title: "DIY Seawater Distillation & Sea Salt",
     summary:
-      "Why seawater is not drinking water, three still designs, how to harvest Cornish sea salt, and how to remineralise distilled water.",
+      "Why seawater is not drinking water, three still designs, how to harvest sea salt, and how to remineralise distilled water.",
     severity: "high",
     tags: ["seawater", "distillation", "sea salt", "newquay", "cornwall", "desalination"],
     minutes: 14,
@@ -58,7 +58,7 @@ export const seawaterGuides: Article[] = [
       {
         heading: "Coastal solar evaporator still",
         body: [
-          "On a clear Cornish day a solar still can make fresh water with no fuel. Yield is modest. A small ground or basin still often produces well under 1 litre a day, and less in cloud or wind. Treat it as a supplement, not as the only water plan.",
+          "On a clear day a solar still can make fresh water with no fuel. Yield is modest. A small ground or basin still often produces well under 1 litre a day, and less in cloud or wind. Treat it as a supplement, not as the only water plan.",
         ],
         steps: [
           "Put seawater or wet salty ground in a shallow basin. Set a clean collection cup in the centre, above the water line.",
@@ -69,7 +69,7 @@ export const seawaterGuides: Article[] = [
         diagram: "solar-seawater-still",
       },
       {
-        heading: "Harvesting sea salt from Cornish seawater",
+        heading: "Harvesting sea salt from coastal seawater",
         steps: [
           "Collect water from a clean open coast on a rising or high tide, away from harbours, estuaries, and sewage outfalls. Do not collect for at least 48 hours after heavy rain or a known combined-sewer overflow.",
           "Settle the water, then filter it through cloth and a little charcoal to remove grit and weed.",

@@ -33,7 +33,7 @@ export const cookingGuides: Article[] = [
         heading: "Camping gas: propane, butane, and EN417",
         bullets: [
           "Most backpacking canisters are EN417 threaded or pierceable cartridges. Check that your stove matches the canister before you buy a stock.",
-          "Butane struggles in cold weather. On a Cornish winter night a butane canister can barely feed a stove.",
+          "Butane struggles in cold weather. On a cold British or Irish winter night a butane canister can barely feed a stove.",
           "Propane and propane-butane mixes work better in the cold. Winter gas is the practical choice from late autumn to spring.",
           "Store canisters upright, cool, and away from flame. Do not keep them in a hot car or beside a heater.",
           "A leaking canister smells of gas. Move it outside. Do not light a match to look for the leak.",
@@ -72,9 +72,9 @@ export const cookingGuides: Article[] = [
     related: ["fuel-stockpile", "zero-fire-cold-eating", "wet-weather-fire", "fire-safety"],
     sections: [
       {
-        heading: "Cornwall’s fuel problem",
+        heading: "Fuel on treeless coasts",
         body: [
-          "Much of Cornwall is hedge, cliff, moor, and pasture, not deep woodland. Waiting for a pile of dry logs is a poor plan. The practical fuels are small, local, and used in efficient stoves.",
+          "Much of the UK and Irish coast is hedge, cliff, moor, and pasture, not deep woodland. Cornwall is a clear example. Waiting for a pile of dry logs is a poor plan. The practical fuels are small, local, and used in efficient stoves.",
         ],
         bullets: [
           "Gorse, also called furze, grows across cliffs, hedges, and rough ground. Dead dry gorse burns fiercely hot and fast.",
@@ -145,7 +145,7 @@ export const cookingGuides: Article[] = [
           "Line the inner box with foil, shiny side out. Paint or cover the cooking pot black if you can.",
           "Cover the top with glass or a taut clear oven film so sunlight enters and heat stays in.",
           "Add a foil-covered cardboard reflector lid to bounce extra sun into the box.",
-          "Face the oven south on a clear Cornish summer day and turn it as the sun moves. Expect slow cooking: often 2–4 hours for rice or a stew.",
+          "Face the oven south on a clear summer day and turn it as the sun moves. Expect slow cooking: often 2–4 hours for rice or a stew.",
           "Use a thermometer if you have one. Do not rely on a solar oven for meat or fish unless the food reaches a safe temperature throughout.",
         ],
         diagram: "solar-oven",
@@ -158,7 +158,7 @@ export const cookingGuides: Article[] = [
     domain: "cooking",
     title: "Stage 3 — Zero-Fire Cooking & Cold Eating",
     summary:
-      "Cold-soak times, a no-cook calorie pantry, jar sprouting, and the raw-fish parasite rule for the Cornish coast.",
+      "Cold-soak times, a no-cook calorie pantry, jar sprouting, and the raw-fish parasite rule for British and Irish coasts.",
     severity: "high",
     tags: ["cold soak", "no cook", "sprouting", "anisakis", "pemmican", "pantry"],
     minutes: 12,

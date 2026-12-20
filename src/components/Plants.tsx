@@ -9,6 +9,7 @@ import {
   plantStatusLabel,
 } from "../data/plants";
 import type { PlantBenefitTag, PlantCategory, PlantEntry, PlantHabitat, PlantImageMeta, PlantStatus } from "../data/types";
+import { FilterBar } from "./FilterBar";
 
 const images = plantImages as Record<string, PlantImageMeta>;
 
@@ -73,64 +74,54 @@ export function PlantLibrary() {
     <div>
       <p className="kicker">UK wild food and hazards</p>
       <h1>UK Wild Plant Library</h1>
-      <p className="lede lede-full">
-        Illustrated greens, herbs, berries, trees, coastal plants, seaweeds, and deadly lookalikes for Britain and Ireland.
-        Identify the plant and the dangerous lookalike before eating anything. Photographs are bundled for offline use.
-      </p>
-      <p className="lede lede-short">Identify the plant and the deadly lookalike before eating anything.</p>
-      <div className="plant-filters panel">
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search plants, benefits, habitats…"
-        />
-        <div className="filters">
-          <select value={status} onChange={(event) => setStatus(event.target.value as PlantStatus | "")}>
-            <option value="">Any edibility</option>
-            <option value="edible">Edible</option>
-            <option value="prepare">Edible (Prepare/Cook)</option>
-            <option value="medicinal">Medicinal / External Only</option>
-            <option value="toxic">Toxic</option>
-            <option value="deadly">Deadly</option>
-          </select>
-          <select value={category} onChange={(event) => setCategory(event.target.value as PlantCategory | "")}>
-            <option value="">Any category</option>
-            <option value="greens">Greens & Herbs</option>
-            <option value="berries">Berries, Nuts & Trees</option>
-            <option value="coastal">Coastal & Seaweed</option>
-            <option value="deadly">Deadly Lookalikes</option>
-          </select>
-          <select value={benefit} onChange={(event) => setBenefit(event.target.value as PlantBenefitTag | "")}>
-            <option value="">Any benefit</option>
-            {Object.entries(plantBenefitLabel).map(([id, label]) => (
-              <option key={id} value={id}>{label}</option>
-            ))}
-          </select>
-          <select value={habitat} onChange={(event) => setHabitat(event.target.value as PlantHabitat | "")}>
-            <option value="">Any habitat</option>
-            {Object.entries(plantHabitatLabel).map(([id, label]) => (
-              <option key={id} value={id}>{label}</option>
-            ))}
-          </select>
-          <select value={month} onChange={(event) => setMonth(Number(event.target.value))}>
-            {MONTHS.map((label, index) => (
-              <option key={label} value={index + 1}>{label}</option>
-            ))}
-          </select>
-          <label className="check-inline">
-            <input type="checkbox" checked={inSeason} onChange={(event) => setInSeason(event.target.checked)} />
-            In season now
-          </label>
-        </div>
-        <p className="mono">
-          {filtered.length} of {plants.length} species
-          {inSeason ? ` · in season in ${MONTHS[month - 1]}` : " · all months"}
-        </p>
+      <p className="lede lede-short">Identify the plant and the deadly lookalike before eating anything. Follow the Wildlife and Countryside Act: do not uproot wild plants. <a href="#/remedies">Open herbal remedies</a>.</p>
+      <FilterBar
+        query={query}
+        onQuery={setQuery}
+        placeholder="Search plants, benefits, habitats…"
+        countLabel={`${filtered.length} of ${plants.length} species${inSeason ? ` · in season in ${MONTHS[month - 1]}` : " · all months"}`}
+        activeCount={(status ? 1 : 0) + (category ? 1 : 0) + (benefit ? 1 : 0) + (habitat ? 1 : 0) + (inSeason ? 1 : 0)}
+      >
+        <select value={status} onChange={(event) => setStatus(event.target.value as PlantStatus | "")}>
+          <option value="">Any edibility</option>
+          <option value="edible">Edible</option>
+          <option value="prepare">Edible (Prepare/Cook)</option>
+          <option value="medicinal">Medicinal / External Only</option>
+          <option value="toxic">Toxic</option>
+          <option value="deadly">Deadly</option>
+        </select>
+        <select value={category} onChange={(event) => setCategory(event.target.value as PlantCategory | "")}>
+          <option value="">Any category</option>
+          <option value="greens">Greens & Herbs</option>
+          <option value="berries">Berries, Nuts & Trees</option>
+          <option value="coastal">Coastal & Seaweed</option>
+          <option value="deadly">Deadly Lookalikes</option>
+        </select>
+        <select value={benefit} onChange={(event) => setBenefit(event.target.value as PlantBenefitTag | "")}>
+          <option value="">Any benefit</option>
+          {Object.entries(plantBenefitLabel).map(([id, label]) => (
+            <option key={id} value={id}>{label}</option>
+          ))}
+        </select>
+        <select value={habitat} onChange={(event) => setHabitat(event.target.value as PlantHabitat | "")}>
+          <option value="">Any habitat</option>
+          {Object.entries(plantHabitatLabel).map(([id, label]) => (
+            <option key={id} value={id}>{label}</option>
+          ))}
+        </select>
+        <select value={month} onChange={(event) => setMonth(Number(event.target.value))}>
+          {MONTHS.map((label, index) => (
+            <option key={label} value={index + 1}>{label}</option>
+          ))}
+        </select>
+        <label className="check-inline">
+          <input type="checkbox" checked={inSeason} onChange={(event) => setInSeason(event.target.checked)} />
+          In season now
+        </label>
         {inSeason && (
           <button className="ghost-btn" onClick={() => setInSeason(false)}>Show all species</button>
         )}
-      </div>
+      </FilterBar>
       <div className="plant-grid">
         {filtered.map((plant) => (
           <a key={plant.id} className="plant-card" href={`#/plants/${plant.id}`}>
@@ -175,10 +166,6 @@ export function PlantDetail({ id, compareId }: { id: string; compareId?: string 
 
   return (
     <article className="article plant-detail">
-      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph of ${plant.commonName}`}>
-        <PlantPhoto plant={plant} className="plant-hero-photo" />
-        <span>Tap to enlarge</span>
-      </button>
       <div className="meta">
         <span className={`badge ${statusClass(plant.status)}`}>{plantStatusLabel[plant.status]}</span>
         <span>{plantCategoryLabel[plant.category]}</span>
@@ -186,10 +173,14 @@ export function PlantDetail({ id, compareId }: { id: string; compareId?: string 
       <h1>{plant.commonName}</h1>
       <p className="lede"><em>{plant.scientificName}</em></p>
       <p>{plant.habitats.map((habitat) => plantHabitatLabel[habitat]).join(" · ")}</p>
-
       <h2>UK season</h2>
       <SeasonBar months={plant.months} current={currentMonth} />
       <p>{plant.seasonNote}</p>
+      <p className="legal-note">Foraging reminder: take only a modest amount from abundant plants, leave roots in the ground, and get the landowner’s permission. Check a matching herbal remedy only after you are sure of the plant. <a href="#/remedies">Open remedies</a>.</p>
+      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph of ${plant.commonName}`}>
+        <PlantPhoto plant={plant} className="plant-hero-photo" />
+        <span>Tap to enlarge</span>
+      </button>
 
       <h2>Benefits</h2>
       <div className="tag-row">

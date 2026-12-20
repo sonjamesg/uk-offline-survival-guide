@@ -32,7 +32,7 @@
   "ballan-wrasse": {
     "id": "ballan-wrasse",
     "file": "/images/coast/ballan-wrasse.webp",
-    "sourceTitle": "Maragota_(Labrus_bergylta),_isla_de_Mouro,_Santander,_España,_2019-08-15,_DD_55.jpg",
+    "sourceTitle": "Maragota_(Labrus_bergylta),_isla_de_Mouro,_Santander,_Espa\u00f1a,_2019-08-15,_DD_55.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maragota_(Labrus_bergylta),_isla_de_Mouro,_Santander,_Espa%C3%B1a,_2019-08-15,_DD_55.jpg",
     "artist": "Diego Delso",
     "license": "CC BY-SA 4.0",
@@ -132,19 +132,19 @@
   "razor-clams": {
     "id": "razor-clams",
     "file": "/images/coast/razor-clams.webp",
-    "sourceTitle": "File:FMIB 34805 Razor Clam, Siliqua patula.jpeg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FMIB_34805_Razor_Clam,_Siliqua_patula.jpeg",
-    "artist": "Charles Howard Edmondson",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "bytes": 24320
+    "sourceTitle": "File:Ensis siliqua (giant razor clam).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ensis_siliqua_(giant_razor_clam).jpg",
+    "artist": "James St. John",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "bytes": 69436
   },
   "cockles": {
     "id": "cockles",
     "file": "/images/coast/cockles.webp",
     "sourceTitle": "Coque_blanche_(Cerastoderma_edule).jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coque_blanche_(Cerastoderma_edule).jpg",
-    "artist": "Féron Benjamin",
+    "artist": "F\u00e9ron Benjamin",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "bytes": 43332

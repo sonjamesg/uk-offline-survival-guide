@@ -38,7 +38,12 @@ import { AppDrawer } from "./components/AppDrawer";
 import { SettingsPage } from "./components/Settings";
 import { listImportedDocs, type ImportedDoc } from "./lib/imports";
 import { applyAppUpdate, subscribeAppUpdate, updateIsPending } from "./lib/pwaUpdate";
+import { formatOfflineStorage, readHonestOfflineStorage } from "./lib/offlineStatus";
+import { loadJson } from "./lib/storage";
+import { BleedingActions } from "./components/EmergencyActions";
+import { EmergencyHelpBanner } from "./components/EmergencyHelp";
 import type { SearchDoc } from "./data/types";
+import type { VaultData } from "./components/Vault";
 
 function NavIcon({ name }: { name: "home" | "act" | "map" | "guides" | "tools" | "search" | "menu" }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -82,10 +87,11 @@ function Callout({ kind, title, text }: { kind: CalloutKind; title: string; text
   );
 }
 
-function ArticleView({ article }: { article: Article }) {
+function ArticleView({ article, banner }: { article: Article; banner?: ReactNode }) {
   const href = window.location.hash;
   return (
     <article className="article">
+      {banner}
       <div className="meta">
         <span className={`badge ${article.severity}`}>{article.severity}</span>
         <span>{article.domain}</span>
@@ -182,11 +188,18 @@ function OfflineBadge({ onSaveToPhone }: { onSaveToPhone: () => void }) {
     const off = () => setOnline(false);
     window.addEventListener("online", on);
     window.addEventListener("offline", off);
-    navigator.storage?.estimate?.().then((estimate) => {
-      const used = estimate.usage ? `${(estimate.usage / 1048576).toFixed(1)} MB cached` : "cache size unknown";
-      setStorage(used);
-    }).catch(() => setStorage("storage estimate unavailable"));
+    let cancelled = false;
+    const refresh = () => {
+      readHonestOfflineStorage().then((snapshot) => {
+        if (!cancelled) setStorage(formatOfflineStorage(snapshot));
+      }).catch(() => {
+        if (!cancelled) setStorage("Offline cache status unavailable");
+      });
+    };
+    refresh();
+    navigator.serviceWorker?.ready.then(() => refresh()).catch(() => undefined);
     return () => {
+      cancelled = true;
       window.removeEventListener("online", on);
       window.removeEventListener("offline", off);
     };
@@ -338,6 +351,139 @@ function SearchModal({
   );
 }
 
+const ACT_FIRST: Record<string, string> = {
+  "act-severe-bleeding": "Press hard on the wound and call 999.",
+  "act-cpr-choking": "Call 999, then start compressions if they are not breathing normally.",
+  "act-cold-heat": "Get them out of wind, wet, or heat and call for help if they worsen.",
+  "act-fallout": "Get inside, stay inside, and stay tuned for official advice.",
+  "act-water": "Make the water safe before anyone drinks it.",
+  "act-storm-quake": "Move people away from floodwater, glass, and falling hazards.",
+};
+
+const SEASON_LINKS: Record<number, Array<[string, string]>> = {
+  1: [["#/winter", "Winter without power"], ["#/medical/carbon-monoxide", "Carbon monoxide"], ["#/medical/hypothermia", "Hypothermia"], ["#/guide/uk-emergency-help", "999 / Rescue"]],
+  2: [["#/winter", "Winter without power"], ["#/playbook/flood", "Floods"], ["#/medical/carbon-monoxide", "Carbon monoxide"], ["#/checklists", "Checklists"]],
+  3: [["#/plants", "Plants coming into season"], ["#/fungi", "Fungi"], ["#/coast", "Coast"], ["#/growing", "Start fast crops"]],
+  4: [["#/plants", "Spring plants"], ["#/coast", "Coast season"], ["#/growing", "Growing"], ["#/freshwater", "Freshwater close seasons"]],
+  5: [["#/coast", "Mackerel and shore fish"], ["#/plants", "Plants"], ["#/fungi", "Fungi"], ["#/growing", "Growing"]],
+  6: [["#/coast", "Summer shore fishing"], ["#/plants", "Plants"], ["#/medical/sunburn", "Sunburn"], ["#/medical/jellyfish-weever", "Jellyfish & weever"]],
+  7: [["#/coast", "Coast"], ["#/plants", "Plants"], ["#/fungi", "Fungi"], ["#/medical/heat-illness", "Heat illness"]],
+  8: [["#/coast", "Coast"], ["#/plants", "Late summer plants"], ["#/fungi", "Fungi"], ["#/medical/heat-illness", "Heat illness"]],
+  9: [["#/fungi", "Main fungi season"], ["#/plants", "Nuts and berries"], ["#/coast", "Coast"], ["#/storage", "Store the harvest"]],
+  10: [["#/fungi", "Fungi"], ["#/coast", "Autumn coast"], ["#/storage", "Food storage"], ["#/winter", "Prepare for winter"]],
+  11: [["#/winter", "Winter without power"], ["#/playbook/flood", "Floods"], ["#/storage", "Food storage"], ["#/medical/carbon-monoxide", "Carbon monoxide"]],
+  12: [["#/winter", "Winter without power"], ["#/medical/carbon-monoxide", "Carbon monoxide"], ["#/playbook/flood", "Floods"], ["#/guide/uk-emergency-help", "999 / Rescue"]],
+};
+
+function topicIcon(id: string): string {
+  const icons: Record<string, string> = {
+    medicine: "✚",
+    water: "💧",
+    fire: "🔥",
+    shelter: "⌂",
+    food: "🌿",
+    navigation: "⌖",
+    selfsufficiency: "⚒",
+    coastal: "〰",
+    sanitation: "▣",
+    winter: "❄",
+    security: "⛨",
+    scenarios: "⚠",
+    cooking: "♨",
+    growing: "🌱",
+    storage: "▤",
+    playbooks: "☰",
+    library: "▥",
+    map: "⌖",
+    comms: "📡",
+    power: "☀",
+    medical: "✚",
+    plants: "🌿",
+    fungi: "◉",
+    vault: "▣",
+  };
+  return icons[id] ?? "•";
+}
+
+function HomeSeasonStrip() {
+  const month = new Date().getMonth() + 1;
+  const label = new Date().toLocaleString("en-GB", { month: "long" });
+  return (
+    <section className="panel season-strip">
+      <p className="kicker">{label} priorities</p>
+      <div className="toolbar">
+        {(SEASON_LINKS[month] ?? SEASON_LINKS[12]).map(([href, text]) => (
+          <a key={href} className="ghost-btn" href={href}>{text}</a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function HomePersonalStatus() {
+  const vault = loadJson<Partial<VaultData>>("vault", {});
+  const checklistIds = ["bug-out-bag", "get-home-bag", "home-stockpile", "first-aid-kit"];
+  const checked = checklistIds.reduce((sum, id) => {
+    const state = loadJson<{ checked?: Record<string, boolean> }>(`checklist:${id}`, {});
+    return sum + Object.values(state.checked ?? {}).filter(Boolean).length;
+  }, 0);
+  const familyReady = Boolean(vault.familyContacts || vault.medicalIds || vault.rallyPoints);
+  const vaultReady = Boolean(vault.rallyPoints || vault.pmrChannel || vault.notes || vault.radio);
+  return (
+    <section className="panel personal-status">
+      <p className="kicker">Personal backup</p>
+      <div className="status-grid">
+        <a href="#/checklists"><strong>Checklists</strong><span>{checked ? `${checked} items ticked` : "None ticked yet"}</span></a>
+        <a href="#/family-card"><strong>Family card</strong><span>{familyReady ? "Details saved on this device" : "Not filled in yet"}</span></a>
+        <a href="#/vault"><strong>Field Vault</strong><span>{vaultReady ? "Backup notes saved" : "No rally point or notes yet"}</span></a>
+      </div>
+    </section>
+  );
+}
+
+function ActNowHub() {
+  const vault = loadJson<Partial<VaultData>>("vault", {});
+  const rally = vault.rallyPoints?.trim();
+  const channel = vault.pmrChannel?.trim();
+  return (
+    <div>
+      <h1>Act Now</h1>
+      <section className="panel first-minute">
+        <p className="kicker">First 60 seconds</p>
+        <ol className="steps">
+          <li>Make the scene safe, then deal with the life threat in front of you.</li>
+          <li>Call 999 or 112 and give the location first.</li>
+          <li>Send someone for a kit, radio, or defibrillator if one is nearby.</li>
+        </ol>
+        <p>
+          Rally point: <strong>{rally || "Not set in the Field Vault"}</strong>
+          {" · "}
+          PMR446: <strong>{channel || "No channel saved yet"}</strong>
+        </p>
+        <div className="toolbar">
+          <a className="solid-btn" href="tel:999">Call 999</a>
+          <a className="ghost-btn" href="#/guide/uk-emergency-help">999 / Rescue</a>
+          <a className="ghost-btn" href="#/vault">Open Field Vault</a>
+        </div>
+      </section>
+      <div className="card-grid">
+        {protocols.map((article) => (
+          <a key={article.id} className="card" href={`#/protocol/${article.id}`}>
+            <div className="meta"><span className="badge critical">critical</span></div>
+            <h3>{article.title}</h3>
+            <p className="first-action">{ACT_FIRST[article.id] ?? article.summary}</p>
+          </a>
+        ))}
+        <a className="card" href="#/guide/uk-emergency-help">
+          <div className="meta"><span className="badge critical">critical</span></div>
+          <h3>999 / Rescue</h3>
+          <p className="first-action">Call 999 or 112. Give location, then say what happened.</p>
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const { path, parts } = useHashRoute();
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
@@ -449,23 +595,50 @@ export default function App() {
               A self-contained guide to surviving in Britain and Ireland, with a tactical map, off-grid comms, a medical library, medicines guidance, and coastal, freshwater, plant, and fungi libraries. Once loaded, it works with the internet gone.
             </p>
             <p className="lede lede-short">Britain and Ireland, offline.</p>
-            <div className="toolbar home-actions">
-              <a className="solid-btn" href="#/map">Tactical map</a>
-              <a className="ghost-btn" href="#/guide/offgrid-comms">Off-grid comms</a>
-              <a className="ghost-btn" href="#/radio">FM & AM radio</a>
-              <a className="ghost-btn" href="#/survival">Survival pack</a>
-              <a className="ghost-btn" href="#/remedies">Herbal remedies</a>
-              <a className="ghost-btn" href="#/games">Games & morale</a>
-              <a className="ghost-btn" href="#/essentials">50 essential topics</a>
-              <a className="ghost-btn" href="#/guide/offgrid-power-devices">Off-grid power</a>
-              <button className="ghost-btn" onClick={() => setInstallOpen(true)}>Save to Phone</button>
-              <a className="ghost-btn" href="#/medical">Medical library</a>
-              <a className="ghost-btn" href="#/medicines">Medicines & insulin</a>
-              <a className="ghost-btn" href="#/coastal">Coast & region</a>
-              <a className="ghost-btn" href="#/hygiene">Hygiene</a>
-              <a className="ghost-btn" href="#/winter">Winter</a>
-              <a className="ghost-btn" href="#/scenarios">Scenarios</a>
-              <a className="ghost-btn" href="#/tools/wizard">What is your situation?</a>
+            <div className="home-chip-groups">
+              <div>
+                <p className="kicker">Act Now</p>
+                <div className="toolbar home-actions">
+                  <a className="solid-btn" href="#/act">Act Now</a>
+                  <a className="ghost-btn" href="#/medical">Medical library</a>
+                  <a className="ghost-btn" href="#/medicines">Medicines & insulin</a>
+                  <a className="ghost-btn" href="#/tools/wizard">What is your situation?</a>
+                  <a className="ghost-btn" href="#/guide/uk-emergency-help">999 / Rescue</a>
+                </div>
+              </div>
+              <div>
+                <p className="kicker">Field</p>
+                <div className="toolbar home-actions">
+                  <a className="solid-btn" href="#/map">Tactical map</a>
+                  <a className="ghost-btn" href="#/coastal">Coast & region</a>
+                  <a className="ghost-btn" href="#/plants">Plants</a>
+                  <a className="ghost-btn" href="#/survival">Survival pack</a>
+                  <a className="ghost-btn" href="#/guide/offgrid-comms">Off-grid comms</a>
+                  <a className="ghost-btn" href="#/radio">FM & AM radio</a>
+                </div>
+              </div>
+              <div>
+                <p className="kicker">House</p>
+                <div className="toolbar home-actions">
+                  <a className="ghost-btn" href="#/hygiene">Hygiene</a>
+                  <a className="ghost-btn" href="#/winter">Winter</a>
+                  <a className="ghost-btn" href="#/scenarios">Scenarios</a>
+                  <a className="ghost-btn" href="#/guide/offgrid-power-devices">Off-grid power</a>
+                  <a className="ghost-btn" href="#/storage">Food storage</a>
+                </div>
+              </div>
+              <div>
+                <p className="kicker">Personal</p>
+                <div className="toolbar home-actions">
+                  <button className="ghost-btn" onClick={() => setInstallOpen(true)}>Save to Phone</button>
+                  <a className="ghost-btn" href="#/family-card">Family card</a>
+                  <a className="ghost-btn" href="#/checklists">Checklists</a>
+                  <a className="ghost-btn" href="#/vault">Field Vault</a>
+                  <a className="ghost-btn" href="#/remedies">Herbal remedies</a>
+                  <a className="ghost-btn" href="#/games">Games & morale</a>
+                  <a className="ghost-btn" href="#/essentials">50 essential topics</a>
+                </div>
+              </div>
             </div>
             </div>
           </div>
@@ -478,11 +651,13 @@ export default function App() {
           <button className="home-save-banner" type="button" onClick={() => setInstallOpen(true)}>Save to Phone</button>
           <OfflineBadge onSaveToPhone={() => setInstallOpen(true)} />
         </section>
+        <HomeSeasonStrip />
+        <HomePersonalStatus />
         <div className="uk-help">
           <a href="#/guide/uk-emergency-help"><strong>{profile.emergency}</strong><span>Life-threatening emergency</span></a>
           <a href="#/guide/uk-emergency-help"><strong>Urgent care</strong><span>{profile.urgent}</span></a>
           <a href="#/guide/uk-emergency-help"><strong>Rescue</strong><span>{profile.rescue}</span></a>
-          <a href="#/playbook/flood"><strong>Floods</strong><span>{profile.flood}</span></a>
+          <a href="#/playbook/flood"><strong>Floods</strong><span>Floodline 0345 988 1188 · {profile.flood}</span></a>
         </div>
         <section className="panel region-panel">
           <h2>{profile.label}</h2>
@@ -505,122 +680,151 @@ export default function App() {
           <p>{profile.growing}</p>
         </section>
         <SaveToPhoneCard />
-        <div className="card-grid">
+        <div className="card-grid home-topic-grid">
           {domains.map((domain) => (
             <a key={domain.id} className="card" href={domain.id === "playbooks" ? "#/playbooks" : `#/encyclopedia/${domain.id}`}>
+              <span className="card-icon" aria-hidden="true">{topicIcon(domain.id)}</span>
               <h3>{domain.title}</h3>
               <p>{domain.blurb}</p>
             </a>
           ))}
           <a className="card" href="#/library">
+            <span className="card-icon" aria-hidden="true">{topicIcon("library")}</span>
             <h3>Reference Library</h3>
             <p>Public-domain manuals and open-license field references.</p>
           </a>
           <a className="card" href="#/map">
+            <span className="card-icon" aria-hidden="true">{topicIcon("map")}</span>
             <h3>Tactical Map</h3>
             <p>Offline UK and Ireland map with pins, grid references, and distance.</p>
           </a>
           <a className="card" href="#/guide/offgrid-comms">
+            <span className="card-icon" aria-hidden="true">{topicIcon("comms")}</span>
             <h3>Off-Grid Comms</h3>
             <p>Contact people with no internet: PMR446, Meshtastic, VHF, and rally points.</p>
           </a>
           <a className="card" href="#/guide/offgrid-power-devices">
+            <span className="card-icon" aria-hidden="true">{topicIcon("power")}</span>
             <h3>Off-Grid Power</h3>
             <p>Portable solar, power banks, and long-battery devices for keeping a phone alive.</p>
           </a>
           <a className="card" href="#/coastal">
+            <span className="card-icon" aria-hidden="true">{topicIcon("coastal")}</span>
             <h3>Coastal & Regional Survival</h3>
             <p>Fishing, tides, baits, and hazards for the selected region.</p>
           </a>
           <a className="card" href="#/cooking">
+            <span className="card-icon" aria-hidden="true">{topicIcon("cooking")}</span>
             <h3>Zero-Power Cooking</h3>
             <p>Gas, clay and pit ovens, rocket stoves, haybox, and cold-food stages.</p>
           </a>
           <a className="card" href="#/growing">
+            <span className="card-icon" aria-hidden="true">{topicIcon("growing")}</span>
             <h3>Survival Crops</h3>
             <p>Fast leaves, potatoes, winter greens, and regional growing notes.</p>
           </a>
           <a className="card" href="#/storage">
+            <span className="card-icon" aria-hidden="true">{topicIcon("storage")}</span>
             <h3>Food Storage & Canning</h3>
             <p>Long-life staples, Mylar bags, Kilner jars, and UK bulk buying.</p>
           </a>
           <a className="card" href="#/guide/seawater-still-salt">
+            <span className="card-icon" aria-hidden="true">{topicIcon("water")}</span>
             <h3>Seawater Stills & Sea Salt</h3>
             <p>Distil seawater and harvest salt. Never drink the sea.</p>
           </a>
           <a className="card" href="#/medical">
+            <span className="card-icon" aria-hidden="true">{topicIcon("medical")}</span>
             <h3>Medical Library</h3>
             <p>Photographed injury and illness: what to look for, what you can do, and when to call 999.</p>
           </a>
           <a className="card" href="#/medicines">
+            <span className="card-icon" aria-hidden="true">{topicIcon("medicine")}</span>
             <h3>Medicines & Insulin</h3>
             <p>What people who need pharmaceuticals do if supply stops. No homemade insulin.</p>
           </a>
           <a className="card" href="#/plants">
+            <span className="card-icon" aria-hidden="true">{topicIcon("plants")}</span>
             <h3>UK Plant Library</h3>
             <p>Photographs, benefits, seasons, and deadly lookalikes.</p>
           </a>
           <a className="card" href="#/survival">
+            <span className="card-icon" aria-hidden="true">{topicIcon("shelter")}</span>
             <h3>All-Scenarios Survival Pack</h3>
             <p>Childbirth, dental care, animals, vehicles, water, food, weather, and morale.</p>
           </a>
           <a className="card" href="#/radio">
+            <span className="card-icon" aria-hidden="true">{topicIcon("comms")}</span>
             <h3>FM, AM & Long-Wave Radio</h3>
             <p>Repair a set, build a crystal radio, and boost reception.</p>
           </a>
           <a className="card" href="#/remedies">
+            <span className="card-icon" aria-hidden="true">{topicIcon("plants")}</span>
             <h3>Natural & Herbal Remedies</h3>
             <p>Preparation ratios, ailment lookup, cautions, and red flags.</p>
           </a>
           <a className="card" href="#/games">
+            <span className="card-icon" aria-hidden="true">♟</span>
             <h3>Entertainment & Games</h3>
             <p>Spoken games, card rules, drawable boards, and riddles. Reference only.</p>
           </a>
           <a className="card" href="#/essentials">
+            <span className="card-icon" aria-hidden="true">{topicIcon("selfsufficiency")}</span>
             <h3>50 Essential Topics</h3>
             <p>Craft, pantry, fieldcraft, trauma care, and reference tables for Britain and Ireland.</p>
           </a>
           <a className="card" href="#/fungi">
+            <span className="card-icon" aria-hidden="true">{topicIcon("fungi")}</span>
             <h3>UK Mushroom Library</h3>
             <p>Edible fungi and deadly lookalikes, with side-by-side photos.</p>
           </a>
           <a className="card" href="#/coast">
+            <span className="card-icon" aria-hidden="true">{topicIcon("coastal")}</span>
             <h3>Coastal Fish & Shellfish</h3>
             <p>Photographed shore species with marks, bait, and season.</p>
           </a>
           <a className="card" href="#/freshwater">
+            <span className="card-icon" aria-hidden="true">{topicIcon("food")}</span>
             <h3>Inland Fish & Crayfish</h3>
             <p>Trout, perch, pike, carp, roach, eels, and signal crayfish.</p>
           </a>
           <a className="card" href="#/hygiene">
+            <span className="card-icon" aria-hidden="true">{topicIcon("sanitation")}</span>
             <h3>Sanitation & Hygiene</h3>
             <p>Twin-bucket toilets, soap, laundry, care hygiene, and pest-proof stores.</p>
           </a>
           <a className="card" href="#/winter">
+            <span className="card-icon" aria-hidden="true">{topicIcon("winter")}</span>
             <h3>Winter Without Power</h3>
             <p>One-room heat, carbon monoxide rules, and freeze protection.</p>
           </a>
           <a className="card" href="#/security">
+            <span className="card-icon" aria-hidden="true">{topicIcon("security")}</span>
             <h3>Security & Barter</h3>
             <p>Door hardening, light discipline, trade, and mutual aid.</p>
           </a>
           <a className="card" href="#/homestead">
+            <span className="card-icon" aria-hidden="true">{topicIcon("food")}</span>
             <h3>Livestock & Field Repairs</h3>
             <p>Hens, rabbits, pets, bicycles, boots, and field glues.</p>
           </a>
           <a className="card" href="#/scenarios">
+            <span className="card-icon" aria-hidden="true">{topicIcon("scenarios")}</span>
             <h3>Extreme Scenarios</h3>
             <p>Fallout, chemical smoke, floods, heatwave, and bug-in or bug-out.</p>
           </a>
           <a className="card" href="#/family-card">
+            <span className="card-icon" aria-hidden="true">{topicIcon("vault")}</span>
             <h3>Family Emergency Card</h3>
             <p>Print a one-page paper backup from the Field Vault.</p>
           </a>
           <a className="card" href="#/checklists">
+            <span className="card-icon" aria-hidden="true">☑</span>
             <h3>Checklists</h3>
             <p>Bug-out, get-home, stockpile, and first aid.</p>
           </a>
           <a className="card" href="#/vault">
+            <span className="card-icon" aria-hidden="true">{topicIcon("vault")}</span>
             <h3>Field Vault</h3>
             <p>Notes, rally points, radio frequencies, and backups.</p>
           </a>
@@ -628,20 +832,7 @@ export default function App() {
       </>
     );
   } else if (parts[0] === "act") {
-    page = (
-      <div>
-        <h1>Act Now</h1>
-        <div className="card-grid">
-          {protocols.map((article) => (
-            <a key={article.id} className="card" href={`#/protocol/${article.id}`}>
-              <div className="meta"><span className="badge critical">critical</span></div>
-              <h3>{article.title}</h3>
-              <p>{article.summary}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-    );
+    page = <ActNowHub />;
   } else if (parts[0] === "encyclopedia") {
     const domain = parts[1] === "cornwall" ? "coastal" : parts[1];
     const list = domain ? guides.filter((article) => article.domain === domain) : guides;
@@ -715,7 +906,11 @@ export default function App() {
     );
   } else if ((parts[0] === "guide" || parts[0] === "playbook" || parts[0] === "protocol") && parts[1]) {
     const article = findArticle(parts[1]);
-    page = article ? <ArticleView article={article} /> : <p>Article not found.</p>;
+    page = !article ? <p>Article not found.</p>
+      : article.id === "uk-emergency-help" ? <ArticleView article={article} banner={<EmergencyHelpBanner />} />
+      : article.id === "act-severe-bleeding" ? <ArticleView article={article} banner={<BleedingActions photo />} />
+      : article.id === "act-cpr-choking" ? <ArticleView article={article} banner={<CprTool compact />} />
+      : <ArticleView article={article} />;
   } else if (parts[0] === "library" && parts[1] === "import" && parts[2]) {
     const imported = imports.find((item) => item.id === parts[2]);
     page = imported ? (
@@ -760,7 +955,6 @@ export default function App() {
         <h1>Reference Library</h1>
         <p className="lede lede-full">Public-domain and open-license manuals bundled for offline reading. US agency leaflets are kept out of the main UK library. Historical texts are labelled; use the UK guides for current British practice.</p>
         <p className="lede lede-short">Public-domain and open-license manuals, stored for offline reading.</p>
-        <ImporterPanel onChange={setImports} />
         <div className="card-grid">
           {library.map((volume) => (
             <a key={volume.id} className="card" href={`#/library/${volume.id}`}>
@@ -770,6 +964,7 @@ export default function App() {
             </a>
           ))}
         </div>
+        <ImporterPanel onChange={setImports} />
       </div>
     );
   } else if ((parts[0] === "plants" || parts[0] === "plant") && parts[1] && parts[2] === "vs" && parts[3]) {
@@ -907,7 +1102,16 @@ export default function App() {
           <a className="solid-btn act-launch" href="#/act">Act Now</a>
         </div>
       </header>
-      <AppDrawer open={menuOpen} onClose={() => setMenuOpen(false)} onSaveToPhone={() => setInstallOpen(true)} />
+      <AppDrawer
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        onSaveToPhone={() => setInstallOpen(true)}
+        region={region}
+        theme={theme}
+        onRegion={setRegion}
+        onTheme={setTheme}
+        onSearch={() => setSearchOpen(true)}
+      />
       {updateReady && (
         <div className="update-toast" role="status">
           <span>New version ready — Tap to update</span>

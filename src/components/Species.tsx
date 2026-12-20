@@ -4,6 +4,7 @@ import { coastImagePath, coastKindLabel, findCoastSpecies, MONTHS as COAST_MONTH
 import { findFreshwaterSpecies, freshwaterImagePath } from "../data/freshwater";
 import { findFungus, fungusImagePath, fungusStatusLabel, MONTHS } from "../data/fungi";
 import type { CoastEntry, CoastKind, FungusEntry, FungusStatus, SpeciesImageMeta } from "../data/types";
+import { FilterBar } from "./FilterBar";
 
 const fungusPhotos = fungiImages as Record<string, SpeciesImageMeta>;
 const coastPhotos = coastImages as Record<string, SpeciesImageMeta>;
@@ -64,38 +65,33 @@ export function FungiLibrary() {
     <div>
       <p className="kicker">UK fungi and deadly lookalikes</p>
       <h1>UK Mushroom & Fungi Library</h1>
-      <p className="lede">
-        Photographed edible classics and the poisonous lookalikes that matter in Britain.
-        Identify the mushroom and the dangerous lookalike before eating anything. Photographs are bundled for offline use.
-      </p>
-      <div className="callout critical">
-        <strong>CRITICAL WARNING</strong>
-        Never use the plant edibility test on mushrooms. Cooking does not make a death cap safe.
-      </div>
-      <div className="plant-filters panel">
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search fungi, habitats…" />
-        <div className="filters">
-          <select value={status} onChange={(event) => setStatus(event.target.value as FungusStatus | "")}>
-            <option value="">Any status</option>
-            <option value="edible">Edible when cooked</option>
-            <option value="caution">Edible with caution</option>
-            <option value="toxic">Toxic</option>
-            <option value="deadly">Deadly</option>
-          </select>
-          <label className="check-inline">
-            <input type="checkbox" checked={inSeason} onChange={(event) => setInSeason(event.target.checked)} />
-            In season now
-          </label>
-        </div>
-        <p className="mono">{filtered.length} of {fungi.length} species</p>
-      </div>
+      <p className="lede lede-short">Never use the plant edibility test on mushrooms. Cooking does not make a death cap safe.</p>
+      <FilterBar
+        query={query}
+        onQuery={setQuery}
+        placeholder="Search fungi, habitats…"
+        countLabel={`${filtered.length} of ${fungi.length} species`}
+        activeCount={(status ? 1 : 0) + (inSeason ? 1 : 0)}
+      >
+        <select value={status} onChange={(event) => setStatus(event.target.value as FungusStatus | "")}>
+          <option value="">Any status</option>
+          <option value="edible">Edible when cooked</option>
+          <option value="caution">Edible with caution</option>
+          <option value="toxic">Toxic</option>
+          <option value="deadly">Deadly</option>
+        </select>
+        <label className="check-inline">
+          <input type="checkbox" checked={inSeason} onChange={(event) => setInSeason(event.target.checked)} />
+          In season now
+        </label>
+      </FilterBar>
       <div className="plant-grid">
         {filtered.map((item) => (
           <a key={item.id} className="plant-card" href={`#/fungi/${item.id}`}>
             <img className="plant-card-photo" src={fungusImagePath(item.id)} alt={`${item.commonName} (${item.scientificName})`} loading="lazy" />
             <div className="plant-card-body">
               <div className="meta">
-                <span className={`badge ${fungusClass(item.status)}`}>{fungusStatusLabel[item.status]}</span>
+                <span className={`badge ${fungusClass(item.status)} ${item.status === "deadly" ? "deadly-badge" : ""}`}>{fungusStatusLabel[item.status]}</span>
               </div>
               <h3>{item.commonName}</h3>
               <p><em>{item.scientificName}</em></p>
@@ -119,17 +115,18 @@ export function FungusDetail({ id, compareId }: { id: string; compareId?: string
 
   return (
     <article className="article plant-detail">
-      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph of ${item.commonName}`}>
-        <img className="plant-hero-photo" src={fungusImagePath(item.id)} alt={`${item.commonName} (${item.scientificName})`} />
-        <span>Tap to enlarge</span>
-      </button>
-      <div className="meta"><span className={`badge ${fungusClass(item.status)}`}>{fungusStatusLabel[item.status]}</span></div>
+      <div className="meta"><span className={`badge ${fungusClass(item.status)} ${item.status === "deadly" ? "deadly-badge" : ""}`}>{fungusStatusLabel[item.status]}</span></div>
       <h1>{item.commonName}</h1>
       <p className="lede"><em>{item.scientificName}</em></p>
       <p>{item.habitat}</p>
       <h2>UK season</h2>
       <SeasonBar months={item.months} current={currentMonth} />
       <p>{item.seasonNote}</p>
+      <p className="legal-note">Foraging reminder: pick only fungi you can identify with certainty, leave the mycelium, and get permission where the land is private. If in doubt, do not eat it.</p>
+      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph of ${item.commonName}`}>
+        <img className="plant-hero-photo" src={fungusImagePath(item.id)} alt={`${item.commonName} (${item.scientificName})`} />
+        <span>Tap to enlarge</span>
+      </button>
       <h2>Key identification</h2>
       <ul className="bullets">{item.identification.map((point) => <li key={point}>{point}</li>)}</ul>
       <h2>Preparation</h2>
@@ -203,26 +200,24 @@ export function CoastLibrary() {
     <div>
       <p className="kicker">UK and Ireland shores</p>
       <h1>Coastal Fish & Shellfish</h1>
-      <p className="lede">
-        Fifteen shore and inshore species photographed for this library, with habitat, marks, bait, season, and safety notes.
-        Some seasons and marks use Newquay and north Cornwall as a worked example. Check local rules and seasons on other British and Irish coasts.
-        Photographs are bundled for offline use.
-      </p>
-      <div className="plant-filters panel">
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search fish, bait, marks…" />
-        <div className="filters">
-          <select value={kind} onChange={(event) => setKind(event.target.value as CoastKind | "")}>
-            <option value="">Fish and shellfish</option>
-            <option value="fish">Fish</option>
-            <option value="shellfish">Shellfish</option>
-          </select>
-          <label className="check-inline">
-            <input type="checkbox" checked={inSeason} onChange={(event) => setInSeason(event.target.checked)} />
-            In season now
-          </label>
-        </div>
-        <p className="mono">{filtered.length} of {coastSpecies.length} species · {COAST_MONTHS[nowMonth - 1]}</p>
-      </div>
+      <p className="lede lede-short">Atlantic, North Sea, Irish Sea, and Channel shores. Cornwall is kept as a worked example. Check local size and season rules before you keep a catch.</p>
+      <FilterBar
+        query={query}
+        onQuery={setQuery}
+        placeholder="Search fish, bait, marks…"
+        countLabel={`${filtered.length} of ${coastSpecies.length} species · ${COAST_MONTHS[nowMonth - 1]}`}
+        activeCount={(kind ? 1 : 0) + (inSeason ? 1 : 0)}
+      >
+        <select value={kind} onChange={(event) => setKind(event.target.value as CoastKind | "")}>
+          <option value="">Fish and shellfish</option>
+          <option value="fish">Fish</option>
+          <option value="shellfish">Shellfish</option>
+        </select>
+        <label className="check-inline">
+          <input type="checkbox" checked={inSeason} onChange={(event) => setInSeason(event.target.checked)} />
+          In season now
+        </label>
+      </FilterBar>
       <div className="plant-grid">
         {filtered.map((item) => (
           <a key={item.id} className="plant-card" href={`#/coast/${item.id}`}>
@@ -251,10 +246,6 @@ export function CoastDetail({ id, compareId }: { id: string; compareId?: string 
 
   return (
     <article className="article plant-detail">
-      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph of ${item.commonName}`}>
-        <img className="plant-hero-photo" src={coastImagePath(item.id)} alt={`${item.commonName} (${item.scientificName})`} />
-        <span>Tap to enlarge</span>
-      </button>
       <div className="meta"><span className="badge ok">{coastKindLabel[item.kind]}</span></div>
       <h1>{item.commonName}</h1>
       <p className="lede"><em>{item.scientificName}</em></p>
@@ -262,6 +253,11 @@ export function CoastDetail({ id, compareId }: { id: string; compareId?: string 
       <h2>Season</h2>
       <SeasonBar months={item.months} current={currentMonth} />
       <p>{item.seasonNote}</p>
+      <p className="legal-note">{item.legalSafety}</p>
+      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph of ${item.commonName}`}>
+        <img className="plant-hero-photo" src={coastImagePath(item.id)} alt={`${item.commonName} (${item.scientificName})`} />
+        <span>Tap to enlarge</span>
+      </button>
       <h2>Marks and bait</h2>
       <p><strong>Marks:</strong> {item.marks}</p>
       <p><strong>Bait or gathering:</strong> {item.bait}</p>
@@ -337,28 +333,27 @@ export function FreshwaterLibrary() {
     <div>
       <p className="kicker">Rivers, canals, lakes and loughs</p>
       <h1>Inland Fish & Crayfish</h1>
-      <p className="lede">
-        Brown trout, perch, pike, carp, roach, the protected European eel, and invasive signal crayfish.
-        Photographs are bundled for offline use. Follow the licence and close-season notes before you keep a catch.
-      </p>
+      <p className="lede lede-short">Do not keep eels. Do not move live signal crayfish. Licences and close seasons differ across England, Wales, Scotland, Northern Ireland, and the Republic.</p>
+      <FilterBar
+        query={query}
+        onQuery={setQuery}
+        placeholder="Search freshwater species…"
+        countLabel={`${filtered.length} of ${freshwaterSpecies.length} species · ${COAST_MONTHS[nowMonth - 1]}`}
+        activeCount={(kind ? 1 : 0) + (inSeason ? 1 : 0)}
+      >
+        <select value={kind} onChange={(event) => setKind(event.target.value as CoastKind | "")}>
+          <option value="">Fish and crayfish</option>
+          <option value="fish">Fish</option>
+          <option value="shellfish">Crayfish</option>
+        </select>
+        <label className="check-inline">
+          <input type="checkbox" checked={inSeason} onChange={(event) => setInSeason(event.target.checked)} />
+          In season now
+        </label>
+      </FilterBar>
       <div className="callout warning">
-        <strong>WARNING</strong>
-        Do not keep eels. Do not move live signal crayfish. A rod licence and the fishery owner’s permission still apply in England and Wales.
-      </div>
-      <div className="plant-filters panel">
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search freshwater species…" />
-        <div className="filters">
-          <select value={kind} onChange={(event) => setKind(event.target.value as CoastKind | "")}>
-            <option value="">Fish and crayfish</option>
-            <option value="fish">Fish</option>
-            <option value="shellfish">Crayfish</option>
-          </select>
-          <label className="check-inline">
-            <input type="checkbox" checked={inSeason} onChange={(event) => setInSeason(event.target.checked)} />
-            In season now
-          </label>
-        </div>
-        <p className="mono">{filtered.length} of {freshwaterSpecies.length} species · {COAST_MONTHS[nowMonth - 1]}</p>
+        <strong>LICENCE AND CLOSE SEASON</strong>
+        England and Wales: Environment Agency rod licence plus the fishery owner’s permission. Scotland: the fishing-rights holder’s permission; salmon and sea trout need permission and close seasons apply. Northern Ireland and the Republic of Ireland: local rod licences and close seasons. Recheck before you fish.
       </div>
       <div className="plant-grid">
         {filtered.map((item) => (
@@ -388,10 +383,6 @@ export function FreshwaterDetail({ id }: { id: string }) {
 
   return (
     <article className="article plant-detail">
-      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph of ${item.commonName}`}>
-        <img className="plant-hero-photo" src={freshwaterImagePath(item.id)} alt={`${item.commonName} (${item.scientificName})`} />
-        <span>Tap to enlarge</span>
-      </button>
       <div className="meta"><span className="badge ok">{item.kind === "shellfish" ? "Crayfish" : "Fish"}</span></div>
       <h1>{item.commonName}</h1>
       <p className="lede"><em>{item.scientificName}</em></p>
@@ -399,6 +390,11 @@ export function FreshwaterDetail({ id }: { id: string }) {
       <h2>Season</h2>
       <SeasonBar months={item.months} current={currentMonth} />
       <p>{item.seasonNote}</p>
+      <p className="legal-note">{item.legalSafety}</p>
+      <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph of ${item.commonName}`}>
+        <img className="plant-hero-photo" src={freshwaterImagePath(item.id)} alt={`${item.commonName} (${item.scientificName})`} />
+        <span>Tap to enlarge</span>
+      </button>
       <h2>Marks and bait</h2>
       <p><strong>Marks:</strong> {item.marks}</p>
       <p><strong>Bait or method:</strong> {item.bait}</p>

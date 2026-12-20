@@ -6,7 +6,7 @@ const titles: Record<string, string> = {
   haybox: "Haybox thermal fireless cooker",
   "solar-oven": "DIY cardboard solar box oven",
   "feather-rig": "Mackerel feather spinning rig",
-  "sliding-float": "Sliding float rig for Cornish rock marks",
+  "sliding-float": "Sliding float rig for rock marks",
   "running-ledger": "Running ledger rig for beaches and estuaries",
   "bottle-handline": "Improvised bottle and spool handline",
   "water-filter": "Multi-stage sand, charcoal, and cloth water filter",
@@ -62,8 +62,8 @@ const titles: Record<string, string> = {
 function Frame({ id, children }: { id: string; children: ReactNode }) {
   return (
     <figure className="field-diagram-wrap">
-      <svg className="field-diagram" viewBox="0 0 640 360" role="img" aria-label={titles[id] ?? id}>
-        <rect x="0" y="0" width="640" height="360" className="diagram-bg" />
+      <svg className="field-diagram" viewBox="0 0 640 380" role="img" aria-label={titles[id] ?? id}>
+        <rect x="0" y="0" width="640" height="380" className="diagram-bg" />
         {children}
       </svg>
       <figcaption>{titles[id] ?? id}</figcaption>
@@ -133,7 +133,7 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={250} y={195}>Black pot</Label>
         <Label x={250} y={70}>Foil reflector</Label>
         <Label x={250} y={250}>Glass or clear film</Label>
-        <Label x={90} y={300}>Cardboard box, foil lining, south-facing on a clear Cornish day.</Label>
+        <Label x={90} y={300}>Cardboard box, foil lining, south-facing on a clear day.</Label>
         <Label x={90} y={328}>Check meat and fish reach a safe temperature throughout.</Label>
       </Frame>
     );
@@ -175,9 +175,9 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={110} y={120}>Sliding float</Label>
         <Label x={110} y={172}>Stop knot and bead</Label>
         <Label x={110} y={252}>Shot or olivette</Label>
-        <Label x={110} y={312}>Hook and bait</Label>
-        <Label x={250} y={290}>Rock mark / tide</Label>
-        <Label x={250} y={340}>Set the stop so the bait hangs just off the kelp or sand.</Label>
+        <Label x={110} y={318}>Hook and bait</Label>
+        <Label x={250} y={286}>Rock mark / tide</Label>
+        <Label x={200} y={358}>Set the stop so the bait hangs just off the kelp or sand.</Label>
       </Frame>
     );
   }

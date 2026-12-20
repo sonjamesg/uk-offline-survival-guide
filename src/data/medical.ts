@@ -790,7 +790,7 @@ export const medicalLibrary: MedicalEntry[] = [
       "Remove the tick with fine tweezers or a tick tool. Grasp close to the skin and pull steadily upward.",
       "Clean the bite. Keep a photo of any later rash.",
       "Seek NHS advice if a rash or illness follows. Lyme disease is treatable, especially early.",
-      "Check the body after outdoor days in Cornwall and elsewhere in the UK.",
+      "Check the body after outdoor days anywhere in the UK and Ireland.",
     ],
     doNot: [
       "Do not burn the tick or cover it in petroleum jelly.",
@@ -835,7 +835,7 @@ export const medicalLibrary: MedicalEntry[] = [
     wikiTitle: "Trachinus draco",
     category: "bite",
     severity: "high",
-    summary: "Cornish beaches can bring jellyfish stings and weever spines. Treat pain, watch for allergy, and get help if the reaction is severe.",
+    summary: "British and Irish beaches can bring jellyfish stings and weever spines. Treat pain, watch for allergy, and get help if the reaction is severe.",
     lookFor: [
       "A painful sting after swimming or paddling, with tentacle marks or a puncture in the foot.",
       "Weever fish bury in sand; a sting is sudden and severe, often on the sole.",
@@ -1315,7 +1315,7 @@ export const medicalLibrary: MedicalEntry[] = [
       "Do not return to strong sun on burned skin.",
     ],
     callHelp: "Use NHS 111 for severe sunburn. Call 999 if the person is confused or collapsed, which may be heatstroke.",
-    warning: "Cornish sun and sea glare burn quickly, including on cloudy days.",
+    warning: "Sun and sea glare burn quickly on British and Irish coasts, including on cloudy days.",
     relatedGuide: "heat-illness",
   },
   {

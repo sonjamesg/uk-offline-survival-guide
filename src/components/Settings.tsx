@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { readOfflineStorage } from "../lib/installPrompt";
+import { formatOfflineStorage, readHonestOfflineStorage } from "../lib/offlineStatus";
 import { REGIONS, type RegionId } from "../lib/region";
 import type { ThemeMode } from "../lib/storage";
 import {
@@ -44,11 +44,9 @@ export function SettingsPage({
     const live = await checkReachability();
     setOnline(navigator.onLine && live);
     setReachable(live);
-    const snapshot = await readOfflineStorage();
-    const size = snapshot.usageMb == null ? "cache size unknown" : `${snapshot.usageMb.toFixed(1)} MB stored`;
-    const lock = snapshot.persisted == null ? "persistent storage status unknown" : snapshot.persisted ? "persistent storage granted" : "persistent storage not granted yet";
+    const snapshot = await readHonestOfflineStorage();
     setPersisted(snapshot.persisted);
-    setStorageNote(`${snapshot.entries} cached items · ${size} · ${lock}`);
+    setStorageNote(formatOfflineStorage(snapshot));
     return live;
   }
 

@@ -10,8 +10,9 @@ export function StorageHub() {
       <h1>Food Storage, Mylar & Canning</h1>
       <p className="lede">
         What to buy, how long it keeps, how to pack dry staples, how to bottle safely, and where to buy in bulk in Britain.
+        {" "}<a href="#/tools/ration">Open the ration calculator</a> to see how long a store lasts.
       </p>
-      <div className="card-grid">
+      <div className="card-grid hub-grid">
         <a className="card" href="#/storage/foods">
           <h3>Master food list</h3>
           <p>Search and filter shelf life, calories per kilogram, and storage notes.</p>
