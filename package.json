@@ -9,11 +9,13 @@
     "fetch-plants": "node scripts/fetch-plant-images.mjs",
     "fetch-species": "node scripts/fetch-species-images.mjs",
     "build-map": "node scripts/build-offline-map.mjs",
+    "fetch-tiles": "node scripts/fetch-uk-base-tiles.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "dependencies": {
+    "leaflet": "^1.9.4",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -22,6 +24,7 @@
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/ibm-plex-serif": "^5.3.1",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

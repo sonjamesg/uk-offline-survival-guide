@@ -685,6 +685,63 @@ textarea { width: 100%; min-height: 7rem; }
 }
 
 .tactical-map { min-width: 0; }
+.leaflet-map {
+  width: 100%;
+  height: min(68vh, 620px);
+  background: #d5d0c4;
+}
+.leaflet-container { font: inherit; z-index: 0; }
+.leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  background: var(--bg-2);
+  color: var(--ink);
+}
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  color: var(--ink);
+  max-width: 70%;
+}
+.pin-marker { background: transparent; border: 0; }
+.pin-marker span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #111;
+  color: #111;
+  font: 700 12px "IBM Plex Sans", sans-serif;
+}
+.pin-marker.selected span { outline: 2px solid #fff; }
+.map-style-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0.6rem;
+}
+[data-theme="night"] .map-stage .leaflet-tile-pane,
+[data-theme="night"] .map-stage .leaflet-marker-pane,
+[data-theme="night"] .map-stage .leaflet-overlay-pane {
+  filter: grayscale(1) brightness(0.58) contrast(1.22);
+}
+[data-theme="night"] .leaflet-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e00000;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 650;
+}
+.map-stage.dim-map .leaflet-tile-pane {
+  filter: brightness(0.68) contrast(1.12) saturate(0.75);
+}
+[data-theme="night"] .map-stage.dim-map .leaflet-tile-pane,
+[data-theme="night"] .map-stage.true-colour .leaflet-tile-pane {
+  filter: grayscale(1) brightness(0.58) contrast(1.22);
+}
 .map-toolbar, .pin-filters {
   display: flex;
   flex-wrap: wrap;
@@ -712,15 +769,20 @@ textarea { width: 100%; min-height: 7rem; }
 }
 .map-stage {
   position: relative;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
   border: 1px solid var(--line);
   background: var(--bg);
   min-width: 0;
 }
-.map-stage canvas {
-  display: block;
+.map-stage .leaflet-container {
   width: 100%;
-  touch-action: none;
-  cursor: crosshair;
+  background: #d5d0c4;
+  cursor: grab;
+}
+.map-stage .leaflet-tile {
+  max-width: none;
 }
 .map-readout {
   padding: 0.45rem 0.6rem;
@@ -868,6 +930,7 @@ button.map-sheet-toggle, .map-sheet-head { display: none; }
   .region-select select { max-width: 8.5rem; }
   .tactical-map .lede { display: none; }
   .tactical-map h1 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+  .leaflet-map { height: 340px; }
   .tactical-map .kicker { margin-bottom: 0.15rem; }
   .map-toolbar { margin: 0.4rem 0; }
   .map-hint { flex: 1 1 100%; }

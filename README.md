@@ -8,6 +8,7 @@ Offline-first survival encyclopedia, scenario playbook, wild-plant library, and 
 npm install
 npm run fetch-plants   # refresh bundled Wikimedia plant photographs
 npm run fetch-species  # refresh bundled fungi, coast, medical, and medicine photographs
+npm run fetch-tiles    # refresh the bundled UK and Ireland zoom 5–8 terrain overview
 npm run ingest         # refresh the bundled public-domain / open-license library
 npm run build
 npm run preview
@@ -26,7 +27,7 @@ npm run dev
 - A no-supply medicines library covering insulin, steroids, inhalers, and other pharmaceuticals that cannot be replaced with herbs or homemade substitutes
 - An illustrated UK wild plant, berry, seaweed, and deadly-lookalike library with locally stored photographs
 - A region switcher for All UK & Ireland, England, Scotland, Wales, and Ireland, with local emergency contacts and hazards
-- An offline tactical map of Britain and Ireland with pins, grid references, distance, and optional cached local tiles
+- An offline all-terrain tactical map of Britain and Ireland with topographic tiles, street and satellite layers, pins, grid references, distance, and downloadable local terrain packs
 - An off-grid comms guide for PMR446, Meshtastic, CB, amateur radio, marine VHF, broadcast radio, and rally points
 - An off-grid power guide for UK solar, power banks, LiFePO4 stations, and long-battery devices
 - A Save to Phone install card for iPhone and Android, with persistent offline storage

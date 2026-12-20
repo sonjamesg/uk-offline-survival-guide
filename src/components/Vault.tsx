@@ -18,8 +18,27 @@ const emptyVault: VaultData = {
   bookmarks: [],
 };
 
+export function safeBookmarkHref(href: string) {
+  const value = href.trim();
+  if (/^#\/[A-Za-z0-9/_?=&.%-]*$/.test(value)) return value;
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function safeBookmarks(bookmarks: string[] | undefined) {
+  return (bookmarks ?? []).map((href) => safeBookmarkHref(href)).filter((href): href is string => Boolean(href));
+}
+
 export function VaultPage() {
-  const [vault, setVault] = useState<VaultData>(() => loadJson("vault", emptyVault));
+  const [vault, setVault] = useState<VaultData>(() => {
+    const stored = loadJson("vault", emptyVault);
+    return { ...emptyVault, ...stored, bookmarks: safeBookmarks(stored.bookmarks) };
+  });
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -71,7 +90,7 @@ export function VaultPage() {
       try {
         const parsed = JSON.parse(String(reader.result)) as { vault?: VaultData };
         if (!parsed.vault) throw new Error("No vault data");
-        setVault({ ...emptyVault, ...parsed.vault });
+        setVault({ ...emptyVault, ...parsed.vault, bookmarks: safeBookmarks(parsed.vault.bookmarks) });
         setMessage("Backup imported.");
       } catch {
         setMessage("Import failed. Use a Survival-DB vault JSON file.");
@@ -98,9 +117,10 @@ export function VaultPage() {
           <h2>Bookmarks</h2>
           {vault.bookmarks.length === 0 && <p>No bookmarks yet. Open a guide and bookmark it.</p>}
           <ul>
-            {vault.bookmarks.map((href) => (
-              <li key={href}><a href={href}>{href}</a></li>
-            ))}
+            {vault.bookmarks.map((href) => {
+              const safe = safeBookmarkHref(href);
+              return <li key={href}>{safe ? <a href={safe}>{safe}</a> : <span>Blocked unsafe bookmark</span>}</li>;
+            })}
           </ul>
           <div className="toolbar">
             <button className="solid-btn" onClick={exportBackup}>Export JSON backup</button>
@@ -138,8 +158,12 @@ function collectChecklists() {
 }
 
 export function toggleBookmark(href: string) {
+  const safe = safeBookmarkHref(href);
+  if (!safe) return false;
   const vault = loadJson<VaultData>("vault", emptyVault);
-  const exists = vault.bookmarks.includes(href);
+  vault.bookmarks = safeBookmarks(vault.bookmarks);
+  const exists = vault.bookmarks.includes(safe);
+  href = safe;
   vault.bookmarks = exists ? vault.bookmarks.filter((item) => item !== href) : [...vault.bookmarks, href];
   saveJson("vault", vault);
   return !exists;

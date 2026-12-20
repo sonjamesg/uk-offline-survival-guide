@@ -1,15 +1,8 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import {
-  bearingDeg,
-  formatCoord,
-  gridLabel,
-  haversineKm,
-  inverseMercator,
-  mercatorX,
-  mercatorY,
-  walkingTime,
-  type LatLon,
-} from "../lib/geo";
+import { useEffect, useMemo, useRef, useState } from "react";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import { bearingDeg, formatCoord, gridLabel, haversineKm, walkingTime, type LatLon } from "../lib/geo";
+import { createOfflineLayer } from "../lib/offlineLayer";
 import {
   PIN_CATEGORIES,
   demoPins,
@@ -22,38 +15,34 @@ import {
 } from "../lib/pins";
 import { REGIONS, type RegionId } from "../lib/region";
 import {
+  MAP_STYLES,
+  OFFLINE_AREAS,
   cacheStats,
-  cachedTile,
   clearTileCache,
   downloadTiles,
-  latToTileY,
-  lonToTileX,
+  estimatePackMb,
+  exportTilePack,
+  importTilePack,
+  listCachedRegions,
+  saveCachedRegion,
+  tilesForBounds,
   tilesForRadius,
-  type TileSource,
+  type MapStyle,
 } from "../lib/tiles";
 
 interface MapPlace {
   name: string;
   lat: number;
   lon: number;
-  region: string;
-}
-interface MapBundle {
-  source: string;
-  land: Array<{ name: string; rings: number[][][] }>;
-  borders: Array<{ name: string; nation: string; ring: number[][] }>;
-  places: MapPlace[];
-  roads: Array<{ name: string; line: number[][] }>;
-  rivers: Array<{ name: string; line: number[][] }>;
-  parks: Array<{ name: string; lat: number; lon: number }>;
 }
 
 type ToolMode = "pan" | "pin" | "measure";
+type DetailPreset = "contours" | "footpaths";
 
 const STATUSES: PinStatus[] = ["Verified", "Unverified", "Seasonal", "Avoid"];
 
-function download(filename: string, content: string) {
-  const blob = new Blob([content], { type: "application/json" });
+function download(filename: string, content: Blob | string, type = "application/json") {
+  const blob = typeof content === "string" ? new Blob([content], { type }) : content;
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -62,14 +51,30 @@ function download(filename: string, content: string) {
   URL.revokeObjectURL(url);
 }
 
+function pinIcon(pin: TacticalPin, selected: boolean) {
+  const category = PIN_CATEGORIES.find((item) => item.id === pin.category);
+  return L.divIcon({
+    className: `pin-marker${selected ? " selected" : ""}`,
+    html: `<span style="background:${category?.colour ?? "#d7b15a"}">${category?.glyph ?? "?"}</span>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+  });
+}
+
 export function TacticalMap({ region }: { region: RegionId }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const mapNode = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const layerRef = useRef<L.GridLayer | null>(null);
+  const markerLayer = useRef<L.LayerGroup | null>(null);
+  const measureLayer = useRef<L.LayerGroup | null>(null);
+  const coverageLayer = useRef<L.LayerGroup | null>(null);
   const editorRef = useRef<HTMLElement>(null);
-  const drawRef = useRef<() => void>(() => {});
-  const [bundle, setBundle] = useState<MapBundle | null>(null);
+  const modeRef = useRef<ToolMode>("pan");
+  const [places, setPlaces] = useState<MapPlace[]>([]);
   const [pins, setPins] = useState<TacticalPin[]>([]);
   const [mode, setMode] = useState<ToolMode>("pan");
+  const [style, setStyle] = useState<MapStyle>("topo");
+  const [trueColour, setTrueColour] = useState(true);
   const [filters, setFilters] = useState<PinCategory[]>([]);
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -77,46 +82,29 @@ export function TacticalMap({ region }: { region: RegionId }) {
   const [measure, setMeasure] = useState<LatLon[]>([]);
   const [draft, setDraft] = useState<TacticalPin | null>(null);
   const [jump, setJump] = useState("");
-  const [tileTown, setTileTown] = useState("Newquay");
+  const [area, setArea] = useState("Current map view");
+  const [areaQuery, setAreaQuery] = useState("");
   const [radius, setRadius] = useState(15);
-  const [source, setSource] = useState<TileSource>("osm");
+  const [detail, setDetail] = useState<DetailPreset>("contours");
+  const [packStyle, setPackStyle] = useState<MapStyle>("topo");
   const [tileMessage, setTileMessage] = useState("");
+  const [progress, setProgress] = useState(0);
+  const [downloading, setDownloading] = useState(false);
   const [stats, setStats] = useState({ count: 0, bytes: 0 });
+  const [regions, setRegions] = useState<Awaited<ReturnType<typeof listCachedRegions>>>([]);
+  const [showCoverage, setShowCoverage] = useState(false);
   const [online, setOnline] = useState(navigator.onLine);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const view = useRef({ x: mercatorX(-4.2), y: mercatorY(54.6), scale: 22000 });
-  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
-  const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const pinch = useRef<{ distance: number; scale: number } | null>(null);
-  const tileImages = useRef(new Map<string, HTMLImageElement>());
+  const abortRef = useRef<AbortController | null>(null);
+  const measureRef = useRef<LatLon[]>([]);
+  const [viewBounds, setViewBounds] = useState<{ west: number; south: number; east: number; north: number } | null>(null);
 
   useEffect(() => {
-    fetch("/map/uk-ireland.json")
-      .then((response) => response.json())
-      .then((data: MapBundle) => setBundle(data))
-      .catch(() => setBundle(null));
-    loadPins().then(setPins);
-    cacheStats().then(setStats);
-    const onNet = () => setOnline(navigator.onLine);
-    window.addEventListener("online", onNet);
-    window.addEventListener("offline", onNet);
-    return () => {
-      window.removeEventListener("online", onNet);
-      window.removeEventListener("offline", onNet);
-    };
-  }, []);
-
+    modeRef.current = mode;
+  }, [mode]);
   useEffect(() => {
-    const profile = REGIONS.find((item) => item.id === region) ?? REGIONS[0];
-    view.current = {
-      x: mercatorX(profile.mapFocus.lon),
-      y: mercatorY(profile.mapFocus.lat),
-      scale: profile.id === "all" ? 16000 : profile.mapFocus.zoom * 2800,
-    };
-    draw();
-    // Region changes recentre the map. Drawing uses the latest refs.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [region, bundle]);
+    measureRef.current = measure;
+  }, [measure]);
 
   const visiblePins = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -127,213 +115,141 @@ export function TacticalMap({ region }: { region: RegionId }) {
     });
   }, [pins, filters, query]);
 
-  function project(lat: number, lon: number, width: number, height: number) {
-    const { x, y, scale } = view.current;
-    return {
-      px: (mercatorX(lon) - x) * scale + width / 2,
-      py: (mercatorY(lat) - y) * scale + height / 2,
-    };
-  }
+  const detailRange = detail === "footpaths" ? { minZ: 9, maxZ: 15 } : { minZ: 9, maxZ: 13 };
+  const areaChoices = useMemo(() => {
+    const seen = new Set(OFFLINE_AREAS.map((place) => place.name));
+    return [...OFFLINE_AREAS, ...places.filter((place) => !seen.has(place.name))];
+  }, [places]);
 
-  function unproject(px: number, py: number, width: number, height: number): LatLon {
-    const { x, y, scale } = view.current;
-    return inverseMercator(x + (px - width / 2) / scale, y + (py - height / 2) / scale);
-  }
-
-  function draw() {
-    const canvas = canvasRef.current;
-    const wrap = wrapRef.current;
-    if (!canvas || !wrap || !bundle) return;
-    const width = wrap.clientWidth;
-    const height = window.innerWidth < 700
-      ? Math.max(200, Math.min(244, window.innerHeight - 620))
-      : Math.max(280, Math.min(460, window.innerHeight - 470));
-    const ratio = window.devicePixelRatio || 1;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const styles = getComputedStyle(document.documentElement);
-    const bg = styles.getPropertyValue("--bg").trim() || "#10140f";
-    const ink = styles.getPropertyValue("--ink").trim() || "#e7efe3";
-    const muted = styles.getPropertyValue("--muted").trim() || "#9aab94";
-    const accent = styles.getPropertyValue("--accent").trim() || "#d7b15a";
-    const line = styles.getPropertyValue("--line").trim() || "#31402e";
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, width, height);
-
-    const zoom = Math.log2(view.current.scale / 256);
-    if (zoom >= 8) drawTiles(ctx, width, height, zoom);
-    drawRef.current = draw;
-
-    ctx.lineJoin = "round";
-    for (const land of bundle.land) {
-      ctx.beginPath();
-      for (const ring of land.rings) {
-        ring.forEach(([lon, lat], index) => {
-          const point = project(lat, lon, width, height);
-          if (index === 0) ctx.moveTo(point.px, point.py);
-          else ctx.lineTo(point.px, point.py);
-        });
-        ctx.closePath();
-      }
-      ctx.fillStyle = zoom >= 8 ? "rgba(40, 56, 40, 0.28)" : "#1c281c";
-      if (document.documentElement.dataset.theme === "daylight") ctx.fillStyle = zoom >= 8 ? "rgba(214, 224, 196, 0.35)" : "#d7e0c8";
-      if (document.documentElement.dataset.theme === "night") ctx.fillStyle = zoom >= 8 ? "rgba(80, 0, 0, 0.35)" : "#2a0000";
-      ctx.fill();
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 1;
-      ctx.stroke();
+  const plannedTiles = useMemo(() => {
+    if (area === "Current map view" && viewBounds) {
+      return tilesForBounds(viewBounds.west, viewBounds.south, viewBounds.east, viewBounds.north, detailRange.minZ, detailRange.maxZ);
     }
-
-    ctx.strokeStyle = line;
-    ctx.lineWidth = 0.6;
-    for (const border of bundle.borders) {
-      ctx.beginPath();
-      border.ring.forEach(([lon, lat], index) => {
-        const point = project(lat, lon, width, height);
-        if (index === 0) ctx.moveTo(point.px, point.py);
-        else ctx.lineTo(point.px, point.py);
-      });
-      ctx.stroke();
-    }
-
-    ctx.strokeStyle = "#6aa7d8";
-    ctx.lineWidth = 1.2;
-    for (const river of bundle.rivers) {
-      ctx.beginPath();
-      river.line.forEach(([lon, lat], index) => {
-        const point = project(lat, lon, width, height);
-        if (index === 0) ctx.moveTo(point.px, point.py);
-        else ctx.lineTo(point.px, point.py);
-      });
-      ctx.stroke();
-    }
-
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 1.4;
-    for (const road of bundle.roads) {
-      ctx.beginPath();
-      road.line.forEach(([lon, lat], index) => {
-        const point = project(lat, lon, width, height);
-        if (index === 0) ctx.moveTo(point.px, point.py);
-        else ctx.lineTo(point.px, point.py);
-      });
-      ctx.stroke();
-    }
-
-    ctx.fillStyle = muted;
-    ctx.font = "11px IBM Plex Sans, sans-serif";
-    if (zoom >= 6.2) {
-      for (const park of bundle.parks) {
-        const point = project(park.lat, park.lon, width, height);
-        ctx.fillText(park.name, point.px + 4, point.py);
-      }
-    }
-    ctx.fillStyle = ink;
-    for (const place of bundle.places) {
-      const point = project(place.lat, place.lon, width, height);
-      ctx.beginPath();
-      ctx.arc(point.px, point.py, 2.4, 0, Math.PI * 2);
-      ctx.fill();
-      if (zoom >= 6.4 || ["London", "Edinburgh", "Cardiff", "Dublin", "Belfast", "Newquay"].includes(place.name)) {
-        ctx.fillText(place.name, point.px + 5, point.py - 4);
-      }
-    }
-
-    for (const pin of visiblePins) {
-      const point = project(pin.lat, pin.lon, width, height);
-      const category = PIN_CATEGORIES.find((item) => item.id === pin.category);
-      ctx.beginPath();
-      ctx.fillStyle = category?.colour ?? accent;
-      ctx.arc(point.px, point.py, pin.id === selectedId ? 9 : 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#000";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.fillStyle = "#111";
-      ctx.font = "bold 10px IBM Plex Sans, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(category?.glyph ?? "?", point.px, point.py + 3);
-      ctx.textAlign = "left";
-    }
-
-    if (measure.length) {
-      ctx.strokeStyle = accent;
-      ctx.fillStyle = accent;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      measure.forEach((point, index) => {
-        const drawn = project(point.lat, point.lon, width, height);
-        if (index === 0) ctx.moveTo(drawn.px, drawn.py);
-        else ctx.lineTo(drawn.px, drawn.py);
-        ctx.fillRect(drawn.px - 3, drawn.py - 3, 6, 6);
-      });
-      ctx.stroke();
-    }
-  }
-
-  function drawTiles(ctx: CanvasRenderingContext2D, width: number, height: number, zoom: number) {
-    const z = Math.max(8, Math.min(14, Math.round(zoom)));
-    const northWest = unproject(0, 0, width, height);
-    const southEast = unproject(width, height, width, height);
-    const x0 = lonToTileX(northWest.lon, z);
-    const x1 = lonToTileX(southEast.lon, z);
-    const y0 = latToTileY(northWest.lat, z);
-    const y1 = latToTileY(southEast.lat, z);
-    for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) {
-      for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) {
-        const key = `${source}/${z}/${x}/${y}`;
-        const image = tileImages.current.get(key);
-        const n = 2 ** z;
-        const lon0 = (x / n) * 360 - 180;
-        const lon1 = ((x + 1) / n) * 360 - 180;
-        const lat0 = (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n))) * 180) / Math.PI;
-        const lat1 = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 1)) / n))) * 180) / Math.PI;
-        const a = project(lat0, lon0, width, height);
-        const b = project(lat1, lon1, width, height);
-        if (image?.complete) ctx.drawImage(image, a.px, a.py, b.px - a.px, b.py - a.py);
-        else if (!tileImages.current.has(key)) {
-          tileImages.current.set(key, new Image());
-          cachedTile(source, z, x, y).then((url) => {
-            if (!url || !url.startsWith("blob:")) return;
-            const next = new Image();
-            next.onload = () => {
-              tileImages.current.set(key, next);
-              draw();
-            };
-            next.src = url;
-          });
-        }
-      }
-    }
-  }
+    const place = areaChoices.find((item) => item.name === area) ?? OFFLINE_AREAS[0];
+    return tilesForRadius(place.lat, place.lon, radius, detailRange.minZ, detailRange.maxZ);
+  }, [area, areaChoices, radius, detailRange.minZ, detailRange.maxZ, viewBounds]);
 
   useEffect(() => {
-    draw();
-    const onResize = () => draw();
-    window.addEventListener("resize", onResize);
-    const canvas = canvasRef.current;
-    const onWheel = (event: WheelEvent) => {
-      event.preventDefault();
-      const factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
-      view.current.scale = Math.max(8000, Math.min(180000, view.current.scale * factor));
-      drawRef.current();
-    };
-    canvas?.addEventListener("wheel", onWheel, { passive: false });
-    const themeWatch = new MutationObserver(() => drawRef.current());
-    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    fetch("/map/uk-ireland.json")
+      .then((response) => response.json())
+      .then((data: { places?: MapPlace[] }) => setPlaces(data.places ?? []))
+      .catch(() => setPlaces([]));
+    loadPins().then(setPins);
+    cacheStats().then(setStats);
+    listCachedRegions().then(setRegions);
+    const onNet = () => setOnline(navigator.onLine);
+    window.addEventListener("online", onNet);
+    window.addEventListener("offline", onNet);
     return () => {
-      window.removeEventListener("resize", onResize);
-      canvas?.removeEventListener("wheel", onWheel);
-      themeWatch.disconnect();
+      window.removeEventListener("online", onNet);
+      window.removeEventListener("offline", onNet);
     };
-    // draw reads current state; redraw when pins, filters, or measure change.
+  }, []);
+
+  useEffect(() => {
+    if (!mapNode.current || mapRef.current) return;
+    const profile = REGIONS.find((item) => item.id === region) ?? REGIONS[0];
+    const map = L.map(mapNode.current, {
+      minZoom: 5,
+      maxZoom: 16,
+      zoomControl: false,
+      attributionControl: true,
+    }).setView([profile.mapFocus.lat, profile.mapFocus.lon], profile.id === "all" ? 6 : profile.mapFocus.zoom);
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+    const layer = createOfflineLayer("topo").addTo(map);
+    const markers = L.layerGroup().addTo(map);
+    const lines = L.layerGroup().addTo(map);
+    const coverage = L.layerGroup().addTo(map);
+    mapRef.current = map;
+    layerRef.current = layer;
+    markerLayer.current = markers;
+    measureLayer.current = lines;
+    coverageLayer.current = coverage;
+
+    map.on("mousemove", (event: L.LeafletMouseEvent) => {
+      setCursor({ lat: event.latlng.lat, lon: event.latlng.lng });
+    });
+    const rememberBounds = () => {
+      const bounds = map.getBounds();
+      setViewBounds({ west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth() });
+    };
+    map.on("moveend", rememberBounds);
+    rememberBounds();
+    map.on("click", (event: L.LeafletMouseEvent) => {
+      const point = { lat: event.latlng.lat, lon: event.latlng.lng };
+      setCursor(point);
+      if (modeRef.current === "pin") openDraft(point.lat, point.lon);
+      if (modeRef.current === "measure") {
+        setMeasure((current) => (current.length >= 2 ? [point] : [...current, point]));
+      }
+    });
+
+    const resize = () => map.invalidateSize();
+    window.addEventListener("resize", resize);
+    const timer = window.setTimeout(resize, 80);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("resize", resize);
+      map.remove();
+      mapRef.current = null;
+    };
+    // The map is created once. Region changes are handled below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bundle, visiblePins, selectedId, measure, source]);
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const profile = REGIONS.find((item) => item.id === region) ?? REGIONS[0];
+    map.setView([profile.mapFocus.lat, profile.mapFocus.lon], profile.id === "all" ? 6 : profile.mapFocus.zoom);
+  }, [region]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (layerRef.current) map.removeLayer(layerRef.current);
+    const layer = createOfflineLayer(style).addTo(map);
+    layerRef.current = layer;
+  }, [style]);
+
+  useEffect(() => {
+    const group = markerLayer.current;
+    if (!group) return;
+    group.clearLayers();
+    for (const pin of visiblePins) {
+      const marker = L.marker([pin.lat, pin.lon], { icon: pinIcon(pin, pin.id === selectedId), title: pin.title || "Untitled pin" });
+      marker.on("click", (event) => {
+        L.DomEvent.stopPropagation(event);
+        setSelectedId(pin.id);
+        openDraft(pin.lat, pin.lon, pin);
+      });
+      marker.addTo(group);
+    }
+  }, [visiblePins, selectedId]);
+
+  useEffect(() => {
+    const group = measureLayer.current;
+    if (!group) return;
+    group.clearLayers();
+    if (!measure.length) return;
+    const latlngs = measure.map((point) => [point.lat, point.lon] as [number, number]);
+    L.polyline(latlngs, { color: "#d7b15a", weight: 3 }).addTo(group);
+    for (const point of measure) L.circleMarker([point.lat, point.lon], { radius: 5, color: "#d7b15a" }).addTo(group);
+  }, [measure]);
+
+  useEffect(() => {
+    const group = coverageLayer.current;
+    if (!group) return;
+    group.clearLayers();
+    if (!showCoverage) return;
+    for (const item of regions) {
+      L.rectangle([[item.south, item.west], [item.north, item.east]], {
+        color: "#d7b15a",
+        weight: 1,
+        fillOpacity: 0.08,
+      }).bindTooltip(`${item.label} · Z${item.minZ}–${item.maxZ}`).addTo(group);
+    }
+  }, [regions, showCoverage]);
 
   useEffect(() => {
     if (!draft) return;
@@ -348,39 +264,11 @@ export function TacticalMap({ region }: { region: RegionId }) {
       if (sheet instanceof HTMLElement && actions instanceof HTMLElement && window.innerWidth < 960) {
         const sheetBox = sheet.getBoundingClientRect();
         const actionBox = actions.getBoundingClientRect();
-        if (actionBox.bottom > sheetBox.bottom - 12) {
-          sheet.scrollTop += actionBox.bottom - sheetBox.bottom + 20;
-        }
-        return;
+        if (actionBox.bottom > sheetBox.bottom - 12) sheet.scrollTop += actionBox.bottom - sheetBox.bottom + 20;
       }
-      editorRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [draft, sheetOpen]);
-
-  function clampScale(scale: number) {
-    return Math.max(8000, Math.min(180000, scale));
-  }
-
-  function zoomBy(factor: number) {
-    view.current.scale = clampScale(view.current.scale * factor);
-    draw();
-  }
-
-  function pointerDistance() {
-    const points = [...pointers.current.values()];
-    if (points.length < 2) return 0;
-    return Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
-  }
-
-  function pointerPos(event: PointerEvent<HTMLCanvasElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { px: event.clientX - rect.left, py: event.clientY - rect.top, width: rect.width, height: rect.height };
-  }
-
-  function hitPin(lat: number, lon: number) {
-    return visiblePins.find((pin) => haversineKm(pin, { lat, lon }) < 8 / Math.max(1, view.current.scale / 400));
-  }
 
   async function persist(next: TacticalPin[]) {
     setPins(next);
@@ -406,15 +294,16 @@ export function TacticalMap({ region }: { region: RegionId }) {
   }
 
   function jumpTo(name: string) {
-    const place = bundle?.places.find((item) => item.name.toLowerCase() === name.trim().toLowerCase());
+    const map = mapRef.current;
+    if (!map) return;
+    const place = [...OFFLINE_AREAS, ...places].find((item) => item.name.toLowerCase() === name.trim().toLowerCase());
     const profile = REGIONS.find((item) => item.label.toLowerCase() === name.trim().toLowerCase() || item.id === name);
     if (place) {
-      view.current = { x: mercatorX(place.lon), y: mercatorY(place.lat), scale: 70000 };
+      map.setView([place.lat, place.lon], 13);
       setCursor({ lat: place.lat, lon: place.lon });
     } else if (profile) {
-      view.current = { x: mercatorX(profile.mapFocus.lon), y: mercatorY(profile.mapFocus.lat), scale: profile.id === "all" ? 16000 : profile.mapFocus.zoom * 2800 };
+      map.setView([profile.mapFocus.lat, profile.mapFocus.lon], profile.id === "all" ? 6 : profile.mapFocus.zoom);
     }
-    draw();
   }
 
   const measureText =
@@ -424,15 +313,15 @@ export function TacticalMap({ region }: { region: RegionId }) {
           return `${km.toFixed(2)} km · ${(km * 0.621371).toFixed(2)} miles · bearing ${bearingDeg(measure[0], measure[1]).toFixed(0)}° · about ${walkingTime(km)} on foot at 4 km/h`;
         })()
       : measure.length === 1
-        ? "Click the second point."
-        : "Click two points to measure distance, bearing, and walking time.";
+        ? "Tap the second point."
+        : "Tap two points to measure distance, bearing, and walking time.";
 
   return (
     <div className="tactical-map">
-      <p className="kicker">Offline tactical map</p>
+      <p className="kicker">Offline all-terrain map</p>
       <h1>UK & Ireland Tactical Map</h1>
       <p className="lede">
-        Bundled coastline, borders, towns, roads, rivers, and parks. No network is required. Drop pins for water, food, trade, shelter, medicine, danger, caches, and comms. Optional local tiles can be cached while you are online.
+        Topographic terrain, roads, footpaths, and contours for Britain and Ireland. A bundled overview works offline. Download a local terrain pack for street, lane, and footpath detail.
       </p>
       <div className="map-toolbar">
         <label>
@@ -440,7 +329,8 @@ export function TacticalMap({ region }: { region: RegionId }) {
           <input list="map-places" value={jump} onChange={(event) => setJump(event.target.value)} placeholder="Town or region" />
           <datalist id="map-places">
             {REGIONS.map((item) => <option key={item.id} value={item.label} />)}
-            {bundle?.places.map((place) => <option key={place.name} value={place.name} />)}
+            {OFFLINE_AREAS.map((place) => <option key={place.name} value={place.name} />)}
+            {places.map((place) => <option key={place.name} value={place.name} />)}
           </datalist>
         </label>
         <button className="ghost-btn" onClick={() => jumpTo(jump || "All UK & Ireland")}>Go</button>
@@ -449,86 +339,29 @@ export function TacticalMap({ region }: { region: RegionId }) {
           <button className={mode === "pin" ? "solid-btn" : "ghost-btn"} onClick={() => setMode("pin")}>Drop pin</button>
           <button className={mode === "measure" ? "solid-btn" : "ghost-btn"} onClick={() => { setMode("measure"); setMeasure([]); }}>Measure</button>
         </div>
-        <span className="map-hint">Drag to pan. Pinch or use + and − to zoom. Drop pin, then tap the map.</span>
+        <button className="solid-btn" type="button" onClick={() => document.getElementById("terrain-pack")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+          Download Offline Terrain Pack
+        </button>
       </div>
+      <div className="map-style-switch" role="group" aria-label="Map style">
+        {MAP_STYLES.map((item) => (
+          <button key={item.id} className={style === item.id ? "solid-btn" : "ghost-btn"} onClick={() => { setStyle(item.id); setPackStyle(item.id); }}>
+            {item.label}
+          </button>
+        ))}
+        <button className={trueColour ? "solid-btn" : "ghost-btn"} onClick={() => setTrueColour((value) => !value)}>
+          {trueColour ? "True Colour Map" : "Night Filter"}
+        </button>
+      </div>
+      <p className="map-hint">Drag to pan. Pinch or use + and − to zoom from the whole of Britain and Ireland down to streets, lanes, and footpaths. Drop pin, then tap the map.</p>
       <div className="map-layout">
-        <div className="map-stage" ref={wrapRef}>
+        <div className={`map-stage ${trueColour ? "true-colour" : "dim-map"}`}>
           <div className="map-readout mono">
             {cursor ? `${formatCoord(cursor.lat, cursor.lon)} · ${gridLabel(cursor.lat, cursor.lon)}` : "Move across the map for latitude, longitude, and grid reference."}
             <br />
             {measureText}
           </div>
-          <div className="map-zoom">
-            <button className="solid-btn" type="button" aria-label="Zoom in" onClick={() => zoomBy(1.25)}>+</button>
-            <button className="ghost-btn" type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.25)}>−</button>
-          </div>
-          <canvas
-            ref={canvasRef}
-            onPointerDown={(event) => {
-              try {
-                event.currentTarget.setPointerCapture(event.pointerId);
-              } catch {
-                // A pointer can end before capture is available. Pan and pin still use the event stream.
-              }
-              pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-              if (pointers.current.size === 2) {
-                pinch.current = { distance: pointerDistance(), scale: view.current.scale };
-                if (drag.current) drag.current.moved = true;
-                return;
-              }
-              drag.current = { x: event.clientX, y: event.clientY, moved: false };
-            }}
-            onPointerMove={(event) => {
-              const pos = pointerPos(event);
-              const point = unproject(pos.px, pos.py, pos.width, pos.height);
-              setCursor(point);
-              if (pointers.current.has(event.pointerId)) {
-                pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-              }
-              if (pointers.current.size >= 2 && pinch.current) {
-                const distance = pointerDistance();
-                if (pinch.current.distance > 0 && distance > 0) {
-                  view.current.scale = clampScale(pinch.current.scale * (distance / pinch.current.distance));
-                  draw();
-                }
-                if (drag.current) drag.current.moved = true;
-                return;
-              }
-              if (!drag.current) return;
-              const dx = event.clientX - drag.current.x;
-              const dy = event.clientY - drag.current.y;
-              if (Math.hypot(dx, dy) > 8) drag.current.moved = true;
-              if (drag.current.moved) {
-                view.current.x -= dx / view.current.scale;
-                view.current.y -= dy / view.current.scale;
-                drag.current.x = event.clientX;
-                drag.current.y = event.clientY;
-                draw();
-              }
-            }}
-            onPointerUp={(event) => {
-              pointers.current.delete(event.pointerId);
-              if (pointers.current.size < 2) pinch.current = null;
-              const pos = pointerPos(event);
-              const point = unproject(pos.px, pos.py, pos.width, pos.height);
-              const moved = drag.current?.moved;
-              drag.current = null;
-              if (moved || pointers.current.size > 0) return;
-              const existing = hitPin(point.lat, point.lon);
-              if (existing) {
-                setSelectedId(existing.id);
-                openDraft(existing.lat, existing.lon, existing);
-                return;
-              }
-              if (mode === "pin") openDraft(point.lat, point.lon);
-              if (mode === "measure") setMeasure((current) => (current.length >= 2 ? [point] : [...current, point]));
-            }}
-            onPointerCancel={(event) => {
-              pointers.current.delete(event.pointerId);
-              if (pointers.current.size < 2) pinch.current = null;
-              drag.current = null;
-            }}
-          />
+          <div ref={mapNode} className="leaflet-map" />
         </div>
         <button className="ghost-btn map-sheet-toggle" type="button" onClick={() => setSheetOpen((open) => !open)}>
           {sheetOpen ? "Hide pins and filters" : "Pins, filters, and pin list"}
@@ -591,8 +424,7 @@ export function TacticalMap({ region }: { region: RegionId }) {
                   className="ghost-btn"
                   onClick={() => {
                     setSelectedId(pin.id);
-                    view.current = { x: mercatorX(pin.lon), y: mercatorY(pin.lat), scale: 80000 };
-                    draw();
+                    mapRef.current?.setView([pin.lat, pin.lon], 14);
                     openDraft(pin.lat, pin.lon, pin);
                   }}
                 >
@@ -628,60 +460,154 @@ export function TacticalMap({ region }: { region: RegionId }) {
         </aside>
       </div>
 
-      <section className="panel">
-        <h2>Download high-detail local tiles</h2>
-        <p>While online, cache OpenStreetMap or OpenTopoMap tiles for a town and radius. Offline, the bundled vector map stays available, and cached tiles appear when you zoom in.</p>
+      <section className="panel" id="terrain-pack">
+        <h2>Download Offline Terrain Pack</h2>
+        <p>While online, save high-detail terrain, roads, and footpaths for an area onto this device. Offline, the bundled UK and Ireland overview still draws, and cached tiles fill in streets and contours. Missing close-up tiles are magnified from the nearest cached terrain tile.</p>
         <div className="map-toolbar">
-          <label>Town
-            <input list="map-places" value={tileTown} onChange={(event) => setTileTown(event.target.value)} />
+          <label>Find a town
+            <input
+              list="terrain-areas"
+              value={areaQuery}
+              onChange={(event) => {
+                const value = event.target.value;
+                setAreaQuery(value);
+                const match = areaChoices.find((place) => place.name.toLowerCase() === value.trim().toLowerCase());
+                if (match) setArea(match.name);
+              }}
+              placeholder="Search UK or Ireland town"
+            />
+            <datalist id="terrain-areas">
+              {areaChoices.map((place) => <option key={place.name} value={place.name} />)}
+            </datalist>
+          </label>
+          <label>Area
+            <select
+              value={area}
+              onChange={(event) => {
+                setArea(event.target.value);
+                setAreaQuery(event.target.value === "Current map view" ? "" : event.target.value);
+              }}
+            >
+              <option>Current map view</option>
+              {areaChoices.map((place) => <option key={place.name}>{place.name}</option>)}
+            </select>
           </label>
           <label>Radius
-            <select value={radius} onChange={(event) => setRadius(Number(event.target.value))}>
+            <select value={radius} onChange={(event) => setRadius(Number(event.target.value))} disabled={area === "Current map view"}>
               <option value={5}>5 km</option>
               <option value={15}>15 km</option>
               <option value={30}>30 km</option>
+              <option value={60}>60 km</option>
             </select>
           </label>
-          <label>Source
-            <select value={source} onChange={(event) => setSource(event.target.value as TileSource)}>
-              <option value="osm">OpenStreetMap</option>
-              <option value="opentopo">OpenTopoMap</option>
+          <label>Detail
+            <select value={detail} onChange={(event) => setDetail(event.target.value as DetailPreset)}>
+              <option value="contours">Roads & contours Z9–Z13</option>
+              <option value="footpaths">Full footpaths & streets Z9–Z15</option>
             </select>
           </label>
+          <label>Map style
+            <select value={packStyle} onChange={(event) => setPackStyle(event.target.value as MapStyle)}>
+              {MAP_STYLES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>
+        </div>
+        <p className="mono">{plannedTiles.length} tiles · about {estimatePackMb(plannedTiles.length).toFixed(1)} MB</p>
+        {plannedTiles.length > 4000 && <p>This pack is large. A smaller radius or the roads and contours preset finishes sooner and uses less storage.</p>}
+        <div className="progress" aria-hidden="true"><span style={{ width: `${Math.round(progress * 100)}%` }} /></div>
+        <div className="toolbar">
           <button
             className="solid-btn"
-            disabled={!online}
+            disabled={!online || downloading}
             onClick={async () => {
-              const place = bundle?.places.find((item) => item.name.toLowerCase() === tileTown.trim().toLowerCase());
-              const centre = place ?? cursor;
-              if (!centre) {
-                setTileMessage("Choose a bundled town, or click the map first.");
-                return;
+              const map = mapRef.current;
+              let tiles = plannedTiles;
+              let bounds = { west: 0, south: 0, east: 0, north: 0 };
+              let label = area;
+              if (area === "Current map view" && map) {
+                const view = map.getBounds();
+                bounds = { west: view.getWest(), south: view.getSouth(), east: view.getEast(), north: view.getNorth() };
+                tiles = tilesForBounds(bounds.west, bounds.south, bounds.east, bounds.north, detailRange.minZ, detailRange.maxZ);
+                label = "Current map view";
+              } else {
+                const place = areaChoices.find((item) => item.name === area) ?? OFFLINE_AREAS[0];
+                const dLat = radius / 111;
+                const dLon = radius / (111 * Math.max(0.2, Math.cos((place.lat * Math.PI) / 180)));
+                bounds = { west: place.lon - dLon, south: place.lat - dLat, east: place.lon + dLon, north: place.lat + dLat };
+                tiles = tilesForRadius(place.lat, place.lon, radius, detailRange.minZ, detailRange.maxZ);
               }
-              const maxZ = radius <= 5 ? 14 : radius <= 15 ? 13 : 12;
-              const tiles = tilesForRadius(centre.lat, centre.lon, radius, 10, maxZ).slice(0, 450);
+              const controller = new AbortController();
+              abortRef.current = controller;
+              setDownloading(true);
+              setProgress(0);
               setTileMessage(`Caching ${tiles.length} tiles…`);
               try {
-                await downloadTiles(source, tiles, (done, total) => {
+                const result = await downloadTiles(packStyle, tiles, (done, total) => {
+                  setProgress(total ? done / total : 0);
                   setTileMessage(`Cached ${done} of ${total} tiles.`);
-                  if (done === total || done % 8 === 0) cacheStats().then(setStats);
+                  if (done === total || done % 12 === 0) cacheStats().then(setStats);
+                }, controller.signal);
+                await saveCachedRegion({
+                  id: `${packStyle}-${label}-${Date.now()}`,
+                  label,
+                  style: packStyle,
+                  ...bounds,
+                  minZ: detailRange.minZ,
+                  maxZ: detailRange.maxZ,
                 });
-                tileImages.current.clear();
+                setRegions(await listCachedRegions());
                 setStats(await cacheStats());
-                setTileMessage(`Cached ${tiles.length} tiles for ${place?.name ?? "the selected point"}.`);
-                draw();
-              } catch {
-                setTileMessage("Tile download failed. The bundled vector map is still available.");
+                layerRef.current?.redraw();
+                setTileMessage(result.failed ? `Finished with ${result.failed} tiles unavailable. Cached terrain is still on this device.` : `Saved ${tiles.length} tiles for ${label}.`);
+              } catch (error) {
+                const reason = error instanceof Error ? error.message : "";
+                setTileMessage(reason === "cancelled" ? "Download cancelled. Tiles already saved stay on this device." : "Tile download stopped. The bundled terrain map is still available.");
+                setStats(await cacheStats());
+              } finally {
+                setDownloading(false);
+                abortRef.current = null;
               }
             }}
           >
-            Download tiles
+            Download terrain pack
           </button>
-          <button className="ghost-btn" onClick={async () => { await clearTileCache(); tileImages.current.clear(); setStats(await cacheStats()); setTileMessage("Tile cache cleared."); draw(); }}>Clear cache</button>
+          <button className="ghost-btn" disabled={!downloading} onClick={() => abortRef.current?.abort()}>Cancel</button>
+          <button className={showCoverage ? "solid-btn" : "ghost-btn"} onClick={() => setShowCoverage((value) => !value)}>
+            {showCoverage ? "Hide offline coverage" : "Show offline coverage"}
+          </button>
+          <button
+            className="ghost-btn"
+            onClick={async () => {
+              const pack = await exportTilePack();
+              download("survival-db-terrain-pack.zip", pack, "application/zip");
+              setTileMessage("Terrain pack exported.");
+            }}
+          >
+            Export map pack
+          </button>
+          <label className="ghost-btn">
+            Import map pack
+            <input
+              type="file"
+              accept=".zip,application/zip"
+              hidden
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (!file) return;
+                importTilePack(file).then(async (count) => {
+                  setStats(await cacheStats());
+                  setRegions(await listCachedRegions());
+                  layerRef.current?.redraw();
+                  setTileMessage(`Imported ${count} terrain tiles.`);
+                }).catch(() => setTileMessage("Import failed. Use a Survival-DB terrain pack zip."));
+              }}
+            />
+          </label>
+          <button className="ghost-btn" onClick={async () => { await clearTileCache(); setStats(await cacheStats()); setRegions([]); layerRef.current?.redraw(); setTileMessage("Downloaded terrain cache cleared. The bundled overview remains."); }}>Clear downloaded tiles</button>
         </div>
         <p className="mono">{stats.count} tiles · {(stats.bytes / (1024 * 1024)).toFixed(2)} MB cached · {online ? "Online" : "Offline"}</p>
         {tileMessage && <p>{tileMessage}</p>}
-        <p className="disclaimer">Map data: {bundle?.source ?? "Loading bundled map…"} Tiles © OpenStreetMap contributors, and © OpenTopoMap when that source is selected. Use the download only for a local area you need offline.</p>
+        <p className="disclaimer">All-Terrain Topo uses OpenTopoMap, with Esri World Topographic Map if that source is busy. Roads & Streets uses OpenStreetMap, with Esri World Street Map if OpenStreetMap refuses the tile. Satellite uses Esri World Imagery. Overview tiles for zoom 5–8 are stored with the guide. Use downloaded packs for your own offline map.</p>
       </section>
     </div>
   );

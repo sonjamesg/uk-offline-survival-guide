@@ -1,0 +1,27 @@
+{
+  "source": "Esri World Topographic Map",
+  "attribution": "Tiles © Esri — Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors, and the GIS User Community",
+  "minZoom": 5,
+  "maxZoom": 8,
+  "cover": [
+    {
+      "minZ": 5,
+      "maxZ": 5,
+      "west": -50,
+      "east": 20,
+      "south": 42,
+      "north": 63
+    },
+    {
+      "minZ": 6,
+      "maxZ": 8,
+      "west": -20,
+      "east": 8,
+      "south": 49,
+      "north": 61.5
+    }
+  ],
+  "tiles": 476,
+  "bytes": 3734817,
+  "fetchedAt": "2026-12-20T00:00:49.664Z"
+}
