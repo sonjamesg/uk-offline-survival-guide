@@ -54,6 +54,7 @@ export function WinterHub({ region }: { region: RegionId }) {
       <div className="diagram-grid">
         <FieldDiagram id="room-tent" />
         <FieldDiagram id="house-water" />
+        <FieldDiagram id="three-layer" />
       </div>
     </div>
   );
@@ -66,7 +67,10 @@ export function SecurityHub() {
       <h1>Security, Barter & Community</h1>
       <p className="lede">Harden the doors, keep light and smell down, and trade without showing the store.</p>
       <GuideCards articles={securityGuides} />
-      <FieldDiagram id="door-bar" />
+      <div className="diagram-grid">
+        <FieldDiagram id="door-bar" />
+        <FieldDiagram id="fallout-room" />
+      </div>
     </div>
   );
 }

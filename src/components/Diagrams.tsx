@@ -79,64 +79,41 @@ function Label({ x, y, children, anchor = "start" }: { x: number; y: number; chi
   );
 }
 
+const illustratedDiagrams = new Set([
+  "twin-bucket",
+  "pit-latrine",
+  "tippy-tap",
+  "room-tent",
+  "house-water",
+  "three-layer",
+  "door-bar",
+  "fallout-room",
+  "rocket-stove",
+  "haybox",
+  "solar-oven",
+  "clay-oven",
+  "pit-oven",
+  "keyhole-grill",
+]);
+
+function IllustratedDiagram({ id, title }: { id: string; title: string }) {
+  return (
+    <figure className="field-diagram-wrap">
+      <img
+        src={`${import.meta.env.BASE_URL}images/diagrams/${id}.webp`}
+        alt={title}
+        className="field-diagram-img"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>{title}</figcaption>
+    </figure>
+  );
+}
+
 export function FieldDiagram({ id }: { id: string }) {
-  if (id === "rocket-stove") {
-    return (
-      <Frame id={id}>
-        <rect x="70" y="70" width="150" height="230" className="diagram-fill" />
-        <rect x="70" y="250" width="150" height="50" className="diagram-accent-fill" />
-        <rect x="220" y="150" width="150" height="150" className="diagram-fill" />
-        <rect x="250" y="40" width="90" height="220" className="diagram-stroke" />
-        <path d="M295 250 V70" className="diagram-accent" />
-        <path d="M120 275 H200" className="diagram-danger" />
-        <path d="M295 70 L280 40 L310 40 Z" className="diagram-tip-fill" />
-        <ellipse cx="295" cy="36" rx="48" ry="12" className="diagram-stroke" />
-        <Label x={78} y={62}>Feed tube</Label>
-        <Label x={250} y={28}>Chimney / pot</Label>
-        <Label x={78} y={292}>Air in</Label>
-        <Label x={390} y={120}>Insulated riser</Label>
-        <Label x={390} y={150}>Hot gases rise</Label>
-        <Label x={390} y={200}>Cook on a handful</Label>
-        <Label x={390} y={222}>of twigs or gorse</Label>
-        <Label x={70} y={340}>Keep the chimney taller than the feed opening. Cook outdoors.</Label>
-      </Frame>
-    );
-  }
-
-  if (id === "haybox") {
-    return (
-      <Frame id={id}>
-        <rect x="80" y="70" width="300" height="230" rx="8" className="diagram-stroke" />
-        <rect x="110" y="100" width="240" height="170" className="diagram-fill" />
-        <rect x="160" y="130" width="140" height="110" rx="8" className="diagram-accent-fill" />
-        <path d="M175 120 H285" className="diagram-stroke" />
-        <Label x={175} y={190} anchor="middle">Hot pot</Label>
-        <Label x={400} y={110}>1. Boil 5 minutes</Label>
-        <Label x={400} y={140}>2. Lid on tight</Label>
-        <Label x={400} y={170}>3. Wrap in duvet,</Label>
-        <Label x={400} y={192}>wool, or hay</Label>
-        <Label x={400} y={222}>4. Leave for hours</Label>
-        <Label x={400} y={252}>No more fuel</Label>
-        <Label x={80} y={340}>Rice, lentils, potatoes, and stews finish in the retained heat.</Label>
-      </Frame>
-    );
-  }
-
-  if (id === "solar-oven") {
-    return (
-      <Frame id={id}>
-        <path d="M90 250 L180 90 L460 90 L540 250 Z" className="diagram-stroke" />
-        <path d="M180 90 L250 40 L530 40 L460 90" className="diagram-accent" />
-        <rect x="230" y="150" width="180" height="80" className="diagram-fill" />
-        <circle cx="560" cy="70" r="22" className="diagram-accent-fill" />
-        <path d="M520 90 L470 140" className="diagram-accent" />
-        <Label x={250} y={195}>Black pot</Label>
-        <Label x={250} y={70}>Foil reflector</Label>
-        <Label x={250} y={250}>Glass or clear film</Label>
-        <Label x={90} y={300}>Cardboard box, foil lining, south-facing on a clear day.</Label>
-        <Label x={90} y={328}>Check meat and fish reach a safe temperature throughout.</Label>
-      </Frame>
-    );
+  if (illustratedDiagrams.has(id)) {
+    return <IllustratedDiagram id={id} title={titles[id] ?? v6DiagramTitles[id] ?? id} />;
   }
 
   if (id === "feather-rig") {
@@ -340,24 +317,6 @@ export function FieldDiagram({ id }: { id: string }) {
     );
   }
 
-  if (id === "house-water") {
-    return (
-      <Frame id={id}>
-        <rect x="60" y="40" width="520" height="70" className="diagram-fill" />
-        <rect x="120" y="55" width="140" height="40" className="diagram-accent-fill" />
-        <path d="M190 95 V160" className="diagram-accent" />
-        <rect x="150" y="160" width="80" height="110" className="diagram-stroke" />
-        <path d="M80 300 H200" className="diagram-stroke" />
-        <circle cx="110" cy="300" r="12" className="diagram-danger-fill" />
-        <path d="M230 250 H360 V300" className="diagram-muted" />
-        <Label x={280} y={70}>Loft cold-water tank</Label>
-        <Label x={250} y={210}>Hot cylinder</Label>
-        <Label x={80} y={330}>Mains stopcock</Label>
-        <Label x={250} y={330}>Gravity cold tap</Label>
-      </Frame>
-    );
-  }
-
   if (id === "solar-12v") {
     return (
       <Frame id={id}>
@@ -525,73 +484,6 @@ export function FieldDiagram({ id }: { id: string }) {
     );
   }
 
-  if (id === "clay-oven") {
-    return (
-      <Frame id={id}>
-        <path d="M48 252 H430" className="diagram-muted" />
-        <path d="M118 252 A128 128 0 0 1 374 252" className="diagram-stroke" />
-        <path d="M150 252 A96 96 0 0 1 342 252" className="diagram-accent" />
-        <path d="M150 252 V192 H186 V252" className="diagram-fill" />
-        <path d="M64 192 V252" className="diagram-accent" />
-        <path d="M56 192 H72" className="diagram-accent" />
-        <path d="M56 252 H72" className="diagram-accent" />
-        <rect x="108" y="252" width="276" height="26" className="diagram-fill" />
-        <path d="M286 128 H430" className="diagram-muted" />
-        <path d="M332 176 H430" className="diagram-muted" />
-        <Label x={438} y={132}>Insulation</Label>
-        <Label x={438} y={180}>Cob mass</Label>
-        <Label x={268} y={214} anchor="middle">Inner dome</Label>
-        <Label x={8} y={156}>Door</Label>
-        <Label x={8} y={176}>≈ 63%</Label>
-        <Label x={108} y={308}>Thermal-mass floor on a rubble plinth</Label>
-        <Label x={108} y={336}>Sand form is dug out through the door</Label>
-      </Frame>
-    );
-  }
-
-  if (id === "pit-oven") {
-    return (
-      <Frame id={id}>
-        <path d="M70 108 H500" className="diagram-muted" />
-        <path d="M140 108 L175 268 H395 L430 108" className="diagram-stroke" />
-        <path d="M168 138 H402" className="diagram-accent" />
-        <path d="M178 162 H392" className="diagram-muted" />
-        <rect x="214" y="176" width="142" height="42" rx="8" className="diagram-fill" />
-        <ellipse cx="220" cy="242" rx="26" ry="14" className="diagram-fill" />
-        <ellipse cx="285" cy="248" rx="30" ry="14" className="diagram-fill" />
-        <ellipse cx="348" cy="240" rx="24" ry="13" className="diagram-fill" />
-        <Label x={448} y={142}>Turf seal</Label>
-        <Label x={448} y={168}>Embers</Label>
-        <Label x={448} y={202}>Leaf parcel</Label>
-        <Label x={448} y={248}>Hot stones</Label>
-        <path d="M402 138 H440" className="diagram-muted" />
-        <path d="M392 162 H440" className="diagram-muted" />
-        <path d="M356 196 H440" className="diagram-muted" />
-        <path d="M372 242 H440" className="diagram-muted" />
-        <Label x={70} y={70}>Steam stays under the sealed turf</Label>
-        <Label x={70} y={320}>Dry, solid stones only.</Label>
-        <Label x={70} y={344}>Wet or porous rock can explode.</Label>
-      </Frame>
-    );
-  }
-
-  if (id === "keyhole-grill") {
-    return (
-      <Frame id={id}>
-        <circle cx="200" cy="168" r="88" className="diagram-stroke" />
-        <rect x="278" y="136" width="190" height="64" className="diagram-fill" />
-        <circle cx="200" cy="168" r="30" className="diagram-accent" />
-        <path d="M300 152 H448" className="diagram-accent" />
-        <path d="M300 168 H448" className="diagram-accent" />
-        <path d="M300 184 H448" className="diagram-accent" />
-        <Label x={200} y={78} anchor="middle">Fire bowl</Label>
-        <Label x={320} y={122}>Cooking slot</Label>
-        <Label x={70} y={292}>Burn small fuel in the bowl.</Label>
-        <Label x={70} y={320}>Rake glowing coals into the keyhole and cook there.</Label>
-      </Frame>
-    );
-  }
-
   if (id === "flint-flake") {
     return (
       <Frame id={id}>
@@ -683,120 +575,6 @@ export function FieldDiagram({ id }: { id: string }) {
         <Label x={486} y={96}>Phone / laptop</Label>
         <Label x={40} y={292}>Panel to battery, then battery to the device.</Label>
         <Label x={40} y={322}>A cloud drops panel voltage and resets a direct USB-C charge.</Label>
-      </Frame>
-    );
-  }
-
-  if (id === "twin-bucket") {
-    return (
-      <Frame id={id}>
-        <rect x="70" y="78" width="200" height="200" rx="12" className="diagram-fill" />
-        <rect x="370" y="78" width="200" height="200" rx="12" className="diagram-accent-fill" />
-        <rect x="58" y="58" width="224" height="28" rx="6" className="diagram-stroke" />
-        <rect x="358" y="58" width="224" height="28" rx="6" className="diagram-stroke" />
-        <path d="M110 210 H230" className="diagram-accent" />
-        <path d="M410 150 H530 M410 180 H530 M410 210 H530" className="diagram-stroke" />
-        <Label x={170} y={48} anchor="middle">Urine</Label>
-        <Label x={470} y={48} anchor="middle">Solids</Label>
-        <Label x={170} y={250} anchor="middle">Lid on</Label>
-        <Label x={470} y={250} anchor="middle">Sawdust, ash or peat</Label>
-        <Label x={70} y={318}>Keep the buckets apart. Cover solids after every use.</Label>
-        <Label x={70} y={344}>Empty urine daily, well away from drinking water.</Label>
-      </Frame>
-    );
-  }
-
-  if (id === "pit-latrine") {
-    return (
-      <Frame id={id}>
-        <path d="M40 250 C140 210 220 230 320 180 C430 126 520 140 610 90" className="diagram-stroke" />
-        <path d="M470 70 C500 96 528 108 560 104" className="diagram-accent" />
-        <Label x={478} y={58}>Stream or well</Label>
-        <rect x="150" y="168" width="150" height="92" className="diagram-fill" />
-        <path d="M150 168 H300" className="diagram-accent" />
-        <path d="M168 196 H282 M168 220 H282" className="diagram-stroke" />
-        <Label x={156} y={156}>Slit trench, 60 cm</Label>
-        <Label x={318} y={214}>Soil cover</Label>
-        <path d="M300 250 H470" className="diagram-danger" />
-        <Label x={318} y={274}>30 m+ downhill</Label>
-        <Label x={48} y={318}>Never dig uphill of the water you drink.</Label>
-        <Label x={48} y={344}>Cover each use. Close the pit when waste is 30 cm from the top.</Label>
-      </Frame>
-    );
-  }
-
-  if (id === "tippy-tap") {
-    return (
-      <Frame id={id}>
-        <path d="M180 40 V300" className="diagram-stroke" />
-        <path d="M180 70 H340" className="diagram-stroke" />
-        <rect x="300" y="78" width="70" height="110" rx="10" className="diagram-accent-fill" />
-        <path d="M335 188 V230" className="diagram-accent" />
-        <path d="M250 250 H420" className="diagram-stroke" />
-        <path d="M180 250 H250" className="diagram-stroke" />
-        <path d="M250 250 L210 300" className="diagram-accent" />
-        <ellipse cx="335" cy="268" rx="54" ry="16" className="diagram-fill" />
-        <Label x={384} y={120}>Bottle of clean water</Label>
-        <Label x={384} y={214}>Water runs when tipped</Label>
-        <Label x={70} y={292}>Foot pedal</Label>
-        <Label x={400} y={300}>Catch basin</Label>
-        <Label x={70} y={338}>Soap hangs beside the tap, not in the mud.</Label>
-      </Frame>
-    );
-  }
-
-  if (id === "room-tent") {
-    return (
-      <Frame id={id}>
-        <rect x="48" y="48" width="544" height="250" className="diagram-stroke" />
-        <rect x="70" y="70" width="70" height="90" className="diagram-fill" />
-        <path d="M70 70 H140 M70 115 H140" className="diagram-stroke" />
-        <Label x={78} y={64}>Curtain</Label>
-        <path d="M210 250 L320 92 L430 250 Z" className="diagram-accent-fill" />
-        <path d="M292 250 V196 H348 V250" className="diagram-stroke" />
-        <rect x="250" y="258" width="140" height="18" className="diagram-fill" />
-        <Label x={320} y={84} anchor="middle">Tent or blanket shelter</Label>
-        <Label x={250} y={292}>Insulation under the bedding</Label>
-        <Label x={470} y={150}>Door shut</Label>
-        <path d="M500 168 V250" className="diagram-stroke" />
-        <Label x={64} y={328}>Heat one room. Seal draughts. Keep a small air gap in the tent.</Label>
-      </Frame>
-    );
-  }
-
-  if (id === "door-bar") {
-    return (
-      <Frame id={id}>
-        <rect x="80" y="40" width="220" height="270" className="diagram-stroke" />
-        <rect x="108" y="168" width="164" height="22" className="diagram-accent-fill" />
-        <rect x="96" y="156" width="22" height="46" className="diagram-fill" />
-        <rect x="262" y="156" width="22" height="46" className="diagram-fill" />
-        <circle cx="250" cy="140" r="8" className="diagram-fill" />
-        <Label x={118} y={132}>Bar in brackets</Label>
-        <Label x={118} y={250}>Hinge side bolted</Label>
-        <rect x="380" y="70" width="180" height="200" className="diagram-stroke" />
-        <rect x="392" y="82" width="156" height="80" className="diagram-fill" />
-        <rect x="400" y="168" width="140" height="16" className="diagram-accent-fill" />
-        <Label x={392} y={210}>Wedge in the track</Label>
-        <Label x={80} y={338}>Leave one escape route that opens from the inside.</Label>
-      </Frame>
-    );
-  }
-
-  if (id === "fallout-room") {
-    return (
-      <Frame id={id}>
-        <rect x="40" y="40" width="560" height="250" className="diagram-stroke" />
-        <rect x="40" y="40" width="560" height="28" className="diagram-fill" />
-        <rect x="40" y="40" width="36" height="250" className="diagram-fill" />
-        <rect x="564" y="40" width="36" height="250" className="diagram-fill" />
-        <rect x="200" y="110" width="240" height="140" className="diagram-accent-fill" />
-        <Label x={320} y={188} anchor="middle">Inner room</Label>
-        <Label x={250} y={32}>Fallout on the roof</Label>
-        <Label x={86} y={160}>Mass</Label>
-        <Label x={500} y={160}>Mass</Label>
-        <Label x={48} y={318}>Centre of the building, away from windows and the roof.</Label>
-        <Label x={48} y={344}>Stay 48–72 hours unless told to leave. Wash with soap and water.</Label>
       </Frame>
     );
   }

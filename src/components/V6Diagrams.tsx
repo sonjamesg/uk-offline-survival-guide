@@ -329,16 +329,18 @@ export function V6Diagram({ id }: { id: string }) {
     );
   }
   if (id === "three-layer") {
+    const title = v6DiagramTitles[id];
     return (
-      <Frame id={id}>
-        <rect x="180" y="70" width="280" height="50" className="diagram-accent-fill" />
-        <rect x="180" y="140" width="280" height="50" className="diagram-fill" />
-        <rect x="180" y="210" width="280" height="50" className="diagram-stroke" />
-        <Label x={250} y={102}>Shell</Label>
-        <Label x={250} y={172}>Mid layer</Label>
-        <Label x={240} y={242}>Base layer</Label>
-        <Label x={48} y={320}>Wet cotton next to skin chills you.</Label>
-      </Frame>
+      <figure className="field-diagram-wrap">
+        <img
+          src={`${import.meta.env.BASE_URL}images/diagrams/${id}.webp`}
+          alt={title}
+          className="field-diagram-img"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{title}</figcaption>
+      </figure>
     );
   }
   if (id === "rucksack-fit") {

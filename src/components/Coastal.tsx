@@ -101,6 +101,8 @@ export function CookingHub() {
         <FieldDiagram id="haybox" />
         <FieldDiagram id="solar-oven" />
         <FieldDiagram id="clay-oven" />
+        <FieldDiagram id="pit-oven" />
+        <FieldDiagram id="keyhole-grill" />
       </div>
     </div>
   );
