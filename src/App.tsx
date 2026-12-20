@@ -20,6 +20,7 @@ import { ConvertTool, CprTool, RationTool, SunTool } from "./components/FieldToo
 import { FamilyCardPage } from "./components/FamilyCard";
 import { HomesteadHub, HygieneHub, ScenariosHub, SecurityHub, WinterHub } from "./components/BibleHubs";
 import { RadioHub, SurvivalPackHub } from "./components/V5Hubs";
+import { EssentialsHub } from "./components/V6Hubs";
 import { RemediesLibrary } from "./components/Remedies";
 import { BoardGamesPage, CardGamesPage, GamesHub, RiddlesPage, SpokenGamesPage } from "./components/Games";
 import { KnotGuide } from "./components/Knots";
@@ -402,6 +403,7 @@ export default function App() {
     ["#/fungi", "Fungi"],
     ["#/plants", "Plants"],
     ["#/encyclopedia", "Encyclopedia"],
+    ["#/essentials", "Essentials"],
     ["#/playbooks", "Playbooks"],
     ["#/library", "Library"],
     ["#/tools", "Tools"],
@@ -429,6 +431,7 @@ export default function App() {
               <a className="ghost-btn" href="#/survival">Survival pack</a>
               <a className="ghost-btn" href="#/remedies">Herbal remedies</a>
               <a className="ghost-btn" href="#/games">Games & morale</a>
+              <a className="ghost-btn" href="#/essentials">50 essential topics</a>
               <a className="ghost-btn" href="#/guide/offgrid-power-devices">Off-grid power</a>
               <button className="ghost-btn" onClick={() => setInstallOpen(true)}>Save to Phone</button>
               <a className="ghost-btn" href="#/medical">Medical library</a>
@@ -529,6 +532,10 @@ export default function App() {
             <h3>Entertainment & Games</h3>
             <p>Spoken games, card rules, drawable boards, and riddles. Reference only.</p>
           </a>
+          <a className="card" href="#/essentials">
+            <h3>50 Essential Topics</h3>
+            <p>Craft, pantry, fieldcraft, trauma care, and reference tables for Britain and Ireland.</p>
+          </a>
           <a className="card" href="#/fungi">
             <h3>UK Mushroom Library</h3>
             <p>Edible fungi and deadly lookalikes, with side-by-side photos.</p>
@@ -597,6 +604,9 @@ export default function App() {
     page = (
       <div>
         <h1>{domain ? domains.find((item) => item.id === domain)?.title ?? "Encyclopedia" : "Encyclopedia"}</h1>
+        <div className="toolbar">
+          <a className="solid-btn" href="#/essentials">Open the 50 essential topics</a>
+        </div>
         <div className="filters">
           <a className="ghost-btn" href="#/encyclopedia">All</a>
           {domains.filter((item) => item.id !== "playbooks").map((item) => (
@@ -765,6 +775,7 @@ export default function App() {
   else if (parts[0] === "homestead") page = <HomesteadHub />;
   else if (parts[0] === "scenarios") page = <ScenariosHub region={region} />;
   else if (parts[0] === "survival") page = <SurvivalPackHub region={region} />;
+  else if (parts[0] === "essentials") page = <EssentialsHub region={region} sectionId={parts[1]} />;
   else if (parts[0] === "radio") page = <RadioHub region={region} />;
   else if (parts[0] === "remedies") page = <RemediesLibrary focusId={parts[1]} />;
   else if (parts[0] === "games" && parts[1] === "spoken") page = <SpokenGamesPage focusId={parts[2]} />;

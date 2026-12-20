@@ -37,6 +37,7 @@ npm run dev
 - FM and AM radio repair, a zero-power crystal radio, and signal-boosting aerials
 - A UK and Ireland herbal remedies compendium, searchable by ailment and plant
 - An entertainment reference with spoken games, card rules, drawable boards, and riddles
+- Fifty essential encyclopedia topics covering craft, homestead food, fieldcraft, trauma care, and reference tables, browsable in five sections
 - An inland freshwater library with photographed trout, perch, pike, carp, roach, eel, and signal crayfish
 - A UK mushroom library with deadly lookalikes and side-by-side comparisons
 - Zero-power cooking, clay and pit ovens, improvised grills, treeless Cornwall fuels, and fast Cornish survival crops

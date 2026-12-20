@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { V6Diagram, v6DiagramTitles } from "./V6Diagrams";
 
 const titles: Record<string, string> = {
   "rocket-stove": "Brick and tin-can rocket stove cross-section",
@@ -1100,7 +1101,9 @@ export function FieldDiagram({ id }: { id: string }) {
     );
   }
 
+  if (id in v6DiagramTitles) return <V6Diagram id={id} />;
+
   return null;
 }
 
-export const diagramIds = Object.keys(titles);
+export const diagramIds = [...Object.keys(titles), ...Object.keys(v6DiagramTitles)];

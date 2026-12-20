@@ -223,6 +223,34 @@ export async function usableTile(blob: Blob | null) {
   return blob;
 }
 
+function mimeForTileExt(ext: string) {
+  if (ext === "png") return "image/png";
+  if (ext === "jpg") return "image/jpeg";
+  return "";
+}
+
+function bytesMatchMime(bytes: Uint8Array, mime: string) {
+  if (mime === "image/png") {
+    return bytes.length > 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+  }
+  if (mime === "image/jpeg") {
+    return bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  }
+  return false;
+}
+
+/** Same image, MIME, and size checks used for tiles downloaded online. */
+export async function usableImportedTile(data: Uint8Array, ext: string) {
+  const mime = mimeForTileExt(ext);
+  if (!mime.startsWith("image/")) return null;
+  const copy = new Uint8Array(data.byteLength);
+  copy.set(data);
+  const blob = new Blob([copy], { type: mime });
+  if (!blob.type.startsWith("image/")) return null;
+  if (!bytesMatchMime(copy, mime)) return null;
+  return usableTile(blob);
+}
+
 function remoteUrls(style: MapStyle, z: number, x: number, y: number) {
   if (style === "topo") {
     const host = ["a", "b", "c"][(x + y) % 3];
@@ -379,6 +407,7 @@ export async function importTilePack(file: File) {
   const view = new DataView(buffer.buffer);
   let offset = 0;
   let imported = 0;
+  let rejected = 0;
   while (offset + 30 <= buffer.length && view.getUint32(offset, true) === 0x04034b50) {
     const method = view.getUint16(offset + 8, true);
     const size = view.getUint32(offset + 18, true);
@@ -386,6 +415,7 @@ export async function importTilePack(file: File) {
     const extraLen = view.getUint16(offset + 28, true);
     const name = new TextDecoder().decode(buffer.subarray(offset + 30, offset + 30 + nameLen));
     const start = offset + 30 + nameLen + extraLen;
+    if (start + size > buffer.length) throw new Error("Damaged terrain pack");
     const data = buffer.subarray(start, start + size);
     offset = start + size;
     if (method !== 0) throw new Error("Unsupported pack compression");
@@ -397,9 +427,13 @@ export async function importTilePack(file: File) {
     const match = name.match(/^(topo|streets|satellite)\/(\d+)\/(\d+)\/(\d+)\.(png|jpg)$/);
     if (!match) continue;
     const style = match[1] as MapStyle;
-    const blob = new Blob([data], { type: match[5] === "png" ? "image/png" : "image/jpeg" });
+    const blob = await usableImportedTile(data, match[5]);
+    if (!blob) {
+      rejected += 1;
+      continue;
+    }
     await putCachedTile(style, Number(match[2]), Number(match[3]), Number(match[4]), blob);
     imported += 1;
   }
-  return imported;
+  return { imported, rejected };
 }

@@ -594,11 +594,15 @@ export function TacticalMap({ region }: { region: RegionId }) {
               onChange={(event) => {
                 const file = event.target.files?.[0];
                 if (!file) return;
-                importTilePack(file).then(async (count) => {
+                importTilePack(file).then(async ({ imported, rejected }) => {
                   setStats(await cacheStats());
                   setRegions(await listCachedRegions());
                   layerRef.current?.redraw();
-                  setTileMessage(`Imported ${count} terrain tiles.`);
+                  setTileMessage(
+                    rejected
+                      ? `Imported ${imported} terrain ${imported === 1 ? "tile" : "tiles"}. Skipped ${rejected} ${rejected === 1 ? "file" : "files"} that failed the image checks.`
+                      : `Imported ${imported} terrain ${imported === 1 ? "tile" : "tiles"}.`,
+                  );
                 }).catch(() => setTileMessage("Import failed. Use a Survival-DB terrain pack zip."));
               }}
             />

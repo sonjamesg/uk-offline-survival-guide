@@ -30,6 +30,7 @@ import { seawaterGuides } from "./seawater";
 import { commsGuides } from "./comms";
 import { v5Guides } from "./v5-guides";
 import { radioGuides } from "./radio-guides";
+import { v6Guides, v6Sections } from "./v6";
 import { remedies, ailmentLabel } from "./remedies";
 import { boardGames, cardGames, riddles, spokenGames } from "./games";
 import { medicalLibrary } from "./medical";
@@ -42,7 +43,7 @@ export { plantImages, fungiImages, coastImages, freshwaterImages, medicalImages,
 export { medicalLibrary, medicineLibrary };
 export { coastalGuides, cornwallGuides, cookingGuides, growingGuides, storageGuides, storageFoods, seawaterGuides };
 export { sanitationGuides, winterGuides, securityGuides, homesteadGuides, catastropheGuides };
-export { v5Guides, radioGuides, remedies };
+export { v5Guides, radioGuides, remedies, v6Guides, v6Sections };
 export { boardGames, cardGames, riddles, spokenGames };
 
 export const guides: Article[] = [
@@ -65,6 +66,7 @@ export const guides: Article[] = [
   ...catastropheGuides,
   ...v5Guides,
   ...radioGuides,
+  ...v6Guides,
 ];
 
 export const allArticles: Article[] = [...protocols, ...guides, ...playbooks];
@@ -326,7 +328,14 @@ export function buildSearchDocs(): SearchDoc[] {
     ["radio-hub", "FM AM and Long-Wave Radio", "#/radio", "fm am lw radio repair crystal radio dipole ferrite aerial signal boost"],
     ["remedies-hub", "Natural and Herbal Remedies", "#/remedies", "infusion decoction poultice salve tincture oxymel herbal remedy"],
     ["games-hub", "Entertainment and Games", "#/games", "riddles card games chess draughts charades morale children"],
-  ] as const;
+    ["essentials-hub", "UK and Ireland Survival Encyclopedia", "#/essentials", "cordage cob forge seaweed tracks weever shutoffs braille pemmican"],
+    ...v6Sections.map((section) => [
+      `essentials-${section.id}`,
+      section.title,
+      `#/essentials/${section.id}`,
+      section.blurb,
+    ] as const),
+  ];
 
   for (const [id, title, href, text] of tools) {
     docs.push({
