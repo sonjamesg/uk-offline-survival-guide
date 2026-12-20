@@ -364,13 +364,23 @@ export function TacticalMap({ region }: { region: RegionId }) {
           <div ref={mapNode} className="leaflet-map" />
         </div>
         <button className="ghost-btn map-sheet-toggle" type="button" onClick={() => setSheetOpen((open) => !open)}>
-          {sheetOpen ? "Hide pins and filters" : "Pins, filters, and pin list"}
+          {sheetOpen ? "Hide pins, filters, and terrain pack" : "Pins, filters, and terrain pack"}
         </button>
         <aside className={`map-side panel ${sheetOpen ? "open" : ""}`}>
           <div className="map-sheet-head">
-            <strong>Pins and filters</strong>
+            <strong>Pins, filters, and terrain pack</strong>
             <button className="ghost-btn" type="button" onClick={() => setSheetOpen(false)}>Close</button>
           </div>
+          <button
+            className="solid-btn"
+            type="button"
+            onClick={() => {
+              setSheetOpen(false);
+              document.getElementById("terrain-pack")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          >
+            Open offline terrain pack
+          </button>
           {draft && (
             <section className="pin-editor" ref={editorRef}>
               <h2>{pins.some((pin) => pin.id === draft.id) ? "Edit pin" : "New pin"}</h2>

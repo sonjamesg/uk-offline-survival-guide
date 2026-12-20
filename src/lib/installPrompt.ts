@@ -55,6 +55,59 @@ export function isStandaloneDisplay() {
   return window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true;
 }
 
+export type InstallBrowser = "ios" | "samsung" | "android-inapp" | "android" | "firefox" | "desktop";
+
+export function detectInstallBrowser(): InstallBrowser {
+  const ua = navigator.userAgent;
+  if (isIosDevice()) return "ios";
+  if (/SamsungBrowser/i.test(ua)) return "samsung";
+  if (/Android/i.test(ua)) {
+    const inApp = /; wv\)|FBAN|FBAV|Instagram|Line\/|Twitter|MicroMessenger|GSA\//i.test(ua);
+    return inApp ? "android-inapp" : "android";
+  }
+  if (/Firefox|FxiOS/i.test(ua)) return "firefox";
+  return "desktop";
+}
+
+export function installSteps(browser: InstallBrowser): string[] {
+  if (browser === "ios") {
+    return [
+      "Tap Share → Add to Home Screen.",
+      "Open UK Survival from the Home Screen.",
+    ];
+  }
+  if (browser === "samsung") {
+    return [
+      "Tap menu → Add page to → Home screen.",
+      "Open UK Survival from the Home Screen.",
+    ];
+  }
+  if (browser === "android-inapp") {
+    return [
+      "Tap ⋮ → Open in Chrome, then ⋮ → Install app / Add to Home screen.",
+      "Open UK Survival from the Home Screen.",
+    ];
+  }
+  if (browser === "firefox") {
+    return [
+      "Tap the menu.",
+      "Tap Install, or Add to Home screen.",
+      "Open the guide from the Home Screen.",
+    ];
+  }
+  if (browser === "android") {
+    return [
+      "Tap ⋮.",
+      "Tap Install app, or Add to Home screen.",
+      "Open UK Survival from the Home Screen.",
+    ];
+  }
+  return [
+    "Use the browser menu and choose Install app, or the install icon in the address bar.",
+    "If this page is inside another app, open the copied link in Chrome, Edge, or Safari first.",
+  ];
+}
+
 export async function readOfflineStorage() {
   let entries = 0;
   let cachesReady = false;

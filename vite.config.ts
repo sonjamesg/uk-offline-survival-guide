@@ -1,3 +1,4 @@
+import { readFileSync, writeFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
@@ -7,6 +8,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
+      useCredentials: true,
       includeAssets: [
         "favicon-16x16.png",
         "favicon-32x32.png",
@@ -48,5 +50,23 @@ export default defineConfig({
         navigateFallback: "/index.html",
       },
     }),
+    {
+      name: "single-manifest-link",
+      closeBundle() {
+        const file = "dist/index.html";
+        const html = readFileSync(file, "utf8");
+        const tags = html.match(/<link rel="manifest"[^>]*>/g) ?? [];
+        if (tags.length < 2) return;
+        let kept = false;
+        const next = html.replace(/\s*<link rel="manifest"[^>]*>/g, (tag) => {
+          if (kept) return "";
+          kept = true;
+          return tag.includes("crossorigin")
+            ? tag
+            : tag.replace(/>$/, ' crossorigin="use-credentials">');
+        });
+        writeFileSync(file, next);
+      },
+    },
   ],
 });

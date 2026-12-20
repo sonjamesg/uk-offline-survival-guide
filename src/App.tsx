@@ -258,18 +258,21 @@ function SearchModal({
 
   if (!open) return null;
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" onClick={(event) => event.stopPropagation()}>
+    <div className="modal-backdrop search-backdrop" onClick={onClose}>
+      <div className="modal search-modal" onClick={(event) => event.stopPropagation()}>
         <div className="search-box">
-          <input
-            ref={inputRef}
-            autoFocus
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search UK guides, medical, medicines, plants, fungi, manuals…"
-            style={{ width: "100%" }}
-          />
+          <div className="search-box-row">
+            <input
+              ref={inputRef}
+              autoFocus
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search UK guides, medical, medicines, plants, fungi, manuals…"
+              style={{ width: "100%", fontSize: "16px" }}
+            />
+            <button className="ghost-btn" type="button" onClick={onClose}>Close</button>
+          </div>
           <div className="filters">
             <select value={kind} onChange={(e) => setKind(e.target.value)}>
               <option value="">All types</option>
@@ -328,6 +331,7 @@ export default function App() {
   const profile = regionProfile(region);
   const [searchOpen, setSearchOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [imports, setImports] = useState<ImportedDoc[]>([]);
   const docs = useMemo(() => {
     const base = buildSearchDocs();
@@ -374,6 +378,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    setMenuOpen(false);
     const focused =
       (parts[0] === "remedies" && parts[1]) ||
       (parts[0] === "games" && parts[2]);
@@ -454,6 +459,18 @@ export default function App() {
         </div>
         <section className="panel region-panel">
           <h2>{profile.label}</h2>
+          <div className="region-pills" role="group" aria-label="Region">
+            {REGIONS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={region === item.id ? "solid-btn" : "ghost-btn"}
+                onClick={() => setRegion(item.id)}
+              >
+                {item.shortLabel}
+              </button>
+            ))}
+          </div>
           <p>{profile.climate}</p>
           <ul className="bullets">{profile.hazards.map((item) => <li key={item}>{item}</li>)}</ul>
           <p><strong>Rescue:</strong> {profile.rescue}</p>
@@ -822,12 +839,14 @@ export default function App() {
         <a className="brand" href="#/">
           <img className="brand-mark" src="/images/logo.webp" alt="" width="42" height="42" />
           <div>
-            <strong>UK OFFLINE SURVIVAL GUIDE</strong>
+            <strong className="brand-full">UK OFFLINE SURVIVAL GUIDE</strong>
+            <strong className="brand-short">UK Survival</strong>
             <span>SURVIVAL-DB · BRITAIN & IRELAND</span>
           </div>
         </a>
         <button className="search-launch" onClick={() => setSearchOpen(true)}>
-          Search the offline corpus
+          <span className="search-full">Search the offline corpus</span>
+          <span className="search-short">Search</span>
           <kbd>Ctrl K</kbd>
         </button>
         <div className="top-actions">
@@ -840,9 +859,36 @@ export default function App() {
           <button className="mode-btn" onClick={() => setTheme(theme === "tactical" ? "daylight" : theme === "daylight" ? "night" : "tactical")} aria-label="Cycle display mode">
             {theme === "tactical" ? "Tactical" : theme === "daylight" ? "Daylight" : "Night"}
           </button>
-          <a className="solid-btn" href="#/act">Act Now</a>
+          <button className="ghost-btn save-launch" type="button" aria-label="Save to Phone" onClick={() => setInstallOpen(true)}>Save</button>
+          <button className="ghost-btn menu-launch" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>Menu</button>
+          <a className="solid-btn act-launch" href="#/act">Act Now</a>
         </div>
       </header>
+      {menuOpen && (
+        <div className="mobile-menu" role="dialog" aria-label="Menu and settings">
+          <div className="mobile-menu-head">
+            <strong>Menu</strong>
+            <button className="ghost-btn" type="button" onClick={() => setMenuOpen(false)}>Close</button>
+          </div>
+          <label className="region-select">
+            <span>Region</span>
+            <select value={region} onChange={(event) => setRegion(event.target.value as RegionId)} aria-label="Region">
+              {REGIONS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>
+          <div className="toolbar">
+            <button className="ghost-btn" type="button" onClick={() => setTheme("tactical")}>Tactical</button>
+            <button className="ghost-btn" type="button" onClick={() => setTheme("daylight")}>Daylight</button>
+            <button className="ghost-btn" type="button" onClick={() => setTheme("night")}>Night</button>
+            <button className="solid-btn" type="button" onClick={() => { setMenuOpen(false); setInstallOpen(true); }}>Save to Phone</button>
+          </div>
+          <nav className="mobile-menu-nav">
+            {nav.map(([href, label]) => (
+              <a key={href} href={href}>{label}</a>
+            ))}
+          </nav>
+        </div>
+      )}
       <div className="act-strip">
         <span className="act-label">ACT NOW</span>
         {ACT_NOW.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
