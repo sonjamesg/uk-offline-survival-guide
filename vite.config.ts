@@ -4,10 +4,13 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  define: {
+    __APP_BUILD__: JSON.stringify(new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC"),
+  },
   plugins: [
     react(),
     VitePWA({
-      registerType: "autoUpdate",
+      registerType: "prompt",
       useCredentials: true,
       includeAssets: [
         "favicon-16x16.png",
@@ -48,6 +51,15 @@ export default defineConfig({
         globPatterns: ["**/*.{js,mjs,css,html,svg,png,jpg,jpeg,webp,ico,woff,woff2,json,webmanifest}"],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         navigateFallback: "/index.html",
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        runtimeCaching: [
+          {
+            urlPattern: /[?&]reachability=/,
+            handler: "NetworkOnly",
+          },
+        ],
       },
     }),
     {

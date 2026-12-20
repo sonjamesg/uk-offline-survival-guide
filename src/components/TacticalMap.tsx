@@ -95,6 +95,8 @@ export function TacticalMap({ region }: { region: RegionId }) {
   const [showCoverage, setShowCoverage] = useState(false);
   const [online, setOnline] = useState(navigator.onLine);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [layersOpen, setLayersOpen] = useState(false);
+  const [coordsOpen, setCoordsOpen] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const measureRef = useRef<LatLon[]>([]);
   const [viewBounds, setViewBounds] = useState<{ west: number; south: number; east: number; north: number } | null>(null);
@@ -173,8 +175,14 @@ export function TacticalMap({ region }: { region: RegionId }) {
       const bounds = map.getBounds();
       setViewBounds({ west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth() });
     };
-    map.on("moveend", rememberBounds);
+    map.on("moveend", () => {
+      rememberBounds();
+      const centre = map.getCenter();
+      setCursor({ lat: centre.lat, lon: centre.lng });
+    });
     rememberBounds();
+    const start = map.getCenter();
+    setCursor({ lat: start.lat, lon: start.lng });
     map.on("click", (event: L.LeafletMouseEvent) => {
       const point = { lat: event.latlng.lat, lon: event.latlng.lng };
       setCursor(point);
@@ -296,8 +304,13 @@ export function TacticalMap({ region }: { region: RegionId }) {
   function jumpTo(name: string) {
     const map = mapRef.current;
     if (!map) return;
-    const place = [...OFFLINE_AREAS, ...places].find((item) => item.name.toLowerCase() === name.trim().toLowerCase());
-    const profile = REGIONS.find((item) => item.label.toLowerCase() === name.trim().toLowerCase() || item.id === name);
+    const needle = name.trim().toLowerCase();
+    if (!needle) return;
+    const placesToSearch = [...OFFLINE_AREAS, ...places];
+    const place = placesToSearch.find((item) => item.name.toLowerCase() === needle)
+      ?? placesToSearch.find((item) => item.name.toLowerCase().includes(needle));
+    const profile = REGIONS.find((item) => item.label.toLowerCase() === needle || item.id === needle)
+      ?? REGIONS.find((item) => item.label.toLowerCase().includes(needle));
     if (place) {
       map.setView([place.lat, place.lon], 13);
       setCursor({ lat: place.lat, lon: place.lon });
@@ -305,6 +318,19 @@ export function TacticalMap({ region }: { region: RegionId }) {
       map.setView([profile.mapFocus.lat, profile.mapFocus.lon], profile.id === "all" ? 6 : profile.mapFocus.zoom);
     }
   }
+
+  function openTerrainPack() {
+    setLayersOpen(false);
+    setSheetOpen(false);
+    document.getElementById("terrain-pack")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const mobileMeasure =
+    measure.length === 2
+      ? `${haversineKm(measure[0], measure[1]).toFixed(2)} km · ${bearingDeg(measure[0], measure[1]).toFixed(0)}°`
+      : measure.length === 1
+        ? "Tap the second point"
+        : "Tap two points";
 
   const measureText =
     measure.length === 2
@@ -364,6 +390,134 @@ export function TacticalMap({ region }: { region: RegionId }) {
             {measureText}
           </div>
           <div ref={mapNode} className="leaflet-map" />
+          <div className="map-mobile-ui">
+            <form
+              className="map-search-pill"
+              onSubmit={(event) => {
+                event.preventDefault();
+                jumpTo(jump);
+              }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="6" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input
+                list="map-places-mobile"
+                value={jump}
+                onChange={(event) => setJump(event.target.value)}
+                placeholder="Search UK & Ireland place..."
+                aria-label="Search UK and Ireland place"
+              />
+              <datalist id="map-places-mobile">
+                {REGIONS.map((item) => <option key={item.id} value={item.label} />)}
+                {OFFLINE_AREAS.map((place) => <option key={place.name} value={place.name} />)}
+                {places.map((place) => <option key={place.name} value={place.name} />)}
+              </datalist>
+              {jump && (
+                <button type="button" className="map-search-clear" onClick={() => setJump("")}>Clear</button>
+              )}
+              <button type="submit">Go</button>
+            </form>
+            {mode === "pin" && (
+              <div className="map-mode-pill">
+                <span>Tap map to drop pin</span>
+                <button type="button" onClick={() => setMode("pan")}>Done</button>
+              </div>
+            )}
+            {mode === "measure" && (
+              <div className="map-mode-pill">
+                <span>{mobileMeasure}</span>
+                <button type="button" onClick={() => setMeasure([])}>Clear</button>
+                <button type="button" onClick={() => { setMode("pan"); setMeasure([]); }}>Done</button>
+              </div>
+            )}
+            <div className="map-fab-stack">
+              <button
+                type="button"
+                className={layersOpen ? "active" : ""}
+                aria-label="Map layers"
+                title="Map layers"
+                aria-expanded={layersOpen}
+                onClick={() => setLayersOpen((open) => !open)}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="m12 4 8 4-8 4-8-4 8-4Z" />
+                  <path d="m4 12 8 4 8-4" />
+                  <path d="m4 16 8 4 8-4" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className={mode === "pin" ? "active" : ""}
+                aria-label="Drop pin"
+                title="Drop pin"
+                aria-pressed={mode === "pin"}
+                onClick={() => setMode((current) => (current === "pin" ? "pan" : "pin"))}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" />
+                  <circle cx="12" cy="11" r="2" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className={mode === "measure" ? "active" : ""}
+                aria-label="Measure"
+                title="Measure"
+                aria-pressed={mode === "measure"}
+                onClick={() => {
+                  setMode((current) => (current === "measure" ? "pan" : "measure"));
+                  setMeasure([]);
+                }}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M4 16 16 4l4 4L8 20H4v-4Z" />
+                  <path d="m14 6 2 2" />
+                  <path d="m11 9 2 2" />
+                  <path d="m8 12 2 2" />
+                </svg>
+              </button>
+              <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => mapRef.current?.zoomIn()}>+</button>
+              <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => mapRef.current?.zoomOut()}>−</button>
+            </div>
+            {layersOpen && (
+              <div className="map-layers-card" role="dialog" aria-label="Map layers">
+                <strong>Map layers</strong>
+                <div className="map-layers-styles">
+                  {MAP_STYLES.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={style === item.id ? "active" : ""}
+                      onClick={() => { setStyle(item.id); setPackStyle(item.id); }}
+                    >
+                      {item.short}
+                    </button>
+                  ))}
+                </div>
+                <button type="button" className="map-layers-colour" onClick={() => setTrueColour((value) => !value)}>
+                  {trueColour ? "Colour" : "Tactical Mono"}
+                </button>
+                <button type="button" className="map-layers-pack" onClick={openTerrainPack}>Offline Terrain Pack</button>
+              </div>
+            )}
+            <button
+              type="button"
+              className="map-coord-pill"
+              onClick={() => setCoordsOpen((open) => !open)}
+              aria-expanded={coordsOpen}
+            >
+              {cursor
+                ? coordsOpen
+                  ? `${formatCoord(cursor.lat, cursor.lon)} · ${gridLabel(cursor.lat, cursor.lon)}`
+                  : gridLabel(cursor.lat, cursor.lon)
+                : "OS grid"}
+            </button>
+            <button className="map-sheet-handle" type="button" onClick={() => setSheetOpen((open) => !open)}>
+              — Pins & Offline Map —
+            </button>
+          </div>
         </div>
         <button className="ghost-btn map-sheet-toggle" type="button" onClick={() => setSheetOpen((open) => !open)}>
           {sheetOpen ? "Hide pins, filters, and terrain pack" : "Pins, filters, and terrain pack"}

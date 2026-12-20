@@ -34,67 +34,11 @@ import { FoodStoreList, StorageHub } from "./components/FoodStore";
 import { FieldDiagram } from "./components/Diagrams";
 import { SaveToPhoneCard, SaveToPhoneModal } from "./components/InstallApp";
 import { ImporterPanel } from "./components/Importer";
+import { AppDrawer } from "./components/AppDrawer";
+import { SettingsPage } from "./components/Settings";
 import { listImportedDocs, type ImportedDoc } from "./lib/imports";
+import { applyAppUpdate, subscribeAppUpdate, updateIsPending } from "./lib/pwaUpdate";
 import type { SearchDoc } from "./data/types";
-
-const MENU_GROUPS = [
-  {
-    title: "Emergency & Medical",
-    links: [
-      ["#/act", "Act Now"],
-      ["#/medical", "Medical"],
-      ["#/medicines", "Medicines"],
-      ["#/hygiene", "Hygiene"],
-      ["#/guide/uk-emergency-help", "999 / Rescue"],
-    ],
-  },
-  {
-    title: "Foraging & Food",
-    links: [
-      ["#/plants", "Plants"],
-      ["#/fungi", "Fungi"],
-      ["#/coast", "Coast"],
-      ["#/freshwater", "Freshwater"],
-      ["#/cooking", "Cooking"],
-      ["#/growing", "Growing"],
-      ["#/storage", "Food storage"],
-    ],
-  },
-  {
-    title: "Off-Grid, Radio & Shelter",
-    links: [
-      ["#/map", "Tactical map"],
-      ["#/guide/offgrid-comms", "Comms"],
-      ["#/radio", "Radio"],
-      ["#/guide/offgrid-power-devices", "Power"],
-      ["#/survival", "Survival pack"],
-      ["#/winter", "Winter"],
-      ["#/security", "Security"],
-      ["#/scenarios", "Scenarios"],
-      ["#/coastal", "Coast & region"],
-    ],
-  },
-  {
-    title: "Essentials & Games",
-    links: [
-      ["#/essentials", "Essentials"],
-      ["#/encyclopedia", "Encyclopedia"],
-      ["#/remedies", "Remedies"],
-      ["#/games", "Games"],
-      ["#/playbooks", "Playbooks"],
-      ["#/library", "Library"],
-    ],
-  },
-  {
-    title: "Tools & Vault",
-    links: [
-      ["#/tools", "Tools"],
-      ["#/checklists", "Checklists"],
-      ["#/vault", "Vault"],
-      ["#/family-card", "Family card"],
-    ],
-  },
-] as const;
 
 function NavIcon({ name }: { name: "home" | "act" | "map" | "guides" | "tools" | "search" | "menu" }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -104,7 +48,7 @@ function NavIcon({ name }: { name: "home" | "act" | "map" | "guides" | "tools" |
   if (name === "guides") return <svg {...common}><path d="M5 5h9a3 3 0 0 1 3 3v11H8a3 3 0 0 0-3 3V5Z" /><path d="M8 5v14" /></svg>;
   if (name === "tools") return <svg {...common}><path d="M14.5 6.5a3.5 3.5 0 0 0-4.7 4.2L4 16.5 7.5 20l5.8-5.8a3.5 3.5 0 0 0 4.2-4.7l-2.2 2.2-1.8-1.8 2-2Z" /></svg>;
   if (name === "search") return <svg {...common}><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>;
-  return <svg {...common}><path d="M5 7h14" /><path d="M5 12h14" /><path d="M5 17h14" /></svg>;
+  return <svg {...common} strokeWidth={2.2}><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></svg>;
 }
 
 const ACT_NOW = [
@@ -402,6 +346,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [updateReady, setUpdateReady] = useState(() => updateIsPending());
   const [imports, setImports] = useState<ImportedDoc[]>([]);
   const docs = useMemo(() => {
     const base = buildSearchDocs();
@@ -447,6 +392,8 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => subscribeAppUpdate(() => setUpdateReady(updateIsPending())), []);
+
   useEffect(() => {
     setMenuOpen(false);
     setInstallOpen(false);
@@ -485,6 +432,7 @@ export default function App() {
     ["#/tools", "Tools"],
     ["#/checklists", "Checklists"],
     ["#/vault", "Vault"],
+    ["#/settings", "Settings"],
   ] as const;
 
   let page: ReactNode = null;
@@ -911,6 +859,17 @@ export default function App() {
     );
   } else if (parts[0] === "checklists") page = <ChecklistTool listId={parts[1]} />;
   else if (parts[0] === "vault") page = <VaultPage />;
+  else if (parts[0] === "settings") {
+    page = (
+      <SettingsPage
+        theme={theme}
+        region={region}
+        onTheme={setTheme}
+        onRegion={setRegion}
+        onSaveToPhone={() => setInstallOpen(true)}
+      />
+    );
+  }
   else page = <p>Page not found. <a href="#/">Return home</a>.</p>;
 
   return (
@@ -941,41 +900,18 @@ export default function App() {
             {theme === "tactical" ? "Tactical" : theme === "daylight" ? "Daylight" : "Night"}
           </button>
           <button className="ghost-btn save-launch" type="button" aria-label="Save to Phone" onClick={() => setInstallOpen(true)}>Save</button>
-          <button className="ghost-btn menu-launch" type="button" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+          <button className="ghost-btn menu-launch" type="button" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
             <NavIcon name="menu" />
             <span className="menu-label">Menu</span>
           </button>
           <a className="solid-btn act-launch" href="#/act">Act Now</a>
         </div>
       </header>
-      {menuOpen && (
-        <div className="mobile-menu" role="dialog" aria-label="Menu and settings">
-          <div className="mobile-menu-head">
-            <strong>Menu</strong>
-            <button className="ghost-btn" type="button" onClick={() => setMenuOpen(false)}>Close</button>
-          </div>
-          <label className="region-select">
-            <span>Region</span>
-            <select value={region} onChange={(event) => setRegion(event.target.value as RegionId)} aria-label="Region">
-              {REGIONS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-            </select>
-          </label>
-          <div className="toolbar">
-            <button className={theme === "tactical" ? "solid-btn" : "ghost-btn"} type="button" onClick={() => setTheme("tactical")}>Tactical</button>
-            <button className={theme === "daylight" ? "solid-btn" : "ghost-btn"} type="button" onClick={() => setTheme("daylight")}>Daylight</button>
-            <button className={theme === "night" ? "solid-btn" : "ghost-btn"} type="button" onClick={() => setTheme("night")}>Night</button>
-            <button className="solid-btn save-menu-btn" type="button" onClick={() => { setMenuOpen(false); setInstallOpen(true); }}>Save to Phone</button>
-          </div>
-          <nav className="mobile-menu-nav">
-            {MENU_GROUPS.map((group) => (
-              <section key={group.title} className="menu-group">
-                <h2>{group.title}</h2>
-                {group.links.map(([href, label]) => (
-                  <a key={href} href={href}>{label}</a>
-                ))}
-              </section>
-            ))}
-          </nav>
+      <AppDrawer open={menuOpen} onClose={() => setMenuOpen(false)} onSaveToPhone={() => setInstallOpen(true)} />
+      {updateReady && (
+        <div className="update-toast" role="status">
+          <span>New version ready — Tap to update</span>
+          <button className="solid-btn" type="button" onClick={() => { applyAppUpdate().catch(() => window.location.reload()); }}>Update</button>
         </div>
       )}
       <div className="act-strip">
@@ -1005,7 +941,7 @@ export default function App() {
         <a href="#/" className={parts.length === 0 ? "active" : ""}><NavIcon name="home" /><span>Home</span></a>
         <a href="#/act" className={parts[0] === "act" || parts[0] === "protocol" ? "active" : ""}><NavIcon name="act" /><span>Act Now</span></a>
         <a href="#/map" className={parts[0] === "map" ? "active" : ""}><NavIcon name="map" /><span>Map</span></a>
-        <button type="button" className={menuOpen ? "active" : ""} onClick={() => setMenuOpen(true)}><NavIcon name="guides" /><span>Guides</span></button>
+        <button type="button" className={menuOpen || parts[0] === "settings" ? "active" : ""} onClick={() => setMenuOpen(true)}><NavIcon name="guides" /><span>Guides</span></button>
         <a href="#/tools" className={parts[0] === "tools" || parts[0] === "checklists" || parts[0] === "vault" || parts[0] === "family-card" ? "active" : ""}><NavIcon name="tools" /><span>Tools</span></a>
       </nav>
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} docs={docs} />
