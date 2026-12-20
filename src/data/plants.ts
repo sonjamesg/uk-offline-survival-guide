@@ -1,4 +1,5 @@
 import type { PlantEntry } from "./types";
+import { assetUrl } from "../lib/assetUrl";
 
 import { extraPlants } from "./plants-extra";
 
@@ -1155,7 +1156,7 @@ const basePlants: PlantEntry[] = [
 export const plants: PlantEntry[] = [...basePlants, ...extraPlants];
 
 export function plantImagePath(id: string): string {
-  return `/images/plants/${id}.webp`;
+  return assetUrl(`/images/plants/${id}.webp`);
 }
 
 export const plantStatusLabel: Record<PlantEntry["status"], string> = {

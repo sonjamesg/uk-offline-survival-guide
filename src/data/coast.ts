@@ -1,4 +1,5 @@
 import type { CoastEntry } from "./types";
+import { assetUrl } from "../lib/assetUrl";
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -8,7 +9,7 @@ export const coastKindLabel: Record<CoastEntry["kind"], string> = {
 };
 
 export function coastImagePath(id: string): string {
-  return `/images/coast/${id}.webp`;
+  return assetUrl(`/images/coast/${id}.webp`);
 }
 
 export const coastSpecies: CoastEntry[] = [

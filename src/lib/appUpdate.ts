@@ -1,3 +1,5 @@
+import { assetUrl } from "./assetUrl";
+
 export const APP_VERSION = "1.1.0";
 
 export function appBuildLabel(): string {
@@ -9,7 +11,7 @@ export async function checkReachability(): Promise<boolean> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 6000);
   try {
-    const response = await fetch(`/?reachability=${Date.now()}`, {
+    const response = await fetch(`${assetUrl("/")}?reachability=${Date.now()}`, {
       cache: "no-store",
       credentials: "same-origin",
       signal: controller.signal,

@@ -10,6 +10,7 @@ import { findArticle } from "../data";
 import type { MedicalCategory, MedicalEntry, Severity, SpeciesImageMeta } from "../data/types";
 import { FilterBar } from "./FilterBar";
 import { BleedingActions } from "./EmergencyActions";
+import { assetUrl } from "../lib/assetUrl";
 import { CprTool } from "./FieldTools";
 
 const photos = medicalImages as Record<string, SpeciesImageMeta>;
@@ -151,7 +152,7 @@ export function MedicalDetail({ id }: { id: string }) {
       <h1>{item.name}</h1>
       <p className="lede">{item.summary}</p>
       <button className="plant-hero" onClick={() => setZoom(true)} aria-label={`Enlarge photograph for ${item.name}`}>
-        <img className="plant-hero-photo" src={item.id === "severe-bleeding" ? "/images/medical/direct-pressure.webp" : medicalImagePath(item.id)} alt={item.id === "severe-bleeding" ? "Direct pressure on a bleeding wound" : item.name} />
+        <img className="plant-hero-photo" src={item.id === "severe-bleeding" ? assetUrl("/images/medical/direct-pressure.webp") : medicalImagePath(item.id)} alt={item.id === "severe-bleeding" ? "Direct pressure on a bleeding wound" : item.name} />
         <span>Tap to enlarge</span>
       </button>
       <h2>What to look for</h2>
@@ -198,7 +199,7 @@ export function MedicalDetail({ id }: { id: string }) {
       </p>
       {zoom && (
         <div className="lightbox" onClick={() => setZoom(false)} role="dialog" aria-modal="true">
-          <img className="lightbox-photo" src={item.id === "severe-bleeding" ? "/images/medical/direct-pressure.webp" : medicalImagePath(item.id)} alt={item.id === "severe-bleeding" ? "Direct pressure on a bleeding wound" : item.name} />
+          <img className="lightbox-photo" src={item.id === "severe-bleeding" ? assetUrl("/images/medical/direct-pressure.webp") : medicalImagePath(item.id)} alt={item.id === "severe-bleeding" ? "Direct pressure on a bleeding wound" : item.name} />
           <button className="ghost-btn" onClick={() => setZoom(false)}>Close</button>
         </div>
       )}

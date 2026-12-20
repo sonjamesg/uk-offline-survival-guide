@@ -14,6 +14,7 @@ import type { Article, CalloutKind, Severity } from "./data/types";
 import { highlight, searchCorpus } from "./lib/search";
 import { loadTheme, saveTheme, type ThemeMode } from "./lib/storage";
 import { loadRegion, regionProfile, saveRegion, REGIONS, type RegionId } from "./lib/region";
+import { assetUrl } from "./lib/assetUrl";
 import { TacticalMap } from "./components/TacticalMap";
 import { ChecklistTool, MorseTool, WaterTool, WizardTool } from "./components/Tools";
 import { ConvertTool, CprTool, RationTool, SunTool } from "./components/FieldTools";
@@ -587,7 +588,7 @@ export default function App() {
       <>
         <section className="hero">
           <div className="panel hero-brand">
-            <img className="hero-logo" src="/images/logo.webp" alt="UK Offline Survival Guide" width="160" height="160" />
+            <img className="hero-logo" src={assetUrl("/images/logo.webp")} alt="UK Offline Survival Guide" width="160" height="160" />
             <div>
             <p className="kicker">Offline UK and Ireland field manual</p>
             <h1>UK Offline Survival Guide</h1>
@@ -1071,7 +1072,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="#/">
-          <img className="brand-mark" src="/images/logo.webp" alt="" width="42" height="42" />
+          <img className="brand-mark" src={assetUrl("/images/logo.webp")} alt="" width="42" height="42" />
           <div>
             <strong className="brand-full">UK OFFLINE SURVIVAL GUIDE</strong>
             <strong className="brand-short">UK Survival</strong>

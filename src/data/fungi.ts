@@ -1,4 +1,5 @@
 import type { FungusEntry } from "./types";
+import { assetUrl } from "../lib/assetUrl";
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -10,7 +11,7 @@ export const fungusStatusLabel: Record<FungusEntry["status"], string> = {
 };
 
 export function fungusImagePath(id: string): string {
-  return `/images/fungi/${id}.webp`;
+  return assetUrl(`/images/fungi/${id}.webp`);
 }
 
 export const fungi: FungusEntry[] = [

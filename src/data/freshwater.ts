@@ -1,9 +1,10 @@
 import type { CoastEntry } from "./types";
+import { assetUrl } from "../lib/assetUrl";
 
 export type FreshwaterEntry = CoastEntry;
 
 export function freshwaterImagePath(id: string): string {
-  return `/images/freshwater/${id}.webp`;
+  return assetUrl(`/images/freshwater/${id}.webp`);
 }
 
 export const freshwaterSpecies: FreshwaterEntry[] = [

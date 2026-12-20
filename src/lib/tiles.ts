@@ -1,3 +1,5 @@
+import { assetUrl } from "./assetUrl";
+
 export type MapStyle = "topo" | "streets" | "satellite";
 
 export interface TileCoord {
@@ -296,7 +298,7 @@ export async function fetchAndCacheTile(style: MapStyle, z: number, x: number, y
 export async function bundledBaseTile(z: number, x: number, y: number) {
   if (z < BASE_MIN || z > BASE_MAX || !tileInCover(z, x, y)) return null;
   try {
-    const response = await fetch(`/tiles/base/${z}/${x}/${y}.jpg`);
+    const response = await fetch(assetUrl(`/tiles/base/${z}/${x}/${y}.jpg`));
     if (!response.ok) return null;
     return usableTile(await response.blob());
   } catch {

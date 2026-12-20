@@ -3,7 +3,11 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
+const rawBase = process.env.VITE_BASE_PATH || "/";
+const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
+
 export default defineConfig({
+  base,
   define: {
     __APP_BUILD__: JSON.stringify(new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC"),
   },
@@ -11,7 +15,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "prompt",
-      useCredentials: true,
+      useCredentials: false,
       includeAssets: [
         "favicon-16x16.png",
         "favicon-32x32.png",
@@ -29,18 +33,18 @@ export default defineConfig({
         theme_color: "#10140f",
         background_color: "#10140f",
         display: "standalone",
-        start_url: "/",
-        scope: "/",
+        start_url: base,
+        scope: base,
         lang: "en-GB",
         icons: [
           {
-            src: "/icons/icon-192.png",
+            src: `${base}icons/icon-192.png`,
             sizes: "192x192",
             type: "image/png",
             purpose: "any",
           },
           {
-            src: "/icons/icon-512.png",
+            src: `${base}icons/icon-512.png`,
             sizes: "512x512",
             type: "image/png",
             purpose: "any maskable",
@@ -50,7 +54,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,mjs,css,html,svg,png,jpg,jpeg,webp,ico,woff,woff2,json,webmanifest}"],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
-        navigateFallback: "/index.html",
+        navigateFallback: `${base}index.html`,
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
@@ -68,14 +72,12 @@ export default defineConfig({
         const file = "dist/index.html";
         const html = readFileSync(file, "utf8");
         const tags = html.match(/<link rel="manifest"[^>]*>/g) ?? [];
-        if (tags.length < 2) return;
+        if (tags.length === 0) return;
         let kept = false;
         const next = html.replace(/\s*<link rel="manifest"[^>]*>/g, (tag) => {
           if (kept) return "";
           kept = true;
-          return tag.includes("crossorigin")
-            ? tag
-            : tag.replace(/>$/, ' crossorigin="use-credentials">');
+          return tag.replace(/\s*crossorigin(?:=(?:"[^"]*"|'[^']*'))?/, "");
         });
         writeFileSync(file, next);
       },

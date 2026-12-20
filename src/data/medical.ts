@@ -1,4 +1,5 @@
 import type { MedicalEntry } from "./types";
+import { assetUrl } from "../lib/assetUrl";
 
 export const medicalCategoryLabel: Record<MedicalEntry["category"], string> = {
   injury: "Injury",
@@ -9,7 +10,7 @@ export const medicalCategoryLabel: Record<MedicalEntry["category"], string> = {
 };
 
 export function medicalImagePath(id: string): string {
-  return `/images/medical/${id}.webp`;
+  return assetUrl(`/images/medical/${id}.webp`);
 }
 
 export const medicalLibrary: MedicalEntry[] = [

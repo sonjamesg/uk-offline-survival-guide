@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { gridLabel } from "../lib/geo";
 import { markTourniquetNow, readTourniquetAt } from "../lib/tourniquet";
+import { assetUrl } from "../lib/assetUrl";
 
 export function CallButton({ href, label, detail }: { href: string; label: string; detail: string }) {
   return (
@@ -60,7 +61,7 @@ export function BleedingActions({ photo = false }: { photo?: boolean }) {
       </div>
       {photo && (
         <figure className="pressure-photo">
-          <img src="/images/medical/direct-pressure.webp" alt="Firm direct pressure on a bleeding wound" />
+          <img src={assetUrl("/images/medical/direct-pressure.webp")} alt="Firm direct pressure on a bleeding wound" />
           <figcaption>Put a dressing or clean cloth on the wound and press hard. Add more cloth on top if blood soaks through. Do not lift the first dressing to look.</figcaption>
         </figure>
       )}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import knotImages from "../data/knot-images.json";
+import { assetUrl } from "../lib/assetUrl";
 
 interface KnotImage {
   src: string;
@@ -270,7 +271,7 @@ export function KnotGuide() {
         <div className="knot-grid">
           {knots.map((item) => (
             <button key={item.id} type="button" className="knot-card" onClick={() => setOpenId(item.id)}>
-              <img src={images[item.hero]?.src} alt={`${item.name} tied in rope`} />
+              <img src={images[item.hero] ? assetUrl(images[item.hero].src) : undefined} alt={`${item.name} tied in rope`} />
               <span className="badge">{item.difficulty}</span>
               <strong>{item.name}</strong>
               <span>Best for: {item.bestFor}</span>
@@ -284,7 +285,7 @@ export function KnotGuide() {
           <h2>{knot.name}</h2>
           <p><span className="badge">{knot.difficulty}</span> Best for: {knot.bestFor}</p>
           <button type="button" className="knot-photo" onClick={() => setZoom(knot.hero)}>
-            <img src={images[knot.hero]?.src} alt={`Finished ${knot.name}`} />
+            <img src={images[knot.hero] ? assetUrl(images[knot.hero].src) : undefined} alt={`Finished ${knot.name}`} />
           </button>
           <p className="credit">{credit(knot.hero)}</p>
           <h3>What it is for</h3>
@@ -300,7 +301,7 @@ export function KnotGuide() {
             {knot.steps.map((step, index) => (
               <li key={`${knot.id}-${index}`}>
                 <button type="button" className="knot-photo" onClick={() => setZoom(step.image)}>
-                  <img src={images[step.image]?.src} alt={`${knot.name} step ${index + 1}`} />
+                  <img src={images[step.image] ? assetUrl(images[step.image].src) : undefined} alt={`${knot.name} step ${index + 1}`} />
                 </button>
                 <p><strong>Step {index + 1}.</strong> {step.text}</p>
                 <p className="credit">{credit(step.image)}</p>
@@ -319,7 +320,7 @@ export function KnotGuide() {
       )}
       {zoom && images[zoom] && (
         <button type="button" className="knot-lightbox" onClick={() => setZoom(null)}>
-          <img src={images[zoom].src} alt="Enlarged knot photograph" />
+          <img src={assetUrl(images[zoom].src)} alt="Enlarged knot photograph" />
           <span>Tap to close. Pinch or scroll to inspect the rope.</span>
         </button>
       )}

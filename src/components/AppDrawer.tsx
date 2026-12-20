@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { REGIONS, type RegionId } from "../lib/region";
 import type { ThemeMode } from "../lib/storage";
+import { assetUrl } from "../lib/assetUrl";
 
 export type DrawerIconName =
   | "act"
@@ -126,7 +127,7 @@ export function AppDrawer({
         }}
       >
         <header className="drawer-head">
-          <img src="/images/logo.webp" alt="" width="36" height="36" />
+          <img src={assetUrl("/images/logo.webp")} alt="" width="36" height="36" />
           <div>
             <strong>UK Survival</strong>
             <span>Britain & Ireland</span>

@@ -15,6 +15,7 @@ import {
   type TacticalPin,
 } from "../lib/pins";
 import { REGIONS, type RegionId } from "../lib/region";
+import { assetUrl } from "../lib/assetUrl";
 import {
   MAP_STYLES,
   OFFLINE_AREAS,
@@ -134,7 +135,7 @@ export function TacticalMap({ region }: { region: RegionId }) {
   }, [area, areaChoices, radius, detailRange.minZ, detailRange.maxZ, viewBounds]);
 
   useEffect(() => {
-    fetch("/map/uk-ireland.json")
+    fetch(assetUrl("/map/uk-ireland.json"))
       .then((response) => response.json())
       .then((data: { places?: MapPlace[] }) => setPlaces(data.places ?? []))
       .catch(() => setPlaces([]));
