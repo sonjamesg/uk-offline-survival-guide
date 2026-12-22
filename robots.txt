@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://offlinesurvival.co.uk/sitemap.xml
