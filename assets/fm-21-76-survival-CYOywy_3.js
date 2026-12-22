@@ -4934,9 +4934,7 @@ its relatives, wild carrots and wild parsnips.
 
 At times you may find yourself in a situation for which you could not plan. In this instance you may not
 
-have had the chance to learn the plant life of the region in which you must survive. In this case you can
-
-use the Universal Edibility Test to determine which plants you can eat and those to avoid.
+[Historical advice removed in 1.3.0. Never test edibility by tasting an unknown plant, fungus or animal.]
 
 It is important to be able to recognize both cultivated and wild edible plants in a survival situation. Most of
 
@@ -5087,107 +5085,7 @@ Learn as much as possible about plants you intend to use for food and their uniq
 plants have both edible and poisonous parts. Many are edible only at certain times of the year. Others
 may have poisonous relatives that look very similar to the ones you can eat or use for medicine.
 
-Universal Edibility Test
-
-There are many plants throughout the world. Tasting or swallowing even a small portion of some can
-cause severe discomfort, extreme internal disorders, and even death. Therefore, if you have the slightest
-doubt about a plant's edibility, apply the Universal Edibility Test ( Figure 9-5 ) before eating any portion of
-it.
-
-Page 102 of 233
-
-FM 21-76 US ARMY SURVIVAL MANUAL
-
-Reprinted as permitted by U.S. Department of the Army
-
-1 Test fmly [me pail of a FMlenta^ Jood plant at a bme
-
-2 SopajitB the plant in[n rts b^pK; corrponents- leavos, £toms. roots, btjds. ajid
-
-3 SrTwII ttie food tor stfony d' acid odor^ Remember, smoU aJono does not ind^-
-cate a plant ps odible or ir^^itile^
-
-4 Do r*Ql 6ai tor 5 hcur^ beloffl sta/ling tho test.
-
-5 Ourirtg tfi-e 8 hoLus you atiitam rrorr fl^g1l^g. tes^ for contact poisoning by
-placing a piece of th« plant p^ you a/ie testing on tm? ineide of your a-fiow cn
-wrist. UsuaJly 15 nn<nute^ i;; anough timR tn (liow tor a reaction.
-
-A Dunng tine tesi poriod tike nothJnfl by inoilth er.cepT purif-ed v/alcr and Hit?
-plant part you utb tasting
-
-7 Select a small ponion of a smcjle part hirKt fHefsart rt the way you plan to eat il.
-
-8 Before pacing the prepM/E^ ploil p.irt in yo^r mouth, touc^> a s-nall portion
-{a pincn> to tne outef eudace or yot^r Hp lo test for burning or ittMintg.
-
-9 If after 3 minuter thsre is no reaction on your lip. plate the plant part on your
-tdnyue. hnlcting rt there lor ^5 rmjnuto*.
-
-14 It there 15 no reaction, thofoughly chew a pint;h aniJ hold rt m ynur moulh for
-15min[iteg Do nor twtllow.
-
-11 If no burning, rtchirtg, numNng stinging, or o^hef irritation occurs during ths
-15 m:nutes. swallnw thF? tood.
-
-12 y/ait 3 ngur? If any ill effects ogcut ckirlng this peflod. Induca vcm^ng and
-drink a kal o^ weter.
-
-13 If no ill effects occur, eat i.) ?5 cv^p ol the sarne p^a^t pa^t pnpar^ the satrw
-wiiy Wair annthflr B hour? If no ill effects occur, t[ie pianl fiiirt as prei^a-'ed is
-safe tor {jaling
-
-CAUTION
-Test all partE of tine plarit tor edibility, as jinrr-e plants have both ediblo and mcdiblt
-nart^. Do not aEsume ihal a p^irt ihat prL]ve<t eJ ble when cooked s also edible
-Vkiticn fo./i Tost the part ra^- *.r.: ent^ure ed biiit^ betce calling raA The san^e pii-' or
-plant may pr^xJuce 'jaryiny rsactionri in different individuals.
-
-I'ijiikre 9-5. li[itvtir^jl IvdJInlity 'JV st.
-
-Before testing a plant for edibility, make sure there are enough plants to make the testing worth your time
-
-and effort. Each part of a plant (roots, leaves, flowers, and so on) requires more than 24 hours to test. Do
-
-not waste time testing a plant that is not relatively abundant in the area.
-
-Remember, eating large portions of plant food on an empty stomach may cause diarrhea, nausea, or
-
-cramps. Two good examples of this are such familiar foods as green apples and wild onions. Even after
-
-testing plant food and finding it safe, eat it in moderation.
-
-You can see from the steps and time involved in testing for edibility just how important it is to be able to
-
-identify edible plants.
-
-To avoid potentially poisonous plants, stay away from any wild or unknown plants that have-
-
-Milky or discolored sap.
-
-Beans, bulbs, or seeds inside pods.
-
-Bitter or soapy taste.
-
-Spines, fine hairs, or thorns.
-
-Dill, carrot, parsnip, or parsleylike foliage.
-
-Page 103 of 233
-
-FM 21-76 US ARMY SURVIVAL MANUAL
-
-Reprinted as permitted by U.S. Department of the Army
-
-• "Almond" scent in woody parts and leaves.
-
-• Grain heads with pink, purplish, or black spurs.
-
-• Three-leaved growth pattern.
-
-Using the above criteria as eliminators when choosing plants for the Universal Edibility Test will cause
-you to avoid some edible plants. More important, these criteria will often help you avoid plants that are
-potentially toxic to eat or touch.
+[Historical advice removed in 1.3.0. Never test edibility by tasting an unknown plant, fungus or animal.]
 
 An entire encyclopedia of edible wild plants could be written, but space limits the number of plants
 presented here. Learn as much as possible about the plant life of the areas where you train regularly and
@@ -5552,9 +5450,7 @@ all the information needed.
 
 RULES FOR AVOIDING POISONOUS PLANTS
 
-Your best policy is to be able to look at a plant and identify it with absolute certainty and to know its uses
-or dangers. Many times this is not possible. If you have little or no knowledge of the local vegetation, use
-the rules to select plants for the " Universal Edibility Test ." Remember, avoid --
+[Historical advice removed in 1.3.0. Never test edibility by tasting an unknown plant, fungus or animal.]
 
 • All mushrooms. Mushroom identification is very difficult and must be precise, even more so than
 with other plants. Some mushrooms cause death very quickly. Some mushrooms have no known
@@ -8499,9 +8395,7 @@ Reindeer moss
 Rock tripe
 Spatterdock
 
-There are some plants growing in arctic and subarctic regions that are poisonous if eaten (see Appendix
-C). Use the plants that you know are edible. When in doubt, follow the Universal Edibility Test in Chapter
-9, Figure 9-5.
+[Historical advice removed in 1.3.0. Never test edibility by tasting an unknown plant, fungus or animal.]
 
 TRAVEL
 
@@ -9856,7 +9750,7 @@ intestines, and eggs.
 
 Fish toxins are water soluble-no amount of cooking will neutralize them. They are tasteless, therefore
 
-the standard edibility tests are use-less. Birds are least susceptible to the poisons. Therefore, do not
+[Historical advice removed in 1.3.0. Never test edibility by tasting an unknown plant, fungus or animal.]
 
 think that because a bird can eat a fish, it is a safe species for you to eat.
 
@@ -9941,7 +9835,7 @@ supply most of the protein eaten by coastal survivors. Avoid the blue-ringed oct
 
 (described in Chapter 1 1 and Appendix F). Also beware of "red tides" that make mollusks poisonous.
 
-Apply the edibility test on each species before eating.
+[Historical advice removed in 1.3.0. Never test edibility by tasting an unknown plant, fungus or animal.]
 
 Worms
 
