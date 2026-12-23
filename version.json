@@ -1,13 +1,13 @@
 {
   "update": {
     "layout": "39f6c47733b3d911d628da75fc478c21224670ece5748611c32494367150b0ad",
-    "js": "440313436df19594217ad21eac0a01a3704cefeef131d315bb35384df1e12a46",
+    "js": "fd675871324f465884d0c0d1c90d1391895adf7ead2b98e3058bf32d3f006e2e",
     "css": "cb2d6a6e6a2f58386cc023cf9602cf3e38e15871e2aeedee7f2ba4419c26deec",
-    "html": "864830e77abc2f6e217ce279370f718a6369666d2131031937bab1b039bdd152"
+    "html": "92db386984aace1f737b1a1c52d86b0036d3ef5d923c66f2ee79ec743ef046fe"
   },
-  "version": "1.5.8",
-  "builtAt": "2026-12-23T14:22:51.332Z",
-  "zipUrl": "https://github.com/sonjamesg/uk-offline-survival-guide/releases/download/v1.5.8/uk-offline-survival-guide-offline.zip",
-  "zipSizeBytes": 31656410,
-  "zipSha256": "303cfd5de6d561cff217aa28df87f480790be8a38279e67b36ef6ca0d098b978"
+  "version": "1.5.9",
+  "builtAt": "2026-12-23T15:19:52.592Z",
+  "zipUrl": "https://github.com/sonjamesg/uk-offline-survival-guide/releases/download/v1.5.9/uk-offline-survival-guide-offline.zip",
+  "zipSizeBytes": 31657362,
+  "zipSha256": "0ca93140cf67785c2cef138079d7333a540049b93114096bea40ac3fd443a548"
 }
