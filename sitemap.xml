@@ -211,6 +211,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://offlinesurvival.co.uk/install</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://offlinesurvival.co.uk/download</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
