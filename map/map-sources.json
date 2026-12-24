@@ -1,0 +1,41 @@
+{
+  "attribution": "Made with Natural Earth (public domain). Place names adapted from GeoNames, https://www.geonames.org/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Generalised, selected labels and roads. No endorsement.",
+  "inputs": {
+    "roads": {
+      "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_roads.zip",
+      "sha256": "880b235383a1e1ccf33f4ea6f82b6755a2ffbce07e3974e412b43e88fe954ae9"
+    },
+    "populated_places": {
+      "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places.zip",
+      "sha256": "cd149186f03d2603e0410da399b980a4357d0ac32d3a2305a49ed3dffcc41d7b"
+    },
+    "land": {
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+      "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc"
+    },
+    "lakes": {
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip",
+      "sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a"
+    },
+    "rivers_lake_centerlines": {
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+      "sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38"
+    },
+    "shade": {
+      "url": "https://naturalearth.s3.amazonaws.com/10m_raster/SR_HR.zip",
+      "sha256": "b2619fff2fc73c17152983c066adfaa25c4b626916b822bad2fae8bcd9be41a5"
+    },
+    "GB": {
+      "url": "https://download.geonames.org/export/dump/GB.zip",
+      "sha256": "47ebbe8fd3e5e5eceddae659e73e85c63a95c27a4accfd3cf8cbab20b1578475"
+    },
+    "IE": {
+      "url": "https://download.geonames.org/export/dump/IE.zip",
+      "sha256": "f22a88d25b39a3fa54681af65574c3d9596937a17a49de04880b8c13cd7a2e09"
+    },
+    "IM": {
+      "url": "https://download.geonames.org/export/dump/IM.zip",
+      "sha256": "b602611260c0546e359e20f6d768b189d66c612b190918a3fb59ee17c4147553"
+    }
+  }
+}

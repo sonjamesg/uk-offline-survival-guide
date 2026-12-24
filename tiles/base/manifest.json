@@ -1,6 +1,6 @@
 {
-  "source": "Esri World Topographic Map",
-  "attribution": "Tiles © Esri — Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors, and the GIS User Community",
+  "source": "UK Survival regional overview",
+  "attribution": "Made with Natural Earth (public domain). Place names adapted from GeoNames, https://www.geonames.org/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Generalised, selected labels and roads. No endorsement.",
   "minZoom": 5,
   "maxZoom": 9,
   "cover": [
@@ -22,8 +22,7 @@
     }
   ],
   "tiles": 1788,
-  "bytes": 7234654,
+  "bytes": 9234897,
   "z9Tiles": 1312,
-  "z9Bytes": 3499837,
-  "fetchedAt": "2026-12-20T12:36:15.128Z"
+  "z9Bytes": 5854723
 }

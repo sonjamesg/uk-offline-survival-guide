@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Buying guide | UK Survival</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:64rem;background:#101510;color:#f5f3e8;font:1rem/1.55 system-ui;padding:1.25rem}a{color:#f3ca6c;text-underline-offset:.22em;display:inline-flex;align-items:center;min-height:46px}a:focus-visible{outline:3px solid white}header{border-bottom:1px solid #48503f;display:flex;justify-content:space-between;align-items:center}small{color:#e4c884;font-weight:700;letter-spacing:.08em}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin-bottom:.6rem}p{color:#d1d7c9;max-width:64ch;margin:.6rem 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr));gap:1rem;margin:1.5rem 0}article{border:1px solid #424b38;background:#1a2118;padding:1.2rem;border-radius:12px}h2{font-size:1.2rem;margin:0}article a{display:flex;border-top:1px solid #394232}#status{font-size:1rem;color:#f5f3e8;font-weight:600}
+</style>
+<header><a href="/">← UK Survival</a><small>ONLINE ONLY</small></header>
+<main><h1>Before you buy</h1>
+<p>Check what you already own. Try it at home, borrow where you can and fill the gaps that matter to your household.</p>
+<p id="status" role="status">Open this guide in a web browser with internet access for optional shopping links.</p>
+<section aria-label="Buying advice">
+<article><h2>Light and local news</h2><p>Try the torch in the dark. Can everyone find the switch? Tune a portable radio to a local station and write down the frequency. Check which batteries both take.</p></article>
+<article><h2>Books for the shelf</h2><p>Check the edition and UK coverage. Look up the ISBN from Recommended Books at your library or local bookshop. For maps, choose a guide that explains OS symbols and grid references.</p></article>
+<article><h2>A USB copy</h2><p>Check whether your computer has a rectangular USB-A port or an oval USB-C port. Allow room for the extracted folder, extra maps and another copy when updating. Test it offline before relying on it.</p></article>
+<article><h2>Paper plans</h2><p>No printer? Rule columns for item, amount and expiry in a spare notebook. Squared paper helps with garden layouts. An undated planner can start any week.</p></article>
+</section><a href="/kit/">Return to the kit list</a></main>
+<script>
+const statusLine=document.querySelector('#status')
+const clearLinks=()=>{document.querySelectorAll('article a').forEach(a=>a.remove());statusLine.textContent='Open this guide in a web browser with internet access for optional shopping links.'}
+const standalone=matchMedia('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen)')
+const allowed=()=>location.protocol!=='file:' && navigator.onLine && !navigator.standalone && !standalone.matches
+async function refresh(){
+ clearLinks()
+ if(!allowed())return
+ try{
+  const r=await fetch('/buying-guide/searches.json',{cache:'no-store',credentials:'omit',redirect:'error'})
+  if(!r.ok)return
+  const {groups,disclosure}=await r.json()
+  if(!allowed())return
+  clearLinks()
+  document.querySelectorAll('article').forEach((card,i)=>groups[i].forEach(([label,url])=>{
+   const a=document.createElement('a')
+   const link=new URL(url)
+   if(link.origin!=='https://www.amazon.co.uk'||link.pathname!=='/s'||link.searchParams.getAll('tag').length!==1||!link.searchParams.get('tag'))return
+   a.href=url;a.target='_blank';a.rel='noopener sponsored';a.textContent=label+' (paid link)';card.append(a)
+  }))
+  statusLine.textContent=disclosure+' Paid links open Amazon UK searches in a new tab.'
+ }catch{clearLinks()}
+}
+addEventListener('offline',clearLinks);addEventListener('online',refresh);addEventListener('pagehide',clearLinks);addEventListener('pageshow',refresh);standalone.addEventListener('change',refresh)
+</script>
+</html>

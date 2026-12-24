@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 235" font-family="sans-serif" font-size="18" fill="#faf8e6">
+<rect width="480" height="235" rx="12" fill="#162b24"/>
+<text x="20" y="30" font-weight="bold">Packing a rucksack • side view</text>
+<path d="M97 56H190Q222 56 222 93L233 180Q235 208 200 208H97Z" stroke="#b8d4bd" stroke-width="3" fill="#315648"/>
+<path d="M95 74C38 88 42 163 95 177M95 199H52" stroke="#92bba7" stroke-width="9" fill="none"/>
+<path d="M113 68H186Q204 68 206 92H113Z" fill="#aedbcb"/>
+<rect x="110" y="105" width="54" height="74" rx="6" fill="#ebc36b"/>
+<path d="M193 79H260M144 140H260" stroke="#fff" stroke-width="2"/>
+<text x="272" y="74">Raincoat near</text><text x="272" y="95">the top</text>
+<text x="272" y="136" fill="#ebc36b">Heavier items</text><text x="272" y="157">close to your back</text>
+<text transform="translate(35 179) rotate(-90)" font-size="15">YOUR BACK</text>
+</svg>
