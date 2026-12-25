@@ -13,7 +13,7 @@
     <meta name="apple-mobile-web-app-title" content="UK Survival" />
     <link rel="manifest" href="/manifest.webmanifest" />
     
-    <script type="module" crossorigin src="/assets/index-DS6AkHZU.js"></script>
+    <script type="module" crossorigin src="/assets/index-sq0xMagX.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-DV-t_Pir.css">    <title>Nuclear Reactor Accident Offline | Offline Survival UK</title>
     <meta name="description" content="Nuclear reactor accident. Nuclear reactor accident from Nuclear fallout. Read this reference chapter offline beside the current UK survival guides." />
     <link rel="canonical" href="https://offlinesurvival.co.uk/library/wiki-nuclear-fallout/wiki-nuclear-fallout-15" />
@@ -42,5 +42,15 @@
       <p><a href="/library/wiki-nuclear-fallout">Nuclear fallout</a> · <a href="/library">Library</a></p>
     </noscript>
     <div id="root"></div>
+    <script>
+      setTimeout(function(){
+        if(document.querySelector('main h1') || document.getElementById('root').innerText.trim())return;
+        var section=document.createElement("section");
+        section.style.cssText="background:#172119;color:white;padding:24px;font:18px system-ui";
+        section.innerHTML='<h1>Guide did not open</h1><p>Your saved data has not been cleared.</p><a style="color:#ffda72" href="/?recover=1">Open previous offline copy</a> · <a style="color:#ffda72" href="/">Retry</a>';
+        section.addEventListener("click",function(event){event.stopPropagation()});
+        document.body.prepend(section);
+      },6000)
+    </script>
   </body>
 </html>
