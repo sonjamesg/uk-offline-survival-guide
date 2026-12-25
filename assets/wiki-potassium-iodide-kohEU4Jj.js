@@ -1,0 +1,31 @@
+var e=`wiki-potassium-iodide`,t=`Potassium iodide`,n=`Wikipedia contributors`,r=`Creative Commons Attribution-ShareAlike 4.0`,i=`Potassium iodide. en.wikipedia.org. Creative Commons Attribution-ShareAlike 4.0. Retrieved for offline bundling.`,a=`https://en.wikipedia.org/wiki/Potassium_iodide`,o=`encyclopedia`,s=[{id:`wiki-potassium-iodide-1`,title:`Stable iodine in a UK emergency`,text:`During a radiation emergency, go inside a building, stay there and follow official updates. Do not leave shelter to buy tablets.
+
+Only take emergency stable iodine when instructed by the authorities. It protects the thyroid against radioactive iodine only. It cannot protect the rest of your body from radiation.`},{id:`wiki-potassium-iodide-2`,title:`Can I use iodised salt?`,text:`No. Iodised salt, food supplements and seaweed are unsuitable substitutes for emergency tablets. Taking extra salt can harm you.
+
+Use only tablets supplied for this emergency purpose, and only when official advice says to take them.`},{id:`wiki-potassium-iodide-3`,title:`Who decides when to take it?`,text:`Follow the instructions from the government or emergency services for your area. Check whom they apply to, the product, the amount and when to take it. Read the leaflet. Never assume everyone needs the same amount.
+
+Do not start early or repeat a dose on your own. UK guidance says never to start more than 24 hours after exposure to radioactive iodine. That limit is not a signal to take tablets within 24 hours.`},{id:`wiki-potassium-iodide-4`,title:`If someone becomes unwell`,text:`For sudden throat or tongue swelling or breathing difficulty, use the person’s prescribed adrenaline auto-injector if available and call 999 immediately. Say you suspect anaphylaxis.
+
+If poisoning is suspected after taking the wrong substance or too much medicine, get emergency care immediately. Keep the packet for the medical team. Do not make the person vomit.`},{id:`wiki-potassium-iodide-5`,title:`Products that contain iodine`,text:`An iodine label on a cleaning product does not mean it is safe to swallow. Never use a disinfectant in place of emergency tablets.
+
+If someone may have swallowed a harmful product, call 999. Keep the container if safe and do not give food or drink.`},{id:`wiki-potassium-iodide-6`,title:`Why the product matters`,text:`Use only the emergency tablets specified in official advice. Check the packet and leaflet against the announcement. Do not try to make tablets or mix a liquid substitute.
+
+If the label is unreadable, seek clarification from the responders giving advice. Do not guess from a tablet’s size or colour.`},{id:`wiki-potassium-iodide-7`,title:`If your phone has no signal`,text:`Stay indoors and listen for local radio broadcasts or announcements from the police. Write down the time, area and exact action requested.
+
+If you miss an instruction, listen for a repeat. A neighbour’s recollection alone is not enough to decide whether to take medicine.`},{id:`wiki-potassium-iodide-8`,title:`What about drinking water?`,text:`Stable iodine tablets do not make contaminated water safe. Follow instructions from your water supplier and local authorities. Use sealed drinking water stored indoors if your usual source is in doubt.
+
+Rain collected from roofs and shallow wells can be affected by a release. Avoid suspect supplies until you have reliable local advice.`},{id:`wiki-potassium-iodide-9`,title:`Food kept outside`,text:`Follow local food restrictions. Set aside garden produce and food kept outdoors until official advice covers them. Use food already protected indoors, subject to normal food safety checks.
+
+Taking iodine tablets cannot make unsafe food safe to eat.`},{id:`wiki-potassium-iodide-10`,title:`Does distance decide who needs tablets?`,text:`Do not decide from distance alone. Listen for the places named in the current official announcement. Check your location against the affected area.
+
+A previous incident cannot tell you what to take today. Stay sheltered and follow current local instructions.`},{id:`wiki-potassium-iodide-11`,title:`What protection is missing?`,text:`Stable iodine can reduce uptake of radioactive iodine by the thyroid gland in the neck. It cannot shield you from radiation outside the body or protect against other radioactive substances.
+
+Even after taking tablets as advised, stay indoors until told it is safe to go out or instructed to evacuate.`},{id:`wiki-potassium-iodide-12`,title:`Shelter if you are away from home`,text:`Go into the nearest suitable building instead of travelling home. A car or tent gives little protection. Close external doors and windows and move away from outside walls.
+
+Listen for local instructions. Do not leave to collect tablets unless the authorities specifically direct you to do so.`},{id:`wiki-potassium-iodide-13`,title:`Children at school`,text:`When told to shelter, do not go out to collect children from school or nursery. They will receive local instructions where they are.
+
+If you can contact the school, ask how it will send updates. Do not give a child extra tablets because you are unsure what they have already received.`},{id:`wiki-potassium-iodide-14`,title:`When instructions change`,text:`Record the latest official message and its time. If told to evacuate, follow the route and destination given by local responders.
+
+If cleaning is advised, follow the emergency instructions for removing contamination. Tablets cannot remove material from clothes, skin or hair.`},{id:`wiki-potassium-iodide-15`,title:`If someone has already taken tablets`,text:`Keep the packet and note who took what, how much and when. Never make up a missed dose or repeat one without official instructions.
+
+If you suspect an overdose, call 999 or go to A&E immediately. Do not wait for symptoms. If you are unsure whether what was taken is harmful, seek urgent medical advice.`}],c={id:e,title:t,author:n,license:r,attribution:i,sourceUrl:a,kind:o,chapters:s};export{i as attribution,n as author,s as chapters,c as default,e as id,o as kind,r as license,a as sourceUrl,t as title};
