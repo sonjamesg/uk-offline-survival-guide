@@ -1,9 +1,9 @@
 {
-  "version": "1.5.55",
-  "builtAt": "2026-12-26T13:40:14.389Z",
+  "version": "1.5.56",
+  "builtAt": "2026-12-26T21:13:48.420Z",
   "portableSuspended": true,
   "notice": "Older offline copies contain incorrect medical advice. Use the current website.",
-  "offlineBytes": 29956404,
-  "offlineGeneration": "97232a4c5740a968f61c71d15ee8aadd727987e67ed30cca289afb7078d46ecc",
+  "offlineBytes": 29959310,
+  "offlineGeneration": "fe36dce9c63243c7998a18cde72e3a993691714642556bae6dbc29574f94d96f",
   "offlineFiles": 2149
 }
