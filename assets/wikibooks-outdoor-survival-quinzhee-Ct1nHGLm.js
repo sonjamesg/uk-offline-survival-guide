@@ -1,0 +1,7 @@
+var e=`wikibooks-outdoor-survival-quinzhee`,t=`Outdoor Survival/Quinzhee`,n=`Wikibooks contributors`,r=`Creative Commons Attribution-ShareAlike 4.0`,i=`Outdoor Survival/Quinzhee. en.wikibooks.org. Creative Commons Attribution-ShareAlike 4.0. Retrieved for offline bundling.`,a=`https://en.wikibooks.org/wiki/Outdoor_Survival/Quinzhee`,o=`wikibook`,s=[{id:`wikibooks-outdoor-survival-quinzhee-1`,title:`What is a quinzhee?`,text:`A quinzhee is a shelter hollowed out of a mound of snow. Do not rely on building one in an emergency.
+
+Plan where to turn back before you set out. Take a suitable group shelter or survival bag and practise using it before a winter trip.`},{id:`wikibooks-outdoor-survival-quinzhee-2`,title:`Why snow piles are dangerous`,text:`Keep out of tunnels in piled snow. They can collapse and block the air supply. Keep children away from roadside snow piles and snow-clearing vehicles.
+
+Never use a camping stove, flame or fuel heater inside a snow shelter. You cannot smell carbon monoxide.`},{id:`wikibooks-outdoor-survival-quinzhee-3`,title:`Stranded in snow`,text:`Turn back while the route is safe. If stranded, get out of the wind if you can. Put on warm waterproof layers, use your emergency shelter and insulate yourself from the ground.
+
+Stay together. Watch for confusion, slurred speech or slow breathing. These may be signs of hypothermia.`}],c={id:e,title:t,author:n,license:r,attribution:i,sourceUrl:a,kind:o,chapters:s};export{i as attribution,n as author,s as chapters,c as default,e as id,o as kind,r as license,a as sourceUrl,t as title};

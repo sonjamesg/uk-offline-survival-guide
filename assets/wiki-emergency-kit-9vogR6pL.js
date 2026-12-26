@@ -1,0 +1,27 @@
+var e=`wiki-emergency-kit`,t=`Survival kit`,n=`Wikipedia contributors`,r=`Creative Commons Attribution-ShareAlike 4.0`,i=`Survival kit. en.wikipedia.org. Creative Commons Attribution-ShareAlike 4.0. Retrieved for offline bundling.`,a=`https://en.wikipedia.org/wiki/Survival_kit`,o=`encyclopedia`,s=[{id:`wiki-emergency-kit-1`,title:`What do we already have?`,text:`Start with one evening without power. Can you find a light in the dark, open a meal without cooking and hear a local update without the internet?
+
+Check cupboards before buying anything. Put the items together somewhere everyone can reach safely. Keep exits and stairs clear.`},{id:`wiki-emergency-kit-2`,title:`Keep a small back-up handy`,text:`Carry a pocket torch and a paper contact card. Include an agreed meeting point in case phone networks fail.
+
+Test the torch in daylight and find its switch by touch. Store spare batteries safely away from children. A pocket kit cannot replace water, food or warm clothing.`},{id:`wiki-emergency-kit-3`,title:`Home supplies or a grab bag?`,text:`Keep bulkier supplies such as spare drinking water at home. Put a lighter selection in a bag you can carry if told to leave.
+
+Check who will carry it and who will help children, pets or anyone with reduced mobility. Never delay an escape to collect it.`},{id:`wiki-emergency-kit-4`,title:`If a fire starts at home`,text:`Warn others. If the fire is inside your home, get out by a safe route and stay out. Leave belongings behind. Do not use a lift. For a fire elsewhere in a block, follow the building’s fire plan.
+
+If smoke or fire blocks your escape, get into a room with a window. Close the door and block gaps under it with towels or bedding. Signal for help from the window.`},{id:`wiki-emergency-kit-5`,title:`Plan the household water supply`,text:`Allow at least 3 litres per person each day for drinking. This is a starting point for planning. Needs vary. Do not treat it as a limit on what someone may drink.
+
+For two people over three days, that starts at 18 litres. Add water for food preparation, handwashing and other needs, including pets.`},{id:`wiki-emergency-kit-6`,title:`Could you open tonight’s meal?`,text:`Pick a cupboard meal everyone can safely eat without heating. Read the label for allergens, storage instructions and whether it is ready to eat.
+
+If the tin needs an opener, test the manual one at your next ordinary meal. Without refrigeration choose a portion you will finish at once.`},{id:`wiki-emergency-kit-7`,title:`Keep hands clean without taps`,text:`Set up a clean jug of safe water, soap, a basin and a clean towel away from food. Ask someone to pour water over your hands if needed.
+
+Wash for about 20 seconds, including fingertips and between fingers. Rinse and dry. Wash after using the toilet or changing a nappy and before handling food. Hand gel does not kill norovirus.`},{id:`wiki-emergency-kit-8`,title:`Everyday medicines and aids`,text:`List essential items such as glasses, hearing aid batteries and prescribed medicines. Keep medicines in their original packaging, out of reach of children.
+
+Check dates and storage instructions. Ask a pharmacist in advance how to handle a power cut if a medicine needs refrigeration. Do not change the dose to stretch your supply.`},{id:`wiki-emergency-kit-9`,title:`Pack for the people going with you`,text:`Ask each person what they need for a night away. Consider feeding supplies, spare clothing, continence products and mobility or communication aids.
+
+For children include a familiar comfort item if there is space. Keep pet food, water and a suitable lead or carrier accessible.`},{id:`wiki-emergency-kit-10`,title:`A winter kit for the car`,text:`Check the route and weather. Postpone non-essential journeys in severe conditions. Pack warm layers, sturdy shoes, a blanket, torch, food, water and a charged phone.
+
+Keep a scraper and de-icer handy. Never use camping stoves, barbecues or outdoor fuel heaters inside the vehicle. They can produce deadly carbon monoxide.`},{id:`wiki-emergency-kit-11`,title:`If you cannot get home`,text:`Agree a nearby safe place to wait if transport stops. Keep the address and an alternative on paper, with a simple map and details of who can help.
+
+Check official instructions locally. Do not set off on a long walk in severe weather or cross floodwater to meet a deadline. Stay somewhere safe if routes are blocked.`},{id:`wiki-emergency-kit-12`,title:`Local news without a phone`,text:`Try a battery or wind-up radio at home. Find a local station and write down its name and frequency next to the set.
+
+If reception fails, look for dated official notices or ask a trusted neighbour when safe. Record the source, area and time before passing an update on.`},{id:`wiki-emergency-kit-13`,title:`Rehearse the plan`,text:`Ask another household member to find the kit and explain where to meet. Check that a person who cannot use stairs has a suitable plan for the building.
+
+Write down what was hard to find or carry. Change one thing now. Check the kit again after a move, a change in care needs or using supplies.`}],c={id:e,title:t,author:n,license:r,attribution:i,sourceUrl:a,kind:o,chapters:s};export{i as attribution,n as author,s as chapters,c as default,e as id,o as kind,r as license,a as sourceUrl,t as title};

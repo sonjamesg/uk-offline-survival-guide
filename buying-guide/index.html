@@ -21,7 +21,7 @@
 const statusLine=document.querySelector('#status')
 const clearLinks=()=>{document.querySelectorAll('article a').forEach(a=>a.remove());statusLine.textContent='Open this guide in a web browser with internet access for optional shopping links.'}
 const standalone=matchMedia('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen)')
-const allowed=()=>location.protocol!=='file:' && navigator.onLine && !navigator.standalone && !standalone.matches
+const allowed=()=>location.origin==='https://offlinesurvival.co.uk' && window.top===window && navigator.onLine && !navigator.standalone && !standalone.matches
 async function refresh(){
  clearLinks()
  if(!allowed())return

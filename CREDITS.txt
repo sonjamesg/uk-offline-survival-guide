@@ -1,0 +1,319 @@
+UK Offline Survival Guide | Credits
+
+Each image retains its own licence. WebP copies have been resized or converted. ShareAlike terms apply to adaptations where indicated. Source sites need an internet connection.
+
+Made with Natural Earth (public domain). Place names adapted from GeoNames, https://www.geonames.org/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Generalised, selected labels and roads. No endorsement.
+
+Detailed regions: Protomaps basemap 2026-12-24, https://docs.protomaps.com/basemaps/downloads © OpenStreetMap contributors https://www.openstreetmap.org/copyright ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ . See also map/vector-licences.txt.
+
+Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026. Code-Point Open, Open Government Licence v3.0. Districts are derived from OS Code-Point Open. www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+/images/freshwater/perch.webp | Gilles San Martin | CC BY-SA 2.0 | https://creativecommons.org/licenses/by-sa/2.0 | https://commons.wikimedia.org/wiki/File:Perca_fluviatilis_-_Perche_commune_-_European_perch_(cropped).jpg
+
+/images/freshwater/pike.webp | Jik jik | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Esox_lucius_ZOO_1.jpg
+
+/images/freshwater/roach.webp | Viridiflavus | CC BY 3.0 | https://creativecommons.org/licenses/by/3.0 | https://commons.wikimedia.org/wiki/File:Rutilusrutilus38cm_2143x1060.JPG
+
+/images/freshwater/european-eel.webp | GerardM | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Anguilla_anguilla.jpg
+
+/images/freshwater/signal-crayfish.webp | David Perez | CC BY 3.0 | https://creativecommons.org/licenses/by/3.0 | https://commons.wikimedia.org/wiki/File:Pacifastacus_leniusculus_01_by-dpc.jpg
+
+/images/plants/wild-garlic.webp | Rodolph | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Photo_of_Allium_Ursinum,_wild_garlic,_north-west_Hampshire,_UK,_May_2014.jpg
+
+/images/plants/wood-sorrel.webp | Jörg Hempel | CC BY-SA 3.0 de | https://creativecommons.org/licenses/by-sa/3.0/de/deed.en | https://commons.wikimedia.org/wiki/File:Oxalis_acetosella_LC0190.jpg
+
+/images/plants/cleavers.webp | Kieran Roy Powell | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0 | https://commons.wikimedia.org/wiki/File:Galium_aparine_Lincolnshire_2024.jpg
+
+/images/plants/chickweed.webp | Kaldari | CC0 | http://creativecommons.org/publicdomain/zero/1.0/deed.en | https://commons.wikimedia.org/wiki/File:Kaldari_Stellaria_media_01.jpg
+
+/images/plants/ground-elder.webp | Walter Müller, in Otto Wilhelm Thomé’s Flora (1888). Digitised by Kurt Stueber, retouched by Andreas Plank | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Illustration_Aegopodium_podagraria0_clean_no-description.jpg
+
+/images/plants/garlic-mustard.webp | O. Pichard | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Alliaria_petiolata_marais-belloy-sur-somme_80_26042007_3.jpg
+
+/images/plants/common-sorrel.webp | Didier Descouens | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:(MHNT)_Rumex_acetosa_-_Habit.jpg
+
+/images/plants/ribwort-plantain.webp | sannse | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Ribwort_600.jpg
+
+/images/plants/greater-plantain.webp | Rasbak | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Grote_weegbree_bloeiwijze_Plantago_major_subsp._major.jpg
+
+/images/plants/yarrow.webp | SAplants | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Achillea_millefolium_(bright).jpg
+
+/images/plants/meadowsweet.webp | AnRo0002 | CC0 | http://creativecommons.org/publicdomain/zero/1.0/deed.en | https://commons.wikimedia.org/wiki/File:20140715Filipendula_ulmaria.jpg
+
+/images/plants/red-clover.webp | Ivar Leidus | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Trifolium_pratense_-_Keila2.jpg
+
+/images/plants/ground-ivy.webp | Ivar Leidus | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Glechoma_hederacea_-_Keila.jpg
+
+/images/plants/fat-hen.webp | Rasbak | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Melganzenvoet_bloeiwijze_Chenopodium_album.jpg
+
+/images/plants/burdock.webp | Christian Fischer | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:ArctiumLappa1.jpg
+
+/images/plants/comfrey.webp | Agnieszka Kwiecień ( Nova ) | CC BY 2.5 | https://creativecommons.org/licenses/by/2.5 | https://commons.wikimedia.org/wiki/File:Symphytum_officinale_01.jpg
+
+/images/plants/blackberry.webp | Ivar Leidus | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Blackberry_(Rubus_fruticosus).jpg
+
+/images/plants/elder.webp | Willow | CC BY 2.5 | https://creativecommons.org/licenses/by/2.5 | https://commons.wikimedia.org/wiki/File:Sambucus_nigra_004.jpg
+
+/images/plants/hawthorn.webp | Elstro | CC BY 3.0 | https://creativecommons.org/licenses/by/3.0 | https://commons.wikimedia.org/wiki/File:Hawthorn_fruit.JPG
+
+/images/plants/dog-rose.webp | Roberta F. | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Divlja_ruza_cvijet_270508.jpg
+
+/images/plants/sloe.webp | Martin Olsson (mnemo on en/sv wikipedia and commons, martin@minimum.se) | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg
+
+/images/plants/hazelnut.webp | Lemmikkipuu | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Corylus_avellana.jpg
+
+/images/plants/beech-nut.webp | Tortuosa | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:FagusSylvNuts.jpg
+
+/images/plants/oak-acorn.webp | NickShaforostoff | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Quercus_robur.jpg
+
+/images/plants/scots-pine.webp | Mickaël Delcey ( Silverkey ) | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Skuleskogen_pine.jpg
+
+/images/plants/silver-birch.webp | Percita at Flickr | CC BY-SA 2.0 | https://creativecommons.org/licenses/by-sa/2.0 | https://commons.wikimedia.org/wiki/File:Betula_pendula_Finland.jpg
+
+/images/plants/rowan.webp | Eeno11 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Rowan_tree_20081002b.jpg
+
+/images/plants/raspberry.webp | Kollányi Gábor | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Fert%C5%91di_k%C3%A1rmin_m%C3%A1lna.JPG
+
+/images/plants/watercress.webp | Masparasol | CC BY 3.0 | https://creativecommons.org/licenses/by/3.0 | https://commons.wikimedia.org/wiki/File:Watercress_(2).JPG
+
+/images/plants/rock-samphire.webp | E Wusk | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0 | https://commons.wikimedia.org/wiki/File:Crithmum_maritimum_Marazion.jpg
+
+/images/plants/sea-beet.webp | Meneerke bloem | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Beta_vulgaris_maritima02.jpg
+
+/images/plants/sea-buckthorn.webp | Svdmolen | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Hippophae_rhamnoides-01_(xndr).JPG
+
+/images/plants/bladderwrack.webp | W.carter | CC0 | http://creativecommons.org/publicdomain/zero/1.0/deed.en | https://commons.wikimedia.org/wiki/File:Bladder_wrack_in_S%C3%A4mstad_harbor_1.jpg
+
+/images/plants/dulse.webp | Cwmhiraeth | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Palmeria_palmata.jpg
+
+/images/plants/sea-lettuce.webp | W.carter | CC0 | http://creativecommons.org/publicdomain/zero/1.0/deed.en | https://commons.wikimedia.org/wiki/File:Sea_lettuce_in_Brofjorden_1_-_cropped.jpg
+
+/images/plants/laver.webp | Laurent.Breillat | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Porphyra_umbilicalis.jpg
+
+/images/plants/alexanders.webp | E Wusk | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Smyrnium_olusatrum_Ile_de_Re.jpg
+
+/images/plants/hemlock-water-dropwort.webp | Krzysztof Ziarnek, Kenraiz | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Oenanthe_crocata_kz04.jpg
+
+/images/plants/lords-and-ladies.webp | Francesco Scelsa | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Aro_scuro.jpg
+
+/images/plants/foxglove.webp | Jörg Hempel | CC BY-SA 3.0 de | https://creativecommons.org/licenses/by-sa/3.0/de/deed.en | https://commons.wikimedia.org/wiki/File:Digitalis_purpurea_LC0101.jpg
+
+/images/plants/deadly-nightshade.webp | Joan Simon from Barcelona, España | CC BY-SA 2.0 | https://creativecommons.org/licenses/by-sa/2.0 | https://commons.wikimedia.org/wiki/File:Atropa_belladonna_(16627871072).jpg
+
+/images/plants/yew.webp | Didier Descouens | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Taxus_baccata_MHNT.jpg
+
+/images/plants/giant-hogweed.webp | Lucas Kendall | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Giant_hogweed_in_Dunnyduff_Woods,_Keith.jpg
+
+/images/plants/lily-of-the-valley.webp | Ivar Leidus | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Convallaria_majalis_inflorescence_-_Keila.jpg
+
+/images/plants/death-cap.webp | Archenzo | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Amanita_phalloides_1.JPG
+
+/images/plants/valerian.webp | Ivar Leidus | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg
+
+/images/plants/feverfew.webp | Vsion | CC BY 2.5 | https://creativecommons.org/licenses/by/2.5 | https://commons.wikimedia.org/wiki/File:Feverfew.jpg
+
+/images/plants/lemon-balm.webp | Amitchell125 | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Lemon_balm_plant.jpg
+
+/images/plants/mugwort.webp | Prahlad balaji | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Artemisia_vulgaris_lower_side_of_leaf.jpg
+
+/images/plants/selfheal.webp | Ivar Leidus | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Prunella_vulgaris_-_harilik_k%C3%A4bihein.jpg
+
+/images/plants/sweet-cicely.webp | Hectonichus | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Apiaceae_-_Myrrhis_odorata.JPG
+
+/images/plants/crab-apple.webp | Per Arvid Åsen | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Malus_sylvestris_(villeple)_epler.jpg
+
+/images/plants/kelp-oarweed.webp | Stemonitis | CC BY 2.5 | https://creativecommons.org/licenses/by/2.5 | https://commons.wikimedia.org/wiki/File:Laminaria.jpg
+
+/images/plants/water-mint.webp | Michael Hansen | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0 | https://commons.wikimedia.org/wiki/File:Mentha_aquatica_-_Michael_Hansen_-_105134598.jpeg
+
+/images/plants/chamomile.webp | Alvesgaspar | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Matricaria_February_2008-1.jpg
+
+/images/plants/rosebay-willowherb.webp | kallerna | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Maitohorsma_(Epilobium_angustifolium).JPG
+
+/images/plants/common-hogweed.webp | Rasbak | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Heracleum_sphondylium_Berenklauw.jpg
+
+/images/plants/cow-parsley.webp | T. Kebert | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Anthriscus_sylvestris_TK_2021-05-16_2.jpg
+
+/images/plants/wild-carrot.webp | Kieran Roy Powell | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0 | https://commons.wikimedia.org/wiki/File:Daucus_carota_Aberystwyth_2024_Far.jpg
+
+/images/plants/horseradish.webp | Pethan | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Armoracia_rusticana.jpg
+
+/images/plants/charlock.webp | Hectonichus | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Brassicaceae_-_Sinapis_arvensis_(3).JPG
+
+/images/plants/bog-myrtle.webp | Hajotthu | CC BY 3.0 | https://creativecommons.org/licenses/by/3.0 | https://commons.wikimedia.org/wiki/File:Gagelstrauch(Myrica_gale)female.JPG
+
+/images/plants/juniper.webp | Rasbak at Dutch Wikipedia | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Jeneverbes.jpg
+
+/images/plants/wild-cherry.webp | MPF | CC BY 2.5 | https://creativecommons.org/licenses/by/2.5 | https://commons.wikimedia.org/wiki/File:Prunus_avium_fruit.jpg
+
+/images/plants/sea-kale.webp | Siim Sepp (Siim at et.wikipedia) | CC BY-SA 2.5 | https://creativecommons.org/licenses/by-sa/2.5 | https://commons.wikimedia.org/wiki/File:Crambe_Maritima_Estonia.jpg
+
+/images/plants/marsh-samphire.webp | Marco Schmidt | CC BY-SA 2.5 | https://creativecommons.org/licenses/by-sa/2.5 | https://commons.wikimedia.org/wiki/File:Salicornia_europaea_MS_0802.JPG
+
+/images/plants/wood-avens.webp | Didier Descouens | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:(MHNT)_Geum_urbanum_-_Habit.jpg
+
+/images/fungi/chanterelle.webp | Strobilomyces | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Chanterelle_Cantharellus_cibarius.jpg
+
+/images/fungi/penny-bun.webp | ReddishClover | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Boletus_edulis_IT.jpg
+
+/images/fungi/chicken-of-the-woods.webp | Rror | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Laetiporus_sulphureus_big.jpg
+
+/images/fungi/giant-puffball.webp | Sulfur, English Wikipedia | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Giant_Puffball.jpg
+
+/images/fungi/oyster-mushroom.webp | Jean-Pol GRANDMONT | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Pleurotus_ostreatus_JPG7.jpg
+
+/images/fungi/wood-blewit.webp | Jimmie Veitch (jimmiev), Mushroom Observer | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Clitocybe_nuda_(Fr.)_H.E._Bigelow_%26_A.H._Sm_267650.jpg
+
+/images/fungi/death-cap.webp | Archenzo | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Amanita_phalloides_1.JPG
+
+/images/fungi/yellow-stainer.webp | Velella | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Agaricus_xanthodermus_section.jpg
+
+/images/fungi/fly-agaric.webp | Kieran Roy Powell | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0 | https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg
+
+/images/fungi/funeral-bell.webp | Alan Rockefeller | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Galerina_marginata_Point_Reyes.jpg
+
+/images/fungi/fools-funnel.webp | Andreas Kunze | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:2007-08-29_Clitocybe_rivulosa.jpg
+
+/images/medical/spinal-injury.webp | Андрей Королев 86 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Cervical_Spine_MRI_(T2W).jpg
+
+/images/medical/chest-injury.webp | James Heilman, MD | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Fracturedribsmarked.jpg
+
+/images/medical/cpr.webp | Rama | CC BY-SA 2.0 fr | https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en | https://commons.wikimedia.org/wiki/File:CPR_training-04.jpg
+
+/images/medical/stroke.webp | علاء | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Cerebral_infarction.jpg
+
+/images/medical/seizure.webp | Jul059 | CC BY-SA 2.0 | https://creativecommons.org/licenses/by-sa/2.0 | https://commons.wikimedia.org/wiki/File:Spike-waves.png
+
+/images/medical/asthma-attack.webp | Tradimus | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Asthma_spacer.JPG
+
+/images/medical/adder-bite.webp | Benny Trapp | CC BY 3.0 | https://creativecommons.org/licenses/by/3.0 | https://commons.wikimedia.org/wiki/File:Benny_Trapp_Vipera_berus.jpg
+
+/images/medical/jellyfish-weever.webp | Hans Hillewaert | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Trachinus_draco.jpg
+
+/images/medical/drowning.webp | Photo by Thermos | CC BY-SA 2.5 | https://creativecommons.org/licenses/by-sa/2.5 | https://commons.wikimedia.org/wiki/File:Lifebuoy.jpg
+
+/images/medical/insect-bites.webp | Servasbemal | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Mosquito_back.jpg
+
+/images/knots/bowline-1.webp | Patricio.lorente | CC BY-SA 2.5 | https://creativecommons.org/licenses/by-sa/2.5/ | https://commons.wikimedia.org/wiki/File:As_de_guia_1.jpg
+
+/images/knots/bowline-2.webp | Patricio.lorente | CC BY-SA 2.5 | https://creativecommons.org/licenses/by-sa/2.5/ | https://commons.wikimedia.org/wiki/File:As_de_guia_2.jpg
+
+/images/knots/bowline-3.webp | Patricio.lorente | CC BY-SA 2.5 | https://creativecommons.org/licenses/by-sa/2.5/ | https://commons.wikimedia.org/wiki/File:As_de_guia_3.jpg
+
+/images/knots/bowline-4.webp | Patricio.lorente | CC BY-SA 2.5 | https://creativecommons.org/licenses/by-sa/2.5/ | https://commons.wikimedia.org/wiki/File:As_de_guia_4.jpg
+
+/images/knots/bowline-5.webp | No machine-readable author provided. Patricio.lorente assumed (based on copyright claims). | CC BY-SA 2.5 | https://creativecommons.org/licenses/by-sa/2.5/ | https://commons.wikimedia.org/wiki/File:As_de_guia_5.jpg
+
+/images/knots/clove-1.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb._Webeleinenstek_02.jpg
+
+/images/knots/clove-3.webp | USCG PTC Developer | CC0 | https://creativecommons.org/cc0/ | https://commons.wikimedia.org/wiki/File:Clove_Hitch_-_ABoK_11_-_USCG.jpg
+
+/images/knots/figure-eight-hero.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb._Endacht_01.jpg
+
+/images/knots/figure-eight-loop-hero.webp | Wagner Cxxx | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Angeseilt_mit_Achter.jpg
+
+/images/knots/reef-hero.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb._Kreuzknoten_L%C3%BCR_R%C3%BCL_01.jpg
+
+/images/knots/reef-1.webp | USCG PTC Developer | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Knot-square-ABoK_1204-USCG_(cropped).jpg
+
+/images/knots/reef-2.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb._Kreuzknoten_R%C3%BCL_L%C3%BCR_02.jpg
+
+/images/knots/sheet-hero.webp | Tom Murphy VII | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Sheet_bend.jpg
+
+/images/knots/sheet-1.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb._Schotstek_01.jpg
+
+/images/knots/sheet-2.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb._Schotstek_04.jpg
+
+/images/knots/sheet-3.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb._Schotstek_08.jpg
+
+/images/knots/sheet-4.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb._Schotstek_13.jpg
+
+/images/knots/taut-hero.webp | Chris 73 / Wikimedia Commons | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Taut_Line_Hitch_Final.jpg
+
+/images/knots/taut-1.webp | Chris 73 / Wikimedia Commons | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Taut_Line_Hitch_HowTo.jpg
+
+/images/knots/taut-2.webp | USCG PTC Developer | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Hitch-taut_line-ABoK_1799-USCG.jpg
+
+/images/knots/trucker-hero.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb.07_English_Trucker%27s_Hitch_(Dolly_Knot)_6.jpg
+
+/images/knots/trucker-1.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb.02_English_Trucker%27s_Hitch_(Dolly_Knot)_1.jpg
+
+/images/knots/trucker-2.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb.03_English_Trucker%27s_Hitch_(Dolly_Knot)_2.jpg
+
+/images/knots/trucker-3.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb.04_English_Trucker%27s_Hitch_(Dolly_Knot)_3.jpg
+
+/images/knots/trucker-4.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb.05_English_Trucker%27s_Hitch_(Dolly_Knot)_4.jpg
+
+/images/knots/trucker-5.webp | Der Barbar | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Barb.06_English_Trucker%27s_Hitch_(Dolly_Knot)_5.jpg
+
+/images/knots/prusik-hero.webp | Thomas Gehrlein | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Klettern_prusikknoten_5von5.jpg
+
+/images/knots/prusik-1.webp | Thomas Gehrlein | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Klettern_prusikknoten_1von5.jpg
+
+/images/knots/prusik-2.webp | Thomas Gehrlein | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Klettern_prusikknoten_2von5.jpg
+
+/images/knots/prusik-3.webp | Thomas Gehrlein | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Klettern_prusikknoten_3von5.jpg
+
+/images/knots/prusik-4.webp | Thomas Gehrlein | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Klettern_prusikknoten_4von5.jpg
+
+/images/knots/timber-hero.webp | Cobanyastigi | CC0 | https://creativecommons.org/cc0/ | https://commons.wikimedia.org/wiki/File:KandilisaVeD%C3%BClgerBaglari_(timber_hitch).JPG
+
+/images/knots/timber-1.webp | Chris 73 / Wikimedia Commons | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Timber_Hitch_HowTo.jpg
+
+/images/knots/timber-2.webp | Chris 73 / Wikimedia Commons | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Timber_Hitch_Final.jpg
+
+/images/knots/timber-3.webp | Oliver Merkel , Merkel.Oliver@web.de | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Zimmermannsschlag.jpg
+
+/images/knots/round-hero.webp | Der Barbar | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://commons.wikimedia.org/wiki/File:Barb03.Round_turn_and_2_Half_Hitches.jpg
+
+/images/knots/round-1.webp | Der Barbar | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://commons.wikimedia.org/wiki/File:Barb01.Round_turn_and_2_Half_Hitches.jpg
+
+/images/knots/round-2.webp | Der Barbar | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | https://commons.wikimedia.org/wiki/File:Barb02.Round_turn_and_2_Half_Hitches.jpg
+
+/images/knots/square-lashing-hero.webp | S.M.M.Musabbir Uddin | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Square_Lashing.jpg
+
+/images/knots/square-lashing-1.webp | Superchilum | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Square_lashing_with_piece_of_wood.JPG
+
+/images/knots/diagonal-lashing-hero.webp | Duk | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Lashing_diagonal.jpg
+
+/images/knots/midship-hero.webp | No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims). | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Completed.jpg
+
+/images/knots/midship-1.webp | No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims). | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Step1.jpg
+
+/images/knots/midship-2.webp | No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims). | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Step2.jpg
+
+/images/knots/midship-3.webp | No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims). | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Step3.jpg
+
+/images/knots/midship-4.webp | No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims). | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Step4.jpg
+
+/images/knots/midship-5.webp | No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims). | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Step5.jpg
+
+/images/knots/midship-loose.webp | No machine-readable author provided. Starfoxy~commonswiki assumed (based on copyright claims). | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:MidshipmansKnot_Loose.jpg
+
+/images/coast/mackerel.webp | Mikael Nyman | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0 | https://commons.wikimedia.org/wiki/File:Scomber_scombrus_217326414.jpg
+
+/images/coast/sea-bass.webp | Miguel Mendez from Malahide, Ireland | CC BY 2.0 | https://creativecommons.org/licenses/by/2.0 | https://commons.wikimedia.org/wiki/File:Sealife,_Bray,_Ireland._(6985874908).jpg
+
+/images/coast/pollock.webp | This illustration was made by Citron You must credit this : Citron / CC-BY-SA-3.0 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Pollachius_pollachius_aquarium.jpg
+
+/images/coast/ballan-wrasse.webp | Diego Delso | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Maragota_(Labrus_bergylta),_isla_de_Mouro,_Santander,_Espa%C3%B1a,_2019-08-15,_DD_55.jpg
+
+/images/coast/lesser-spotted-dogfish.webp | Hans Hillewaert | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Scyliorhinus_canicula.jpg
+
+/images/coast/garfish.webp | (c) Sarah Faulwetter, some rights reserved (CC BY) | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0 | https://commons.wikimedia.org/wiki/File:Garfish,_Peloponnese,_Peloponnese,_Western_Greece_and_the_Ionian_Islands,_GR_imported_from_iNaturalist_photo_222165464.jpg
+
+/images/coast/flounder.webp | Hans Hillewaert | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Platichthys_flesus_1.jpg
+
+/images/coast/thick-lipped-mullet.webp | Roberto Pillon | CC BY 3.0 | https://creativecommons.org/licenses/by/3.0 | https://commons.wikimedia.org/wiki/File:Chelon_labrosus.jpg
+
+/images/coast/whiting.webp | Georges Jansoone ( JoJan ) - | CC BY 3.0 | https://creativecommons.org/licenses/by/3.0 | https://commons.wikimedia.org/wiki/File:Wijting002.jpg
+
+/images/coast/edible-shore-crab.webp | Hans Hillewaert | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Cancer_pagurus.jpg
+
+/images/coast/blue-mussels.webp | Rainer Zenz | CC BY-SA 3.0 | http://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File:Miesmuscheln-2.jpg
+
+/images/coast/limpets.webp | Tango22 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Common_limpets1.jpg
+
+/images/coast/razor-clams.webp | James St. John | CC BY 2.0 | https://creativecommons.org/licenses/by/2.0 | https://commons.wikimedia.org/wiki/File:Ensis_siliqua_(giant_razor_clam).jpg
+
+/images/coast/cockles.webp | Féron Benjamin | CC BY-SA 2.0 | https://creativecommons.org/licenses/by-sa/2.0 | https://commons.wikimedia.org/wiki/File:Coque_blanche_(Cerastoderma_edule).jpg
