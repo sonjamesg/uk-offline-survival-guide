@@ -317,3 +317,23 @@ Contains OS data © Crown copyright and database right 2026. Contains Royal Mail
 /images/coast/razor-clams.webp | James St. John | CC BY 2.0 | https://creativecommons.org/licenses/by/2.0 | https://commons.wikimedia.org/wiki/File:Ensis_siliqua_(giant_razor_clam).jpg
 
 /images/coast/cockles.webp | Féron Benjamin | CC BY-SA 2.0 | https://creativecommons.org/licenses/by-sa/2.0 | https://commons.wikimedia.org/wiki/File:Coque_blanche_(Cerastoderma_edule).jpg
+
+Species photographs | Source files resized and converted to WebP. Each photograph retains the licence shown.
+/images/plants/stinging-nettle.webp | Urtica dioica | Dominicus Johannes Bergsma | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Brandnetel,_Urtica_dioica,_Locatie,_Famberhorst.jpg
+/images/plants/dandelion.webp | Taraxacum officinale | Cbaile19 | CC0 | https://creativecommons.org/publicdomain/zero/1.0/deed.en | https://commons.wikimedia.org/wiki/File:Taraxacum_officinale,_2020-06-05,_Beechview,_01.jpg
+/images/plants/sweet-chestnut.webp | Castanea sativa | Tiia Monto | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Castanea_sativa-fruit-in_Annecy.jpg
+/images/plants/primrose.webp | Primula vulgaris | Sdjurovic | CC0 | https://creativecommons.org/publicdomain/zero/1.0/deed.en | https://commons.wikimedia.org/wiki/File:20220403_105636_Primula_vulgaris_Huds.jpg
+/images/plants/heather.webp | Calluna vulgaris | Green Yoshi | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0 | https://commons.wikimedia.org/wiki/File:Calluna_vulgaris_(Heather)_%C3%85rn%C3%A4shalv%C3%B6n.jpg
+/images/plants/marshmallow.webp | Althaea officinalis | Doug McGrady from Warwick, RI, USA | CC BY 2.0 | https://creativecommons.org/licenses/by/2.0 | https://commons.wikimedia.org/wiki/File:Althaea_officinalis_(common_marsh-mallow),_Guilford,_CT_(42861186434).jpg
+/images/plants/lime-linden.webp | Tilia × europaea | AnRo0002 | CC0 | https://creativecommons.org/publicdomain/zero/1.0/deed.en | https://commons.wikimedia.org/wiki/File:20130515Tilia_%C3%97_europaea1.jpg
+/images/plants/wild-thyme.webp | Thymus polytrichus | janetgraham84new | CC BY 2.0 | https://creativecommons.org/licenses/by/2.0 | https://commons.wikimedia.org/wiki/File:Thymus_polytrichus,_Wild_Thyme,_Newborough_Warren,_North_Wales,_July_2012.jpg
+/images/plants/eyebright.webp | Euphrasia officinalis agg. | S. Rae from Scotland, UK | CC BY 2.0 | https://creativecommons.org/licenses/by/2.0 | https://commons.wikimedia.org/wiki/File:Eyebright_sp._(Euphrasia)_-_Flickr_-_S._Rae.jpg
+/images/plants/poison-hemlock.webp | Conium maculatum | Cbaile19 | CC0 | https://creativecommons.org/publicdomain/zero/1.0/deed.en | https://commons.wikimedia.org/wiki/File:Conium_maculatum,_2023-05-30,_South_Side_Park,_02.jpg
+/images/fungi/field-mushroom.webp | Agaricus campestris | Claude PAGE | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Agaricus_campestris_(53219345058).jpg
+/images/fungi/panthercap.webp | Amanita pantherina | Andrey Gaverdovsky | CC BY 2.0 | https://creativecommons.org/licenses/by/2.0 | https://commons.wikimedia.org/wiki/File:Amanita_pantherina_(24677806344).jpg
+/images/fungi/destroying-angel.webp | Amanita virosa | May-Britt Moxness | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | https://commons.wikimedia.org/wiki/File:Amanita_virosa-2346312.jpg
+/images/field59/conger-eel.webp | Conger conger | Holger Krisp | CC BY 3.0 | https://creativecommons.org/licenses/by/3.0/ | https://commons.wikimedia.org/wiki/File%3AMeeraal_Conger_conger_1.jpg
+/images/field59/brown-trout.webp | Salmo trutta | Apple2000 | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File%3ASalmo_trutta_fario-1.jpg
+/images/field59/carp.webp | Cyprinus carpio | Reaperman | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File%3ACarp_%28Cyprinus_carpio%29_in_aquarium.JPG
+/images/field59/bilberry.webp | Vaccinium myrtillus | kallerna | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File%3AVaccinium_myrtillus.JPG
+/images/field59/wild-strawberry.webp | Fragaria vesca | Nicolas Zea P. | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | https://commons.wikimedia.org/wiki/File%3AFragaria_Vesca.jpg
