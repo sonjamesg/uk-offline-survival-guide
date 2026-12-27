@@ -1,9 +1,14 @@
 {
   "version": "1.5.59",
   "builtAt": "2026-12-27T08:22:45.280Z",
-  "portableSuspended": true,
+  "portableSuspended": false,
   "notice": "Older offline copies contain incorrect medical advice. Use the current website.",
   "offlineBytes": 30426178,
   "offlineGeneration": "6a266fb0c726604c217ea5a70be0e530d17571aa7211b0d96c83ee2f5dd3f1d3",
-  "offlineFiles": 2154
+  "offlineFiles": 2154,
+  "portable": {
+    "version": "1.5.66",
+    "bytes": 31876336,
+    "sha256": "693f9fdfb78ebd1b2725624b2f3c95d0a6ab7ebff9289f348e577763d02c7332"
+  }
 }
