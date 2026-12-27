@@ -7,8 +7,8 @@
   "offlineGeneration": "6a266fb0c726604c217ea5a70be0e530d17571aa7211b0d96c83ee2f5dd3f1d3",
   "offlineFiles": 2154,
   "portable": {
-    "version": "1.5.66",
+    "version": "1.5.70",
     "bytes": 31876336,
-    "sha256": "693f9fdfb78ebd1b2725624b2f3c95d0a6ab7ebff9289f348e577763d02c7332"
+    "sha256": "8b4fdb7a8900e1c706d4d0314da0f1a23c9c6b3461736adb4f227584b048e883"
   }
 }
