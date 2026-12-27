@@ -62,7 +62,7 @@ async function stage(){
   const info=await caches.open(state)
   const prev=await info.match(href('_offline/working'))
   if(self.navigator.onLine===false)throw Error("Offline")
-  await info.put(meta,Response.json({build,key,files,previous:prev?await prev.text():'legacy'}))
+  if(!prev || (await prev.clone().text())!==key || !await info.match(meta))await info.put(meta,Response.json({build,key,files,previous:prev?await prev.text():'legacy'}))
   progress='Verified'
   await self.skipWaiting()
  }catch(error){failed=true;throw error}
@@ -105,7 +105,7 @@ self.addEventListener('fetch',e=>{
  const r=e.request,url=new URL(r.url)
  if(r.method!=='GET'||!url.href.startsWith(base)||url.searchParams.has('reachability'))return
  const path=url.pathname.substring(new URL(base).pathname.length)
- if(/^(buying-guide|downloads|version\.json|sw\.js)(\/|$)/.test(path))return
+ if(/^(buying-guide|downloads?|version\.json|sw\.js)(\/|$)/.test(path))return
  if(r.mode==='navigate'&&(!/\.[^/]+$/.test(path)||path.endsWith('.html'))){e.respondWith(shell(url.searchParams.has('recover')));return}
  if(files[path]||path.startsWith('assets/'))e.respondWith((async()=>{
    const exact=files[path]&&await(await caches.open(storage)).match(pathKey(path,files[path]))
