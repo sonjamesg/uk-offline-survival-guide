@@ -240,3 +240,5 @@ main .field-journal .panel-head .seg button{padding-block:6px;min-height:44px}
 @container(max-width:970px){.abCols{grid-template-columns:1fr}.abThree{grid-template-columns:1fr}.ab109 h1{font-size:34px;line-height:1.15}}
 @container(max-width:650px){.abTwo{grid-template-columns:1fr}.abIntro,.abEnd,.ab109 .abCard,.ab109 aside,.abPrice{padding:16px}.abStats>div{padding:10px}.ab109 .abBuy,.abEnd>div:last-child{width:100%;text-align:center}.ab109 h1{font-size:30px}.ab109 h2{font-size:23px;line-height:1.24}.ab109{gap:26px}.ab109 p{font-size:15px}}
 @media(max-width:760px){.main.aboutMain{padding:20px 14px 100px}}
+
+html[data-atlas=olive] :is(.map-stage .leaflet-container,#map-leaflet,.leaflet-map){background-color:#252c23!important}html[data-atlas=day] :is(.map-stage .leaflet-container,#map-leaflet,.leaflet-map){background-color:#f4efda!important}
