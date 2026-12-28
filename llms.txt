@@ -48,3 +48,6 @@ Credit Offline Survival UK and link to the original guide. Follow its source lin
 - [UK emergency guidance sources](https://offlinesurvival.co.uk/sources/): Find the sources and limitations of the guide. External websites need a connection.
 - [Install Offline Survival](https://offlinesurvival.co.uk/install/): Install the phone web app and check the guide offline. Save regional maps separately.
 - [Latest updates](https://offlinesurvival.co.uk/updates/)
+
+## Vehicle power
+- [12V car power in a power cut](https://offlinesurvival.co.uk/guide/vehicle-12v-power/): Socket limits and compatible devices.

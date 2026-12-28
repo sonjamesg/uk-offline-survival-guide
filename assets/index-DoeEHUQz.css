@@ -242,3 +242,18 @@ main .field-journal .panel-head .seg button{padding-block:6px;min-height:44px}
 @media(max-width:760px){.main.aboutMain{padding:20px 14px 100px}}
 
 html[data-atlas=olive] :is(.map-stage .leaflet-container,#map-leaflet,.leaflet-map){background-color:#252c23!important}html[data-atlas=day] :is(.map-stage .leaflet-container,#map-leaflet,.leaflet-map){background-color:#f4efda!important}
+.phoneLoc{position:absolute;top:104px;left:8px;z-index:7;max-width:calc(100% - 68px);font:600 14px/1.35 "IBM Plex Sans",sans-serif;color:var(--ink);pointer-events:none}
+.phoneLoc.journalLoc{left:52px;top:50px;max-width:calc(100% - 60px);z-index:550}
+.phoneLoc [hidden]{display:none!important}
+.phoneLoc .locatorBar{display:flex;gap:4px;flex-wrap:wrap}
+.phoneLoc button,.field-journal .phoneLoc button{pointer-events:auto;font:inherit;line-height:1.2;padding:8px 10px;border-radius:12px;min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 2px 6px #0004}
+.phoneLoc .where:before{display:inline-block;content:"";background:#0867ec;border:2px solid #fff;outline:1px solid #1055c9;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.phoneLoc .mark:not(:disabled),.field-journal .phoneLoc .mark:not(:disabled){background:#1454b0;color:white;border-color:#c8e4ff}
+.phoneLoc button:disabled{opacity:1;color:var(--muted);background:var(--paper)}
+.phoneLoc button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.phoneLoc .locStatus:not(:empty){background:var(--paper);color:var(--ink);padding:5px 9px;border-radius:9px;font-size:13px;margin-top:4px;max-width:295px}
+.phoneDot{filter:drop-shadow(0 1px 2px #112e56)}
+.map-stage:has(.map-mode-pill) .phoneLoc{top:150px}
+@media(min-width:769px){.phoneLoc:not(.journalLoc){top:48px}}
+@media(max-width:365px){.phoneLoc button,.field-journal .phoneLoc button{padding:7px 6px;font-size:13px}}
+.leaflet-container .phoneDot{border-radius:50%;box-sizing:border-box;background:#0867ec;border:3px solid white;pointer-events:none}
