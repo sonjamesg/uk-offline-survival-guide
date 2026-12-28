@@ -74,3 +74,27 @@ html[data-atlas=olive] .field-journal .leaflet-overlay-pane path[stroke="#2675bc
 .field-journal #place-dialog{max-height:94dvh}
 .field-journal #place-dialog input,.field-journal #place-dialog textarea{scroll-margin-block:86px}
 .field-journal #filters button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+
+.buyer{max-width:960px;line-height:1.5;margin:12px auto;color:var(--ink);overflow-wrap:anywhere}
+.buyer .mono{letter-spacing:.12em;font-weight:bold;color:var(--accent)}
+.buyer h1{margin:5px 0 10px;font-size:clamp(28px,3vw,39px);line-height:1.14}
+.buyer p{margin:8px 0 16px;max-width:66ch}
+.buyer-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(20px,3vw,44px);margin:24px 0 8px}
+.buyer form{background:var(--bg-2);border:1px solid var(--line);padding:clamp(16px,2vw,26px);border-radius:16px}
+.buyer label{font-weight:700;font-size:18px;color:var(--ink)}
+.buyer input,.buyer button{display:block;width:100%;min-height:48px;font-size:17px;border-radius:9px;margin:10px 0 16px;padding:10px 12px}
+.buyer input{background:var(--bg);border:1px solid var(--muted);color:var(--ink)}
+.buyer button{cursor:pointer;margin-bottom:8px}
+.buyer button:disabled{opacity:.55;cursor:default}
+.buyer form p,.buyer .steps p{margin:0;color:var(--muted);font-size:15px}
+.buyer form+ p{font-size:15px;text-align:center}
+.buyer h2{font-size:21px;margin:0 0 14px}
+.buyer ol{padding:0;counter-reset:item;list-style:none}
+.buyer li{padding-left:38px;position:relative;margin-bottom:14px}
+.buyer li:before{counter-increment:item;content:counter(item);position:absolute;left:0;top:0;background:var(--bg-3);color:var(--accent);border-radius:50%;width:27px;text-align:center;line-height:27px;font-weight:700}
+.buyer summary{font-weight:650;cursor:pointer;padding:14px 0;color:var(--accent)}
+.buyer details{border-block:1px solid var(--line);margin-top:20px}
+.buyer .legacy{max-width:none;font-size:15px;padding:14px 16px;background:var(--bg-2);border-left:3px solid var(--warn);margin-top:20px}
+.buyer :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a[aria-current=page].buyer-link{color:var(--accent);background:var(--bg-3);box-shadow:inset 3px 0 var(--accent)}
+@media(max-width:850px){.buyer-grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}}
