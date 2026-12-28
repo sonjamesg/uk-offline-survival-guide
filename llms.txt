@@ -51,3 +51,7 @@ Credit Offline Survival UK and link to the original guide. Follow its source lin
 
 ## Vehicle power
 - [12V car power in a power cut](https://offlinesurvival.co.uk/guide/vehicle-12v-power/): Socket limits and compatible devices.
+
+## Survival Insights
+
+- [Survival Insights](https://offlinesurvival.co.uk/insights/): Background reading for Britain and Ireland on outages and emergency response.
