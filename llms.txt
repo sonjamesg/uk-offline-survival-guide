@@ -38,6 +38,8 @@ Credit Offline Survival UK and link to the original guide. Follow its source lin
 
 ## Map and resources
 
+- [About Offline Survival UK](https://offlinesurvival.co.uk/about/): Guide contents, desktop ZIP and phone app setup.
+
 - [Map & Compass](https://offlinesurvival.co.uk/guide/map-compass/): Bearings, UK magnetic variation, OS maps, resection, pacing, and staying found.
 - [Ordnance Survey Grid References](https://offlinesurvival.co.uk/guide/os-grid-references/): Read and give 6-figure and 8-figure OS grid references, and use them with a compass on British maps.
 - [Offline survival map UK](https://offlinesurvival.co.uk/map/): Explore the UK and Ireland map. Online regional detail needs a connection. Save the areas you need in the installed app or offline ZIP before travelling.
