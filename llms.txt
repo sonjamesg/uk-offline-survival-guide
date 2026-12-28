@@ -1,0 +1,48 @@
+# Offline Survival UK
+
+> Public preparedness guides for households and outdoor users in the UK and Ireland. Check the jurisdiction of each source and follow current official instructions.
+
+Read the public guides below without signing in. Interactive tools require JavaScript. The website previews the Field Journal. The installed phone app and separate paid desktop ZIP keep records locally. Prepare offline access and save the regional maps you need before losing signal.
+
+Credit Offline Survival UK and link to the original guide. Follow its source links for current guidance, scope and limitations.
+
+## Power and warmth
+
+- [Power Cut at Home: The First Hour](https://offlinesurvival.co.uk/guide/power-cut-first-hour/): Check who needs help first. Use a torch, keep the fridge closed and find a safe way to stay warm.
+- [No Heating: Keep Warm Safely in One Room](https://offlinesurvival.co.uk/guide/one-room-warmth/): A practical plan for a cold home, with layers, bedding, safe ventilation and when to seek help.
+- [Choose a portable power station safely](https://offlinesurvival.co.uk/guide/offgrid-power/): Use a complete, compatible system for small appliances. Keep loose batteries and homemade wiring out of your emergency plan.
+- [Indoor heating and carbon monoxide](https://offlinesurvival.co.uk/guide/indoor-heating-carbon-monoxide/): An alarm, fumes coming back into a room or people becoming unwell mean you should get outside immediately.
+
+## Water and food
+
+- [Tap Water Notices: Can I Drink It?](https://offlinesurvival.co.uk/guide/tap-water-notice/): Understand boil-water, do-not-drink and do-not-use notices and what to do when no tap water is available.
+- [Mains Water Outage: Household Playbook](https://offlinesurvival.co.uk/guide/mains-water-outage-household/): Find a safe supply, protect drinking water and decide whether you can still flush.
+- [Water Storage, Rationing & Daily Needs](https://offlinesurvival.co.uk/guide/water-storage/): Plan drinking water for the household, keep it clean and allow extra for cooking, hygiene and pets.
+- [No Gas, Power or Wood: No-Cook Meals](https://offlinesurvival.co.uk/guide/no-cook-household-meals/): What to eat without cooking or refrigeration, with three ready-to-eat cupboard meals.
+- [Three-Day No-Cook Food Plan](https://offlinesurvival.co.uk/guide/three-day-no-cook-pantry/): Make nine meals per person from ready-to-eat cupboard supplies, without safe cooking fuel or refrigeration.
+
+## Household planning
+
+- [72-Hour Household Emergency Checklist](https://offlinesurvival.co.uk/guide/household-72-hour-checklist/): A printable practical checklist for three days at home, with drinking water, meals, contacts and offline copies.
+- [No Phone Signal or Internet: Stay Connected](https://offlinesurvival.co.uk/guide/phone-network-outage/): Try emergency calls even if your network is down, then use safe alternatives and a family contact plan.
+- [Emergency Plan and Grab Bag for Pets](https://offlinesurvival.co.uk/guide/pet-emergency-plan/): Plan a safe destination, prepare animal supplies and leave early when flooding or evacuation is likely.
+- [Vital Documents, Offline Backup & Continuity](https://offlinesurvival.co.uk/guide/vital-documents-continuity/): A practical checklist for passports, deeds, NHS numbers, prescriptions, and cash, stored in a waterproof pouch and an encrypted offline copy.
+
+## Weather and disruption
+
+- [Flooding and coastal surges](https://offlinesurvival.co.uk/playbook/flood/): Stay out of floodwater. If water is rising, use a safe dry route to higher ground. If you cannot get out safely, move upstairs.
+- [Winter power cut: water, warmth and food](https://offlinesurvival.co.uk/playbook/grid-down/): Check urgent care needs first. Keep drinking water separate and plan a meal that needs no cooking.
+- [Heavy snow and ice](https://offlinesurvival.co.uk/playbook/blizzard/): If you are safe indoors, stay there and postpone travel. Check who needs warmth or help with powered medical equipment.
+- [Extreme Heatwave](https://offlinesurvival.co.uk/playbook/heatwave/): Keep cool, check on people at risk and recognise heatstroke .
+- [Power still off and food running low](https://offlinesurvival.co.uk/playbook/prolonged-disruption/): No phone or internet? Find the next meal, get help in person and decide whether to stay or leave. Use whichever stage fits today.
+
+## Map and resources
+
+- [Map & Compass](https://offlinesurvival.co.uk/guide/map-compass/): Bearings, UK magnetic variation, OS maps, resection, pacing, and staying found.
+- [Ordnance Survey Grid References](https://offlinesurvival.co.uk/guide/os-grid-references/): Read and give 6-figure and 8-figure OS grid references, and use them with a compass on British maps.
+- [Offline survival map UK](https://offlinesurvival.co.uk/map/): Explore the UK and Ireland map. Online regional detail needs a connection. Save the areas you need in the installed app or offline ZIP before travelling.
+- [Field Journal](https://offlinesurvival.co.uk/journal/): Preview places, notes and caution areas. New website entries are temporary. The installed app and desktop ZIP keep records in the local browser.
+- [UK offline survival tools](https://offlinesurvival.co.uk/tools/): Browse planning tools, checklists and calculators. Interactive tools need JavaScript.
+- [UK emergency guidance sources](https://offlinesurvival.co.uk/sources/): Find the sources and limitations of the guide. External websites need a connection.
+- [Install Offline Survival](https://offlinesurvival.co.uk/install/): Install the phone web app and check the guide offline. Save regional maps separately.
+- [Latest updates](https://offlinesurvival.co.uk/updates/)
