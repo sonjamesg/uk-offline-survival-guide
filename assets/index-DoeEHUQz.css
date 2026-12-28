@@ -170,3 +170,18 @@ main .field-journal .panel-head .seg button{padding-block:6px;min-height:44px}
 
 .drawer-nav a[href="/updates/"][aria-current="page"],.sidenav a[href="/updates/"][aria-current="page"]{color:var(--accent);border-left:3px solid currentColor;padding-left:12px;font-weight:700}
 .changes103{max-width:54rem;margin:1rem auto 4rem}.changes103 h1{margin:0 0 1em;line-height:1.15}.changes103 article{margin-bottom:1rem;padding:clamp(16px,2vw,26px);background:var(--bg-2);border-radius:14px;border:1px solid var(--line)}.changes103 article:first-of-type{border-left:4px solid var(--accent)}.changes103 header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.92rem}.changes103 strong{padding:3px 10px;border:1px solid currentColor;border-radius:20px;color:var(--accent)}.changes103 h2{margin:.65em 0 .35em;font-size:1.3rem;line-height:1.25}.changes103 ul{margin:0;padding-left:1.15em;line-height:1.55}.changes103 li+li{margin-top:.5em}
+
+.guideFoot108{padding:26px clamp(16px,3vw,44px);border-top:1px solid var(--line);background:color-mix(in srgb,currentColor 4%,transparent);font-size:15px;line-height:1.45;container-type:inline-size;overflow-wrap:anywhere}
+.footGrid{display:grid;grid-template-columns:130px repeat(4,minmax(0,1fr));gap:24px}
+.guideFoot108 :is(.footBrand,.footGroup,.legal-links){display:flex;flex-direction:column;align-items:start;gap:0;margin:0;padding:0}
+.guideFoot108 .footBrand{align-items:center}
+.footBrand img{display:block;border-radius:16px}
+.ig108{display:flex;gap:6px;align-items:center}
+.footGroup strong{font-size:16px;margin-bottom:10px}
+.guideFoot108 :is(a,button):not(dialog *){display:inline-flex;align-items:center;min-height:39px;padding:6px 0;font:inherit;color:inherit;background:none;border:0;text-align:left;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:4px;cursor:pointer}
+.guideFoot108 :is(a,button):hover{text-decoration-thickness:2px}
+.guideFoot108 small,.footFine{font-size:14px}
+.footFine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+@container(max-width:960px){.footGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.footBrand{grid-column:1/-1;justify-self:start}.guideFoot108 :is(a,button):not(dialog *){min-height:44px}}
+@container(max-width:310px){.footGrid{grid-template-columns:1fr}}
+@media(max-width:960px){.guideFoot108{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
