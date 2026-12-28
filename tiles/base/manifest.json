@@ -22,7 +22,8 @@
     }
   ],
   "tiles": 1788,
-  "bytes": 9234897,
+  "bytes": 12188382,
   "z9Tiles": 1312,
-  "z9Bytes": 5854723
+  "z9Bytes": 7746777,
+  "layout": "256x512. Top Country Trails, bottom Olive Field. Context shading follows regional bounds."
 }
