@@ -205,7 +205,7 @@ const Zi=e=>/^(?:survival-db:(?:vault|worksheet-v1-(?:energy|pet|access|carer)|v
     parts.push(b);rows.push(row)
    }
   }
-  const meta=json129({app:'Offline Survival',version:'1.5.133',format:1,date,rows})
+  const meta=json129({app:'Offline Survival',version:'1.5.134',format:1,date,rows})
   ck(meta.size<=16000000&&rows.length<=100000)
   const trailer=await digest(await meta.arrayBuffer())+String(meta.size).padStart(9,'0')+'OSBK1'
   const f=new Blob([...parts,meta,trailer],{type:'application/octet-stream'})
