@@ -1,9 +1,9 @@
 {
   "builtAt": "2026-12-29T19:22:00.000000+00:00",
   "notice": "Older offline copies contain incorrect medical advice. Use the current website.",
-  "offlineBytes": 33197490,
+  "offlineBytes": 33198028,
   "offlineFiles": 1083,
-  "offlineGeneration": "af2a9b50f855d6b44f7408233f5efbe61b61d73046ac1ee7ad36098185bfd0b9",
+  "offlineGeneration": "d5d763fe27bfafc1649d5cbd137ba6104ba5e97f47d2d8a65a091b0c7192992b",
   "portable": {
     "version": "1.5.135",
     "bytes": 33541501,
