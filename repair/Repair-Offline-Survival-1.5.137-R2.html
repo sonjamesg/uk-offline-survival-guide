@@ -1,0 +1,161 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repair 1.5.137 • R2 | Offline Survival</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10140f;color:#edf3e9;font:17px/1.48 system-ui}main{margin:auto;max-width:850px;padding:clamp(14px,4vw,38px)}header{display:flex;align-items:center;gap:12px;color:#deb96c;font:bold 14px monospace;letter-spacing:.12em}header:before{content:'✦';font-size:28px}h1{font-size:clamp(29px,5vw,42px);line-height:1.15;margin:12px 0}h2{font-size:21px;margin:0 0 6px}p{margin:8px 0 14px;color:#c8d4c3}article{padding:18px 0}article:nth-of-type(2){padding:clamp(14px,3vw,25px);background:#192318;border:1px solid #627554;border-top:4px solid #d7b15a;border-radius:12px}a,summary{color:#f2cd7a;font-weight:650}button,input{font:inherit;width:100%;min-height:48px;border:1px solid #819475;background:#101810;color:inherit;padding:10px;border-radius:8px;margin:6px 0;cursor:pointer}button{font-weight:bold}button:disabled{opacity:.65}.solid-btn{background:#dfbb6b;color:#151910}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:2px}.wizTitle,ol{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}h3{margin:0;font-size:16px}ol{padding:0;list-style:none;font-size:clamp(13px,2vw,16px)}li{border-bottom:3px solid #465742;padding-bottom:6px;flex:auto;text-align:center}li[aria-current=step]{border-color:#dfbb6b;color:#ffda8a}progress{width:100%}summary{padding-left:0!important}.hint,details,footer{font-size:15px}footer{border-top:1px solid #47583f;padding:14px 0}body{overflow-wrap:anywhere}[data-kind=error]{color:#ffb399}[hidden]{display:none!important}
+</style></head><body><main><header>OFFLINE SURVIVAL</header><h1>Repair an existing guide</h1>
+<p><strong>Repair 1.5.137 · R2</strong> • Use desktop <strong>Chrome or Edge</strong> for this repair. You can keep your default browser.</p>
+<p>Close guide tabs. Keep the original folder and the matching <strong>1.5.137 ZIP</strong> still zipped. No internet or code is needed here.</p>
+<p>After repair, open the original launcher in your usual browser and profile, for example Safari. This page cannot see your records.</p>
+<div id="unsupported" hidden><h2>Folder repair is unavailable here</h2><p>In Finder or File Explorer, right-click the saved repair HTML and choose <strong>Open With → Google Chrome or Microsoft Edge</strong>. On Mac you can also Control-click. Leave your default browser unchanged.</p><p><strong>Prefer a fresh copy?</strong> Extract the full 1.5.137 ZIP into a separate folder. Keep the original. Check the backup advice below before switching.</p></div><noscript>Enable JavaScript to repair, or extract the full ZIP into a separate folder and keep the original.</noscript><article id="first"><h2>1. Choose your original guide folder</h2><p>Choose the folder containing Open-Offline-Survival.html and Guide-Files. If you have several copies, check which one you normally use.</p><button hidden id="choose" class="solid-btn">Choose original folder</button></article>
+<article id="second" hidden><h2>Step 2 of 3 · Select your downloaded ZIP</h2><p>Choose the original 1.5.137 ZIP file, still zipped. Leave it in Downloads.</p><label for="zip">Full or update ZIP</label><input id="zip" type="file" accept=".zip"></article>
+<article id="third" hidden><h2>Step 3 of 3 · Confirm this copy</h2><p id="summary"></p><label><input id="sure" style="width:24px;min-height:24px;vertical-align:middle" type="checkbox"> This is my original guide folder.</label><button id="install" class="solid-btn" disabled>Repair this copy</button></article>
+<p id="msg" role="status" aria-live="polite" tabindex="-1" style="font-weight:bold"></p>
+<button id="cancel" hidden>Start again</button>
+<details><summary>Having trouble or missing records?</summary><p>Use desktop Chrome or Edge. If a folder is not recognised, keep it intact. This edition supports verified 1.5.125, 1.5.126, 1.5.129, 1.5.130, 1.5.131, 1.5.132, 1.5.133, 1.5.134 and 1.5.137 installations with an intact launcher, version selector and manifest. It cannot fix a missing launcher or confirm which of two identical copies you normally use.</p>
+<p>Journal looks empty? Reopen your original launcher in the same browser and profile. Do not clear browser data. If the original opens, choose Settings → Back up everything before moving. Keep unencrypted backups private.</p>
+<p>If folder access is unavailable, extract the full ZIP separately. Use Restore backup there and check your records and maps. Older versions have partial exports only. Keep the old folder and save private records, the full Journal, individual maps and original documents separately where available.</p></details>
+</main><script>
+(()=>{const known={"125":["9090a396364de76bc83ce9fd26c4cd49a2e643c9047e5752659a3a3bc43dd6bf","g1-5-125-103cbbf5aa3b97a39f441f7feddcb5cb","103cbbf5aa3b97a39f441f7feddcb5cb6e1eb52105aab8665a00ef5b7aa460f4"],"126":["dff67d3213c98efa5f95bd2d9f0acd510237a6d54fe15bac07331f4db003c156","g1-5-126-54fb839a4959c09074704f1fe2da1593","54fb839a4959c09074704f1fe2da15937d4c0f8667fab7423040b23a60fb052d"],"129":["dc2745432fe2618bda35459ee8dfe83d0f75973c6dc81bc173be97ff22a99d0a","g1-5-129-3fffb81e26d14b0fda88afbfdf2b9d05","3fffb81e26d14b0fda88afbfdf2b9d05d921b1af8e814810db28a7a9f463d533"],"130":["93ec503e06eccd4a8c8d5e4b1cca1f55e7dfa98f02ebc3f13ec072b31b24041a","g1-5-130-b24666b5829222d1cf466e225b2f9b4c","b24666b5829222d1cf466e225b2f9b4c485818ceaaecca566359623ee6211317"],"131":["633750a409d46e978022b4146f53c4111c68c636728a4fbd83f326313f16c32b","g1-5-131-c9453587c7c5ede81c606c67812918f3","c9453587c7c5ede81c606c67812918f3432f2f404bb6abd8918af350f6a71ccb"],"132":["8f9265c8a410c7d38259fee27f2fdb0aade8625815fc009fedb786e2a61d954d","g1-5-132-2e21c1298eea7117e12a50f48fc4d79c","2e21c1298eea7117e12a50f48fc4d79cb373793111c27aa2c3d26bbf7777d6b2"],"133":["b0ecb56f4db281686539944939a44299fcb0027c6d76f05584551dd802821c4c","g1-5-133-3ace92bd0824d80f07d8ef649b039ab4","3ace92bd0824d80f07d8ef649b039ab43f7b7d17deb8e3c255689fee7d6580b0"],"134":["054c849941dd43a6bb0bb2293e1e22632fb5a546d6803c4ca1c291e5d97e58c9","g1-5-134-08e7b45d8898a1133ea4e95184e581d4","08e7b45d8898a1133ea4e95184e581d4a224e4302243a5045b6de2bf4f420432"],"135":["ed8cfa9fd93e20dc637f0834c856854266e863f7b33633b7f2c78fdd70738650","g1-5-135-831e513286a1549372f809cffad7e3a0","831e513286a1549372f809cffad7e3a0400114b757d3f6434291cb6732fb1d26"],"136":["be9e1b363200fc07f97ed0d72a26833c55bdc86b4f92bc2cd534715266a9801e","g1-5-136-d4a1a3477ab330e8a4212e5ecbd93b5c","d4a1a3477ab330e8a4212e5ecbd93b5c57b355cbc938ec5daa863b88b71e8381"],"137":["1dc20934a92ec7d3fce5d39e0ebb5487c6866f58dcf973ee0a55665343db3e70","g1-5-137-8c87382a43eacda8b6f7a07c2e417b9e","8c87382a43eacda8b6f7a07c2e417b9e5bb663542f0b3155ac47ee6473dc0ee3"]};let active,previous,dir,root,loader,pack,marker,tag,locked=false;
+const ver=/^\d{1,4}\.\d{1,4}\.\d{1,4}$/,hex=/^[a-f0-9]{64}$/,id=/^g\d{1,4}-\d{1,4}-\d{1,4}-[a-f0-9]{32}(-[a-f0-9]{12})?$/
+const must=b=>{if(!b)throw Error('Invalid update')}
+const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('')
+const pointer=(a,b)=>':root{--uk-guide:'+a+';--uk-previous:'+b+'}'
+const version=g=>g.split('-').slice(0,3).join('.').slice(1)
+async function unpack(file,m){
+ must(file.size===m.bytes&&await digest(file)===m.sha256)
+ const files=new Map(),buf=new Uint8Array(await file.arrayBuffer()),view=new DataView(buf.buffer)
+ const u=i=>view.getUint32(i,true),s=i=>view.getUint16(i,true),names=new Set()
+ let p=0
+ while(u(p)===67324752){
+ const len=u(p+18),end=p+30+s(p+26),name=new TextDecoder().decode(buf.slice(p+30,end))
+ must(!s(p+6)&&!s(p+8)&&!s(p+28)&&len===u(p+22)&&len<=16000000&&end+len<=file.size&&name.length<210&&names.size<5000)
+ must(name.split('/').every(x=>/^[A-Za-z0-9_-][A-Za-z0-9._-]*$/.test(x)&&!x.endsWith('.')&&!/^(con|aux|nul|prn|com\d|lpt\d)(\.|$)/i.test(x)))
+ must(!names.has(name.toLowerCase()));names.add(name.toLowerCase())
+ const prefix='Guide-Files/Updates/'+m.id+'/'
+ if(name.startsWith(prefix))files.set(name.slice(prefix.length),file.slice(end,end+len))
+ else must(['Recover-Offline-Survival.html','Open-Offline-Survival.html','README.txt','Guide-Files/guide.html','Guide-Files/Updates/selected.css','Guide-Files/Saved-Maps/HOW-TO.txt'].includes(name))
+ p=end+len
+ }
+ must(u(p)===33639248&&files.has('assets/portable.js')&&files.has('assets/portable.css')&&files.has('CREDITS.txt')&&files.has('THIRD-PARTY-NOTICES.txt'))
+ const meta=files.get('manifest.json')
+ must(meta.size<1500000&&await digest(meta)===m.index)
+ const list=JSON.parse(await meta.text())
+ must(list.format===1&&list.version===m.version&&Object.keys(list.files).length+1===files.size)
+ const hashes=new Map([['manifest.json',m.index]])
+ for(const [name,b] of files)if(name!=='manifest.json'){
+ const [size,sha]=list.files[name];must(b.size===size&&await digest(b)===sha);hashes.set(name,sha)
+ }
+ return {files,hashes,m}
+}
+async function switchTo(root,update,notify){
+ must(root.name==='Updates')
+ const marker=await root.getFileHandle('selected.css')
+ async function match(){const b=await marker.getFile();must(b.size<250&&await b.text()===pointer(active,previous))}
+ await match()
+ const target=update?update.m.id+'-'+crypto.randomUUID().replaceAll('-','').slice(0,12):previous
+ must(id.test(target)&&active!==target)
+ let gen
+ if(update){
+ try{await root.getDirectoryHandle(target);throw Error('Exists')}catch(e){if(e.name!=='NotFoundError')throw e}
+ gen=await root.getDirectoryHandle(target,{create:true})
+ }else gen=await root.getDirectoryHandle(target)
+ const dirs=new Map()
+ async function handle(path){
+ let d=gen,q='',parts=path.split('/'),name=parts.pop()
+ for(const part of parts){q+='/'+part;if(!dirs.has(q))dirs.set(q,d.getDirectoryHandle(part,{create:!!update}));d=await dirs.get(q)}
+ return d.getFileHandle(name,{create:!!update})
+ }
+ let hashes
+ if(update)hashes=update.hashes
+ else{
+ const b=await (await handle('manifest.json')).getFile();must(b.size<1500000&&(await digest(b)).startsWith(target.split('-')[3]))
+ const obj=JSON.parse(await b.text());must(obj.version===version(target)&&obj.format===1)
+ hashes=new Map(Object.entries(obj.files).map(([n,x])=>[n,x[1]]))
+ }
+ let count=0,failed=false
+ const queue=hashes.entries()
+ async function task(){
+ try{for(const [name,sha] of queue){
+ if(failed)return
+ const f=await handle(name)
+ if(update){
+ must(!(await f.getFile()).size);{const stream=await f.createWritable({mode:'exclusive'})
+ try{must(!(await f.getFile()).size);await stream.write(update.files.get(name));await stream.close()}catch(e){await stream.abort().catch(()=>{});throw e}}
+ }
+ must(await digest(await f.getFile())===sha)
+ if(++count%50===0)notify('Checking files '+count+' of '+hashes.size+'…')
+ }}catch(e){failed=true;throw e}
+ }
+ const checks=await Promise.allSettled(Array.from({length:6},task))
+ if(failed)throw checks.find(x=>x.status==='rejected').reason
+ must(count===hashes.size)
+ await validate(root);const w=await marker.createWritable({mode:'exclusive'})
+ try{await validate(root);await match();await w.write(pointer(target,active));await w.close()}catch(e){await w.abort().catch(()=>{});throw e}
+ must(await (await marker.getFile()).text()===pointer(target,active))
+return target
+}
+
+const el=q=>document.getElementById(q),say=t=>el('msg').textContent=t
+const target=known['137'],files={"42797762":"43e4939e39f9d4b11db1bcfb112ed436b1c0c6086ffe50d58747de4255e58496","42775001":"73d95fc50974caabe602450d6bcc0686de96a69c566ef68fd90a381e8f2c9735"}
+const fetchFile=async(d,n,max)=>{let f=await(await d.getFileHandle(n)).getFile();must(f.size>0&&f.size<=max);return f}
+function lookup(g){must(id.test(g));const record=known[g.split('-')[2]];must(record&&g.split('-').slice(0,4).join('-')===record[1]);return record}
+async function validate(d){
+ must(d===dir&&root.name===tag)
+ must(await digest(await fetchFile(root,'Open-Offline-Survival.html',20000))==='5c433d0959f74e6d19217593eba1127934dce120d77ee480222ded0f4131a091')
+ const g=await root.getDirectoryHandle('Guide-Files')
+ must(await dir.isSameEntry(await g.getDirectoryHandle('Updates')))
+ must(await marker.isSameEntry(await d.getFileHandle('selected.css')))
+ must(await(await fetchFile(d,'selected.css',249)).text()===pointer(active,previous))
+ const currentLoader=await digest(await fetchFile(g,'guide.html',200000))
+ must(loader===currentLoader&&Object.values(known).some(r=>r[0]===loader))
+ const info=lookup(active)
+ must(Number(active.split('-')[2])<=137)
+ if(previous!=='none'){lookup(previous);must(previous!==active)}
+ must(await digest(await fetchFile(await d.getDirectoryHandle(active),'manifest.json',1500000))===info[2])
+}
+function reset(){el('first').hidden=false;pack=dir=root=marker=null;el('zip').value='';el('second').hidden=el('third').hidden=el('cancel').hidden=true;el('choose').hidden=false;el('sure').checked=false;el('install').disabled=true}
+async function run(f,fail){
+ if(locked)return
+ locked=true
+ for(const k of ['choose','zip','cancel','sure','install'])el(k).disabled=true
+ try{await f()}catch(e){reset();say(e.name==='AbortError'?'Cancelled. No repair confirmed.':e.name==='NotAllowedError'?'Permission was not granted. Choose your original folder to retry.':e.name==='QuotaExceededError'?'Not enough space. Keep your original folder and free space before retrying.':fail)}
+ finally{locked=false;for(const k of ['choose','zip','cancel','sure'])el(k).disabled=false;el('install').disabled=!el('sure').checked||!pack}
+}
+el('choose').onclick=()=>run(async()=>{
+ root=await showDirectoryPicker({mode:'read'});tag=root.name
+ must(tag&&!/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(tag))
+ const g=await root.getDirectoryHandle('Guide-Files');loader=await digest(await fetchFile(g,'guide.html',200000))
+ dir=await g.getDirectoryHandle('Updates');marker=await dir.getFileHandle('selected.css')
+ const parts=/^:root\{--uk-guide:([a-z0-9-]+);--uk-previous:([a-z0-9-]+)\}$/.exec(await(await fetchFile(dir,'selected.css',249)).text())
+ must(parts);active=parts[1];previous=parts[2];await validate(dir)
+ el('choose').hidden=true;el('first').hidden=true;el('second').hidden=el('cancel').hidden=false
+ say('Selected “'+tag+'” • '+version(active)+'. Choose your ZIP file.')
+},'Could not verify this copy. Choose the original guide folder or see Having trouble below.')
+el('cancel').onclick=()=>{if(!locked){reset();say('Ready to start again.')}}
+el('zip').onchange=()=>run(async()=>{
+ const f=el('zip').files[0];if(!f)return
+ const retryZip=t=>{el('zip').value='';say(t);el('msg').focus()}
+ if(!Object.hasOwn(files,f.size))return retryZip('ZIP mismatch. Choose the full or update ZIP for version 1.5.137. Older, newer or incomplete ZIPs cannot be used here. Nothing was changed.')
+ say('Checking the ZIP and its contents…')
+ if(await digest(f)!==files[f.size])return retryZip('This ZIP does not match the verified 1.5.137 download. Download the matching ZIP again. Nothing was changed.')
+ pack=await unpack(f,{version:'1.5.137',id:target[1],index:target[2],sha256:files[f.size],bytes:f.size})
+ await validate(dir)
+ el('second').hidden=true;el('first').hidden=true;el('third').hidden=false
+ el('summary').textContent='Folder “'+tag+'” • '+version(active)+' → 1.5.137. This creates a separate set of guide files and keeps the previous files. A damaged previous version may not open.'
+ say('ZIP verified. Allow changes only to this guide’s Updates folder when asked.')
+},'Verification stopped. Check that the ZIP is still readable and your original folder has not changed. Choose the folder again.')
+el('sure').onchange=()=>el('install').disabled=!pack||!el('sure').checked
+el('install').onclick=()=>run(async()=>{
+ must(pack&&el('sure').checked)
+ if(await dir.requestPermission({mode:'readwrite'})!=='granted')throw new DOMException('','NotAllowedError')
+ await validate(dir);say('Keep this window open. Checking files…')
+ const result=await switchTo(dir,pack,say)
+ must(version(result)==='1.5.137')
+ reset();el('first').hidden=true
+ say('Repair files verified. Return to “'+tag+'” in Finder or File Explorer. Use the original launcher (Open-Offline-Survival.html) there with the browser and profile you originally used, even if you used a different browser for repair. Check Settings shows 1.5.137 and check your saved records.')
+ el('msg').focus()
+},'Repair could not be confirmed. Keep your original folder and check the version before trying again.')
+el('choose').hidden=false;
+if(location.protocol!=='file:'||typeof showDirectoryPicker!=='function'||!window.isSecureContext||!crypto.subtle||typeof crypto.randomUUID!=='function'){el('first').hidden=true;el('unsupported').hidden=false;document.querySelector('details').open=true}
+})();
+</script></body></html>
