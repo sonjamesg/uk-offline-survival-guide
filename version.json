@@ -1,14 +1,1 @@
-{
-  "builtAt": "2026-12-29T19:22:00.000000+00:00",
-  "notice": "Older offline copies contain incorrect medical advice. Use the current website.",
-  "offlineBytes": 33198028,
-  "offlineFiles": 1083,
-  "offlineGeneration": "d5d763fe27bfafc1649d5cbd137ba6104ba5e97f47d2d8a65a091b0c7192992b",
-  "portable": {
-    "version": "1.5.135",
-    "bytes": 33541501,
-    "sha256": "de40784ee75b50883de1c2c9ed3169aea5c1cd0b2dd316024f81a68006f24e9c"
-  },
-  "portableSuspended": false,
-  "version": "1.5.135"
-}
+{"builtAt":"2027-01-02T10:31:17.759348+00:00","notice":"Older offline copies contain incorrect medical advice. Use the current website.","offlineBytes":42411785,"offlineFiles":1226,"offlineGeneration":"49da70ffedfc836c9114a16c323d9fc20fd80d88d7bb38582698c81db794636e","portable":{"version":"1.5.136","bytes":42804646,"sha256":"8a036ddbc2010d75ff60f0ffe1a15da7e59f490a6b99eae279d19887edb6d490"},"portableSuspended":false,"version":"1.5.136"}
